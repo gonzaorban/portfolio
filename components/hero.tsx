@@ -27,16 +27,17 @@ export function Hero() {
       {/* En desktop: presentacion a la izquierda y terminal a la derecha */}
       <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-2 xl:gap-20">
         <div>
-          {/* Retrato: brillo esmeralda/azul detras, acorde a los acentos del sitio */}
+          {/* Retrato desvanecido sobre el fondo, como las portadas de las franjas:
+              sin borde ni esquinas, con un brillo esmeralda/azul detras */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-            className="relative mb-8 w-32 sm:w-40 2xl:w-48"
+            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+            className="relative w-72 sm:w-80 xl:w-96 2xl:w-[28rem]"
           >
             <div
               aria-hidden="true"
-              className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/35 via-accent/20 to-transparent blur-2xl"
+              className="absolute inset-[10%] rounded-full bg-gradient-to-br from-primary/30 via-accent/20 to-transparent blur-3xl"
             />
             <img
               src="/foto-perfil.jpg"
@@ -44,15 +45,16 @@ export function Hero() {
               width={800}
               height={1000}
               fetchPriority="high"
-              className="relative aspect-[4/5] w-full rounded-2xl border border-primary/25 object-cover shadow-[0_12px_40px_var(--shadow-color)]"
+              className="hero-portrait relative aspect-[4/5] w-full object-cover"
             />
           </motion.div>
 
+          {/* La ubicacion y el nombre se apoyan sobre la parte desvanecida del retrato */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-8 flex items-center gap-2 text-muted-foreground"
+            className="relative -mt-16 sm:-mt-20 mb-8 flex items-center gap-2 text-muted-foreground"
           >
             <MapPin className="w-4 h-4" />
             <span className="text-sm font-mono">Resistencia, Chaco, Argentina</span>
