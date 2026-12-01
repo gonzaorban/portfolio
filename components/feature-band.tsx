@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react"
 import { motion } from "framer-motion"
 import { ArrowUpRight, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { TechLogo, hasTechLogo } from "@/components/tech-badge"
+import { TechLogoList } from "@/components/tech-badge"
 
 /* ---------------------------------------------------------------
    Franja full bleed: cada item de la landing (proyecto, competencia,
@@ -55,7 +55,8 @@ export type BandPhoto = BandImage & { width: number; height: number }
 export interface BandLink {
   url: string
   label: string
-  icon: LucideIcon
+  // Opcional: los links genericos (p. ej. "Competencia") van solo con texto y la flecha
+  icon?: LucideIcon
 }
 
 interface FeatureBandProps {
@@ -185,7 +186,7 @@ export function FeatureBand({
             <div className="mt-6 flex flex-wrap gap-2.5">
               {links.map((link) => (
                 <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="band-button">
-                  <link.icon className="h-4 w-4" />
+                  {link.icon && <link.icon className="h-4 w-4" />}
                   {link.label}
                   <ArrowUpRight className="band-button-arrow h-3.5 w-3.5" />
                 </a>
@@ -339,31 +340,9 @@ export function BandAsideBlock({ title, children }: { title: string; children: R
   )
 }
 
-/* Stack de cada item: los que tienen logo se muestran solo como logo grande
-   (el nombre aparece al pasar el mouse); los que no tienen, como texto suelto */
+// Stack de cada item: logos grandes con el nombre al pasar el mouse
 export function BandTech({ items }: { items: string[] }) {
-  const withLogo = items.filter(hasTechLogo)
-  const withoutLogo = items.filter((item) => !hasTechLogo(item))
-  return (
-    <div className="space-y-4">
-      {withLogo.length > 0 && (
-        <ul className="flex flex-wrap items-center gap-x-5 gap-y-4">
-          {withLogo.map((tech) => (
-            <li key={tech}>
-              <TechLogo name={tech} />
-            </li>
-          ))}
-        </ul>
-      )}
-      {withoutLogo.length > 0 && (
-        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground">
-          {withoutLogo.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
-      )}
-    </div>
-  )
+  return <TechLogoList items={items} />
 }
 
 // Encabezado de cada seccion (Experiencia, Competencias...), sobre las franjas

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Layers, Shield, Wrench, BookOpen, Languages, Code2, Database, Server, Monitor, FlaskConical } from "lucide-react"
-import { TechBadge } from "@/components/tech-badge"
+import { TechLogoList } from "@/components/tech-badge"
 
 const categories = [
   {
@@ -90,11 +90,8 @@ export function TechStack() {
                 </div>
                 <h3 className="font-semibold group-hover:text-primary transition-colors">{category.title}</h3>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {category.items.map((item) => (
-                  <TechBadge key={item} name={item} />
-                ))}
-              </div>
+              {/* Logos con el nombre al pasar el mouse, igual que en las franjas */}
+              <TechLogoList items={category.items} />
             </motion.div>
           ))}
         </div>

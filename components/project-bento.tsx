@@ -80,7 +80,7 @@ const projects: Project[] = [
       { icon: Lock, text: "Seguridad con Keycloak (SSO) y NGINX" },
       { icon: Container, text: "Despliegue con Docker" },
     ],
-    tech: ["NestJS", "Next.js", "MySQL", "Keycloak", "NGINX"],
+    tech: ["NestJS", "TypeORM", "Next.js", "MySQL", "Keycloak", "NGINX"],
     icon: Server,
     accent: "accent",
     repoUrl: "https://github.com/FRRe-DS/2025-03-TPI",
@@ -94,11 +94,10 @@ export function ProjectBento() {
       <SectionHeading icon={Folder} title="Experiencia y Proyectos" />
 
       {projects.map((project, index) => {
-        const links: BandLink[] = [
-          project.liveUrl && { url: project.liveUrl, label: "Ver deploy", icon: Globe },
-          project.repoUrl && { url: project.repoUrl, label: "Repositorio", icon: Github },
-          project.linkedinUrl && { url: project.linkedinUrl, label: "LinkedIn", icon: Linkedin },
-        ].filter((link): link is BandLink => Boolean(link))
+        const links: BandLink[] = []
+        if (project.liveUrl) links.push({ url: project.liveUrl, label: "Deploy", icon: Globe })
+        if (project.repoUrl) links.push({ url: project.repoUrl, label: "Repositorio", icon: Github })
+        if (project.linkedinUrl) links.push({ url: project.linkedinUrl, label: "LinkedIn", icon: Linkedin })
 
         return (
           <FeatureBand

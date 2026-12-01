@@ -17,7 +17,6 @@ import {
   Flag,
   Target,
   Users,
-  ExternalLink,
 } from "lucide-react"
 import {
   FeatureBand,
@@ -208,13 +207,14 @@ const competitions: Competition[] = [
 ]
 
 // Icono de cada tipo de link (se muestran como botones en la portada)
-const linkIcons: Record<CompetitionLink["kind"], typeof Trophy> = {
+const linkIcons: Record<CompetitionLink["kind"], typeof Trophy | undefined> = {
   repo: Github,
   linkedin: Linkedin,
   video: PlayCircle,
   prototype: MonitorSmartphone,
   icpc: UserRound,
-  event: ExternalLink,
+  // Link a la competencia: sin icono, la flecha ya indica que es externo
+  event: undefined,
 }
 
 // Puestos de podio (1.º a 3.º) se destacan con medalla en ambar

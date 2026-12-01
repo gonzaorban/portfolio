@@ -4,7 +4,6 @@ import {
   CalendarDays,
   MapPin,
   Linkedin,
-  ExternalLink,
   Users,
   Mic,
   Handshake,
@@ -176,9 +175,10 @@ const events: CommunityEvent[] = [
 ]
 
 // Icono de cada tipo de link (se muestran como botones en la portada)
-const linkIcons: Record<EventLink["kind"], typeof Users> = {
+const linkIcons: Record<EventLink["kind"], typeof Users | undefined> = {
   linkedin: Linkedin,
-  event: ExternalLink,
+  // Link al evento: sin icono, la flecha ya indica que es externo
+  event: undefined,
 }
 
 export function Events() {

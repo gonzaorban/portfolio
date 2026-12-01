@@ -42,8 +42,8 @@ const logos: Record<string, { icon: IconType; color?: string }> = {
   // Backend
   NestJS: { icon: SiNestjs, color: "#E0234E" },
   // El verde oficial de Django (#092E20) no se ve sobre fondo oscuro; se usa el verde claro de su sitio
+  // "Django ORM" queda sin logo a proposito: compartiria el de Django y se veria duplicado
   Django: { icon: SiDjango, color: "#44B78B" },
-  "Django ORM": { icon: SiDjango, color: "#44B78B" },
   FastAPI: { icon: SiFastapi, color: "#009688" },
   TypeORM: { icon: SiTypeorm, color: "#FE0803" },
   // Frontend
@@ -89,6 +89,34 @@ export function TechLogo({ name }: { name: string }) {
     <span role="img" aria-label={name} data-name={name} className="tech-logo">
       <logo.icon aria-hidden="true" className="h-8 w-8" style={logo.color ? { color: logo.color } : undefined} />
     </span>
+  )
+}
+
+/* Lista de tecnologias como logos: los que tienen logo se muestran solo como
+   logo grande (el nombre aparece al pasar el mouse); los que no, como texto
+   suelto debajo. Se usa en las franjas y en la seccion Stack. */
+export function TechLogoList({ items }: { items: string[] }) {
+  const withLogo = items.filter(hasTechLogo)
+  const withoutLogo = items.filter((item) => !hasTechLogo(item))
+  return (
+    <div className="space-y-4">
+      {withLogo.length > 0 && (
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-4">
+          {withLogo.map((tech) => (
+            <li key={tech}>
+              <TechLogo name={tech} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {withoutLogo.length > 0 && (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground">
+          {withoutLogo.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
+      )}
+    </div>
   )
 }
 

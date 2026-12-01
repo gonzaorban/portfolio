@@ -47,7 +47,7 @@ const research: ResearchItem[] = [
     icon: Award,
     accent: "primary",
     links: [
-      { url: "https://cinaptic-ciberseguridad.app", label: "Ver deploy", icon: Globe },
+      { url: "https://cinaptic-ciberseguridad.app", label: "Deploy", icon: Globe },
       {
         url: "https://www.linkedin.com/posts/gonzaorban_este-s%C3%A1bado-tuvimos-el-orgullo-de-exponer-activity-7469116587887845376-t5LU",
         label: "Exposición en el Simposio",
