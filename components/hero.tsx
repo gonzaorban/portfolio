@@ -78,7 +78,9 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <div className="relative order-1 lg:order-2">
+        {/* En desktop el retrato y la terminal comparten este ancho, asi la foto nunca
+            se pasa de los bordes de la terminal */}
+        <div className="relative order-1 lg:order-2 lg:-ml-12 lg:w-[80%]">
           {/* Retrato desvanecido sobre el fondo, con un brillo esmeralda/azul detras */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
@@ -96,12 +98,14 @@ export function Hero() {
               width={1200}
               height={1534}
               fetchPriority="high"
-              className="hero-portrait relative mx-auto h-[min(55svh,460px)] w-auto lg:h-[min(70svh,700px)]"
+              className="hero-portrait relative mx-auto h-[min(55svh,460px)] w-auto max-w-full object-cover object-top lg:h-[min(60svh,600px)]"
             />
           </motion.div>
 
-          {/* En desktop la terminal se superpone a la parte baja (ya desvanecida) del retrato */}
-          <div className="relative -mt-40 hidden lg:-ml-12 lg:block lg:w-[80%]">
+          {/* En desktop la terminal se superpone a la parte baja (ya desvanecida) del
+              retrato. El fondo solido detras evita que la foto se transparente a traves
+              de la terminal, que es translucida (se nota sobre todo en tema claro). */}
+          <div className="relative -mt-28 hidden rounded-lg bg-[var(--page-bg)] lg:block">
             <Terminal />
           </div>
         </div>
