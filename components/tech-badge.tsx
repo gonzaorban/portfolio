@@ -1,0 +1,93 @@
+import type { IconType } from "react-icons"
+import {
+  SiBurpsuite,
+  SiCloudflare,
+  SiCypress,
+  SiDjango,
+  SiDocker,
+  SiFastapi,
+  SiGithub,
+  SiGithubactions,
+  SiHashcat,
+  SiJest,
+  SiJsonwebtokens,
+  SiKalilinux,
+  SiKeycloak,
+  SiLinux,
+  SiMysql,
+  SiNestjs,
+  SiNextdotjs,
+  SiNginx,
+  SiOpenssl,
+  SiOwasp,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiTailwindcss,
+  SiTypeorm,
+  SiTypescript,
+  SiVercel,
+  SiWireshark,
+} from "react-icons/si"
+
+/* Logos de tecnologias (Simple Icons, via react-icons) con su color de marca.
+   Sin color = la marca es negra o muy oscura: se usa el color de texto del
+   badge para que se vea en ambos temas. Las tecnologias que no estan aca se
+   muestran solo con el nombre; para sumar una, agregala con el mismo nombre
+   que se usa en los datos. */
+const logos: Record<string, { icon: IconType; color?: string }> = {
+  // Lenguajes
+  Python: { icon: SiPython, color: "#3776AB" },
+  TypeScript: { icon: SiTypescript, color: "#3178C6" },
+  // Backend
+  NestJS: { icon: SiNestjs, color: "#E0234E" },
+  // El verde oficial de Django (#092E20) no se ve sobre fondo oscuro; se usa el verde claro de su sitio
+  Django: { icon: SiDjango, color: "#44B78B" },
+  "Django ORM": { icon: SiDjango, color: "#44B78B" },
+  FastAPI: { icon: SiFastapi, color: "#009688" },
+  TypeORM: { icon: SiTypeorm, color: "#FE0803" },
+  // Frontend
+  "Next.js": { icon: SiNextdotjs },
+  React: { icon: SiReact, color: "#61DAFB" },
+  "Tailwind CSS": { icon: SiTailwindcss, color: "#06B6D4" },
+  // Bases de datos
+  PostgreSQL: { icon: SiPostgresql, color: "#4169E1" },
+  MySQL: { icon: SiMysql, color: "#4479A1" },
+  // Testing
+  Jest: { icon: SiJest, color: "#C21325" },
+  Cypress: { icon: SiCypress, color: "#69D3A7" },
+  // DevOps
+  Docker: { icon: SiDocker, color: "#2496ED" },
+  "GitHub Actions": { icon: SiGithubactions, color: "#2088FF" },
+  GHCR: { icon: SiGithub },
+  Vercel: { icon: SiVercel },
+  Cloudflare: { icon: SiCloudflare, color: "#F38020" },
+  Linux: { icon: SiLinux, color: "#FCC624" },
+  NGINX: { icon: SiNginx, color: "#009639" },
+  // Seguridad
+  JWT: { icon: SiJsonwebtokens },
+  "JWT/OAuth2": { icon: SiJsonwebtokens },
+  Keycloak: { icon: SiKeycloak },
+  "Kali Linux": { icon: SiKalilinux, color: "#557C94" },
+  Wireshark: { icon: SiWireshark, color: "#1679A7" },
+  "Burp Suite": { icon: SiBurpsuite, color: "#FF6633" },
+  "OWASP Top 10": { icon: SiOwasp },
+  Hashcat: { icon: SiHashcat },
+  OpenSSL: { icon: SiOpenssl },
+}
+
+export function TechBadge({ name }: { name: string }) {
+  const logo = logos[name]
+  return (
+    <span className="tech-badge">
+      {logo && (
+        <logo.icon
+          aria-hidden="true"
+          className="tech-badge-icon"
+          style={logo.color ? { color: logo.color } : undefined}
+        />
+      )}
+      {name}
+    </span>
+  )
+}

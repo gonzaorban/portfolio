@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Shield, Bug, Binary, Globe, Key, ExternalLink, Terminal, Target, Flag, Linkedin, FileCode, CheckCircle2, GitBranch, Github, FileSearch } from "lucide-react"
+import { TechBadge } from "@/components/tech-badge"
 
 const platforms = [
   {
@@ -234,9 +235,7 @@ export function CybersecurityHub() {
               {/* Herramientas */}
               <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-border/30">
                 {skill.tags.map((tag) => (
-                  <span key={tag} className="tech-badge">
-                    {tag}
-                  </span>
+                  <TechBadge key={tag} name={tag} />
                 ))}
               </div>
             </motion.div>

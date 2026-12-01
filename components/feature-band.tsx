@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react"
 import { motion } from "framer-motion"
 import type { LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { TechBadge } from "@/components/tech-badge"
 
 /* ---------------------------------------------------------------
    Franja full bleed: cada item de la landing (proyecto, competencia,
@@ -304,9 +305,7 @@ export function BandTech({ items }: { items: string[] }) {
   return (
     <div className="flex flex-wrap gap-2">
       {items.map((tech) => (
-        <span key={tech} className="tech-badge">
-          {tech}
-        </span>
+        <TechBadge key={tech} name={tech} />
       ))}
     </div>
   )

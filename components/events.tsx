@@ -76,12 +76,12 @@ const events: CommunityEvent[] = [
     ],
     photos: [
       {
-        src: "/events/ctf-conaiisi-2026-publico.jpg",
-        alt: "Selfie con el aula llena de participantes del CTF CoNaIISI 2026",
-      },
-      {
         src: "/events/ctf-conaiisi-2026-premiacion.jpg",
         alt: "Equipo organizador frente al público durante la premiación, con el ranking proyectado",
+      },
+      {
+        src: "/events/ctf-conaiisi-2026-publico.jpg",
+        alt: "Selfie con el aula llena de participantes del CTF CoNaIISI 2026",
       },
       {
         src: "/events/ctf-conaiisi-2026-equipo.jpg",
@@ -131,16 +131,16 @@ const events: CommunityEvent[] = [
     ],
     photos: [
       {
+        src: "/events/v0-meetup-resistencia-charla.jpg",
+        alt: "Charla sobre gobierno de la ciberseguridad en la era de la IA vista desde el público",
+      },
+      {
         src: "/events/v0-meetup-resistencia-publico.jpg",
         alt: "Sala de la Casa de las Culturas llena de asistentes durante la v0 Meetup",
       },
       {
         src: "/events/v0-meetup-resistencia-apertura.jpg",
         alt: "Apertura de la v0 Meetup en el escenario, con el logo de v0 proyectado",
-      },
-      {
-        src: "/events/v0-meetup-resistencia-charla.jpg",
-        alt: "Charla sobre gobierno de la ciberseguridad en la era de la IA vista desde el público",
       },
     ],
     highlights: [

@@ -27,7 +27,28 @@ export function Hero() {
       {/* En desktop: presentacion a la izquierda y terminal a la derecha */}
       <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-2 xl:gap-20">
         <div>
-          <motion.div 
+          {/* Retrato: brillo esmeralda/azul detras, acorde a los acentos del sitio */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+            className="relative mb-8 w-32 sm:w-40 2xl:w-48"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/35 via-accent/20 to-transparent blur-2xl"
+            />
+            <img
+              src="/foto-perfil.jpg"
+              alt="Gonzalo Orban hablando con un micrófono sobre un escenario"
+              width={800}
+              height={1000}
+              fetchPriority="high"
+              className="relative aspect-[4/5] w-full rounded-2xl border border-primary/25 object-cover shadow-[0_12px_40px_var(--shadow-color)]"
+            />
+          </motion.div>
+
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
