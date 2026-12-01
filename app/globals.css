@@ -426,3 +426,52 @@
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------
+   Franjas full bleed (components/feature-band.tsx)
+   --band-accent lo define cada franja con su color de acento.
+   --------------------------------------------------------------- */
+
+/* Portada generada cuando el item no tiene imagen: brillos del acento y
+   una cuadricula mas grande que la de la pagina, desvanecida hacia los bordes */
+.band-fallback {
+  background:
+    radial-gradient(ellipse 55% 75% at 82% 35%, color-mix(in oklch, var(--band-accent) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 60% at 8% 95%, color-mix(in oklch, var(--band-accent) 10%, transparent), transparent 70%);
+  /* Igual que la foto: se apaga hacia abajo para no cortar el icono ni el brillo */
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+.band-fallback::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--band-accent) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--band-accent) 14%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 60% 80% at 75% 40%, black, transparent 75%);
+}
+
+/* La foto de portada se desvanece hacia abajo con una mascara (en vez de
+   pintarla con el color de fondo), asi la cuadricula de la pagina sigue
+   visible y no queda una costura donde termina la portada. */
+.band-cover {
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+/* Velo sobre la portada: da contraste al titulo en ambos temas (usa
+   --page-bg, y el titulo usa el color de texto del tema). Se apaga en el
+   borde inferior para fundirse con la cuadricula, y arriba oscurece un
+   poco para que la nav fija se lea sobre la foto. */
+.band-scrim-cover {
+  background:
+    linear-gradient(
+      to top,
+      transparent 0%,
+      color-mix(in oklch, var(--page-bg) 78%, transparent) 16%,
+      color-mix(in oklch, var(--page-bg) 50%, transparent) 40%,
+      transparent 70%
+    ),
+    linear-gradient(to bottom, color-mix(in oklch, var(--page-bg) 55%, transparent) 0%, transparent 22%);
+}

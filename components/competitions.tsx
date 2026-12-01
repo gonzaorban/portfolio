@@ -1,6 +1,5 @@
 "use client"
 
-import { motion } from "framer-motion"
 import {
   Trophy,
   Lightbulb,
@@ -20,6 +19,21 @@ import {
   Users,
   ExternalLink,
 } from "lucide-react"
+import {
+  FeatureBand,
+  SectionHeading,
+  MetaDot,
+  BandProse,
+  BandHighlights,
+  BandAsideBlock,
+  BandTech,
+  BandLinks,
+  accentStyles,
+  type BandAccent,
+  type BandHighlight,
+  type BandImage,
+  type BandLink,
+} from "@/components/feature-band"
 
 interface CompetitionLink {
   url: string
@@ -41,6 +55,8 @@ interface EditionResult {
 }
 
 interface Competition {
+  // Ancla de la franja (/#slug)
+  slug: string
   title: string
   role?: string
   context?: string
@@ -48,16 +64,19 @@ interface Competition {
   // Un string es un parrafo; una lista se muestra como varios parrafos
   description: string | string[]
   results?: EditionResult[]
-  highlights?: { icon: typeof Trophy; text: string }[]
+  highlights?: BandHighlight[]
   // Solo tecnologias; las competencias sin stack propio no lo llevan
   tech?: string[]
   icon: typeof Trophy
-  accent: "highlight" | "accent" | "primary"
+  accent: BandAccent
+  // Portada de la franja; sin imagen se genera un fondo con el acento y el icono
+  cover?: BandImage
   links: CompetitionLink[]
 }
 
 const competitions: Competition[] = [
   {
+    slug: "icpc-tap",
     title: "ICPC - TAP",
     role: "Competitive Programmer",
     context: "2025 · 2026",
@@ -89,6 +108,7 @@ const competitions: Competition[] = [
     ],
   },
   {
+    slug: "hacklab",
     title: "HackLab",
     role: "CTF Player",
     context: "2025 · 2026",
@@ -115,6 +135,7 @@ const competitions: Competition[] = [
     links: [],
   },
   {
+    slug: "htb-university-ctf",
     title: "Hack The Box University CTF",
     role: "CTF Player",
     context: "2025",
@@ -143,6 +164,7 @@ const competitions: Competition[] = [
     ],
   },
   {
+    slug: "picoctf",
     title: "picoCTF",
     role: "CTF Player",
     context: "2026",
@@ -160,6 +182,7 @@ const competitions: Competition[] = [
     links: [{ url: "https://play.picoctf.org/events/79", label: "Competencia", kind: "event" }],
   },
   {
+    slug: "rally-innovacion",
     title: "Rally Latinoamericano de Innovación",
     context: "2026",
     placement: "2.º puesto · Impacto Social · Sede UTN FRRe",
@@ -184,27 +207,6 @@ const competitions: Competition[] = [
     ],
   },
 ]
-
-const accentStyles: Record<Competition["accent"], { text: string; textHover: string; textSoft: string; bg: string }> = {
-  primary: {
-    text: "text-primary",
-    textHover: "group-hover:text-primary",
-    textSoft: "text-primary/70",
-    bg: "bg-primary/10",
-  },
-  highlight: {
-    text: "text-highlight",
-    textHover: "group-hover:text-highlight",
-    textSoft: "text-highlight/70",
-    bg: "bg-highlight/10",
-  },
-  accent: {
-    text: "text-accent",
-    textHover: "group-hover:text-accent",
-    textSoft: "text-accent/70",
-    bg: "bg-accent/10",
-  },
-}
 
 // Cada tipo de link reutiliza un estilo existente de globals.css
 const linkStyles: Record<CompetitionLink["kind"], { icon: typeof Trophy; className: string }> = {
@@ -232,172 +234,120 @@ function RankCell({ rank }: { rank: Rank }) {
 
 export function Competitions() {
   return (
-    <section id="competencias" className="scroll-mt-20 py-20">
-      <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-8"
-        >
-          <Trophy className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">Competencias</h2>
-        </motion.div>
+    <section id="competencias" className="scroll-mt-20 pt-20">
+      <SectionHeading icon={Trophy} title="Competencias" />
 
-        {/* Si queda una tarjeta sola en la ultima fila de 2 columnas, ocupa todo el ancho */}
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {competitions.map((competition, index) => {
-            const accent = accentStyles[competition.accent]
-            return (
-              <motion.div
-                key={competition.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="card-anim group flex flex-col rounded-xl border border-border/40 p-6 bg-secondary/15 md:last:odd:col-span-2 xl:last:odd:col-span-1"
-              >
-                {/* Header */}
-                <div className="flex items-start gap-4 mb-4">
-                  <div className={`w-12 h-12 rounded-lg ${accent.bg} flex items-center justify-center shrink-0`}>
-                    <competition.icon className={`w-6 h-6 ${accent.text}`} />
-                  </div>
-                  <div>
-                    <h3 className={`font-semibold text-lg ${accent.textHover} transition-colors`}>
-                      {competition.title}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-2 mt-1">
-                      {competition.role && (
-                        <span className={`text-xs font-mono ${accent.text}`}>{competition.role}</span>
-                      )}
-                      {competition.role && competition.context && (
-                        <span className="text-muted-foreground">·</span>
-                      )}
-                      {competition.context && (
-                        <span className="text-xs text-muted-foreground">{competition.context}</span>
-                      )}
-                    </div>
-                  </div>
+      {competitions.map((competition, index) => {
+        const links: BandLink[] = competition.links.map((link) => ({
+          url: link.url,
+          label: link.label,
+          icon: linkStyles[link.kind].icon,
+          className: linkStyles[link.kind].className,
+        }))
+        const hasAside = Boolean(competition.tech) || links.length > 0
+
+        return (
+          <FeatureBand
+            key={competition.slug}
+            id={competition.slug}
+            kicker="Competencia"
+            index={index}
+            total={competitions.length}
+            title={competition.title}
+            icon={competition.icon}
+            accent={competition.accent}
+            cover={competition.cover}
+            meta={
+              <>
+                {competition.role && (
+                  <span className={`font-mono ${accentStyles[competition.accent].text}`}>{competition.role}</span>
+                )}
+                {competition.role && competition.context && <MetaDot />}
+                {competition.context && <span>{competition.context}</span>}
+              </>
+            }
+            badge={
+              competition.placement && (
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-highlight/30 bg-highlight/10 px-3 py-1 text-sm font-medium text-highlight">
+                  <Medal className="w-4 h-4" />
+                  {competition.placement}
+                </span>
+              )
+            }
+            aside={
+              hasAside && (
+                <>
+                  {competition.tech && (
+                    <BandAsideBlock title="Herramientas">
+                      <BandTech items={competition.tech} />
+                    </BandAsideBlock>
+                  )}
+                  {links.length > 0 && (
+                    <BandAsideBlock title="Links">
+                      <BandLinks links={links} />
+                    </BandAsideBlock>
+                  )}
+                </>
+              )
+            }
+          >
+            <BandProse text={competition.description} />
+
+            {competition.results && (
+              <div className="max-w-3xl">
+                <div className="overflow-x-auto rounded-lg border border-border/40 bg-[var(--surface)]">
+                  <table className="w-full text-sm">
+                    <thead className="bg-secondary/40 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                      <tr>
+                        <th scope="col" className="px-3 py-2.5 text-left font-medium sm:px-4">Edición</th>
+                        <th scope="col" className="px-3 py-2.5 text-left font-medium sm:px-4">Regional</th>
+                        <th scope="col" className="px-3 py-2.5 text-left font-medium sm:px-4">Nacional</th>
+                        <th scope="col" className="px-3 py-2.5 sm:px-4">
+                          <span className="sr-only">Publicación</span>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {competition.results.map((result) => (
+                        <tr key={result.edition} className="border-t border-border/30">
+                          <th scope="row" className="px-3 py-2.5 text-left font-mono font-medium text-foreground sm:px-4">
+                            {result.edition}
+                          </th>
+                          <td className="px-3 py-2.5 sm:px-4">
+                            <RankCell rank={result.regional} />
+                          </td>
+                          <td className="px-3 py-2.5 sm:px-4">
+                            <RankCell rank={result.national} />
+                          </td>
+                          <td className="px-3 py-2.5 text-right sm:px-4">
+                            {result.linkedinUrl && (
+                              <a
+                                href={result.linkedinUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Publicación en LinkedIn sobre ${competition.title} ${result.edition}`}
+                                title="Ver publicación en LinkedIn"
+                                className="link-anim link-linkedin"
+                              >
+                                <Linkedin className="w-4 h-4" />
+                              </a>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
+                <p className="mt-1.5 text-xs text-muted-foreground/70">Regional: sede Resistencia · puesto / total</p>
+              </div>
+            )}
 
-                {/* Puesto obtenido */}
-                {competition.placement && (
-                  <span className="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-highlight/30 bg-highlight/10 px-3 py-1 text-xs font-medium text-highlight">
-                    <Medal className="w-3.5 h-3.5" />
-                    {competition.placement}
-                  </span>
-                )}
-
-                <div className="space-y-3 mb-4">
-                  {[competition.description].flat().map((paragraph) => (
-                    <p key={paragraph} className="text-sm text-muted-foreground leading-relaxed">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-
-                {competition.results && (
-                  <div className="mb-5">
-                    <div className="overflow-x-auto rounded-lg border border-border/40">
-                      <table className="w-full text-xs sm:text-sm">
-                        <thead className="bg-secondary/40 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                          <tr>
-                            <th scope="col" className="px-2 py-2 text-left font-medium sm:px-3">Edición</th>
-                            <th scope="col" className="px-2 py-2 text-left font-medium sm:px-3">Regional</th>
-                            <th scope="col" className="px-2 py-2 text-left font-medium sm:px-3">Nacional</th>
-                            <th scope="col" className="px-2 py-2 sm:px-3">
-                              <span className="sr-only">Publicación</span>
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {competition.results.map((result) => (
-                            <tr key={result.edition} className="border-t border-border/30">
-                              <th scope="row" className="px-2 py-2 text-left font-mono font-medium text-foreground sm:px-3">
-                                {result.edition}
-                              </th>
-                              <td className="px-2 py-2 sm:px-3">
-                                <RankCell rank={result.regional} />
-                              </td>
-                              <td className="px-2 py-2 sm:px-3">
-                                <RankCell rank={result.national} />
-                              </td>
-                              <td className="px-2 py-2 text-right sm:px-3">
-                                {result.linkedinUrl && (
-                                  <a
-                                    href={result.linkedinUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`Publicación en LinkedIn sobre ${competition.title} ${result.edition}`}
-                                    title="Ver publicación en LinkedIn"
-                                    className="link-anim link-linkedin"
-                                  >
-                                    <Linkedin className="w-4 h-4" />
-                                  </a>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                    <p className="mt-1.5 text-[11px] text-muted-foreground/70">
-                      Regional: sede Resistencia · puesto / total
-                    </p>
-                  </div>
-                )}
-
-                {competition.highlights && (
-                  <div className="space-y-2 mb-5">
-                    {competition.highlights.map((highlight, i) => (
-                      <div key={i} className="flex items-start gap-3 text-sm">
-                        <highlight.icon className={`w-4 h-4 mt-0.5 shrink-0 ${accent.textSoft}`} />
-                        <span className="text-muted-foreground leading-relaxed">{highlight.text}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Pie anclado abajo: tecnologias y links, solo si hay alguno */}
-                {(competition.tech || competition.links.length > 0) && (
-                  <div className="mt-auto space-y-4 pt-4 border-t border-border/30">
-                    {competition.tech && (
-                      <div className="flex flex-wrap gap-2">
-                        {competition.tech.map((tech) => (
-                          <span key={tech} className="tech-badge">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    {competition.links.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                        {competition.links.map((link) => {
-                          const style = linkStyles[link.kind]
-                          return (
-                            <a
-                              key={link.url}
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`link-anim ${style.className} text-sm font-medium`}
-                            >
-                              <style.icon className="w-4 h-4" />
-                              {link.label}
-                            </a>
-                          )
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </motion.div>
-            )
-          })}
-        </div>
-      </div>
+            {competition.highlights && (
+              <BandHighlights items={competition.highlights} accent={competition.accent} />
+            )}
+          </FeatureBand>
+        )
+      })}
     </section>
   )
 }
