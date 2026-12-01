@@ -76,6 +76,22 @@ const logos: Record<string, { icon: IconType; color?: string }> = {
   OpenSSL: { icon: SiOpenssl },
 }
 
+export function hasTechLogo(name: string) {
+  return name in logos
+}
+
+// Solo el logo, grande y sin recuadro; el nombre aparece como tooltip al pasar el
+// mouse y queda disponible para lectores de pantalla
+export function TechLogo({ name }: { name: string }) {
+  const logo = logos[name]
+  if (!logo) return null
+  return (
+    <span role="img" aria-label={name} data-name={name} className="tech-logo">
+      <logo.icon aria-hidden="true" className="h-8 w-8" style={logo.color ? { color: logo.color } : undefined} />
+    </span>
+  )
+}
+
 export function TechBadge({ name }: { name: string }) {
   const logo = logos[name]
   return (

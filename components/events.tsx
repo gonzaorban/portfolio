@@ -19,10 +19,12 @@ import {
   BandProse,
   BandHighlights,
   BandStats,
+  BandGallery,
   accentStyles,
   type BandAccent,
   type BandHighlight,
   type BandImage,
+  type BandPhoto,
   type BandLink,
   type BandStat,
 } from "@/components/feature-band"
@@ -44,8 +46,10 @@ interface CommunityEvent {
   // Un string es un parrafo; una lista se muestra como varios parrafos
   description: string | string[]
   stats?: BandStat[]
-  // Fotos en public/events: pasan en carrusel por la portada, empezando por la primera
-  photos?: BandImage[]
+  // Portada de la franja (public/events): una sola foto y obligatoriamente horizontal
+  cover: BandImage
+  // Resto de las fotos: se acomodan abajo segun su tamaño real (width/height en pixeles)
+  photos?: BandPhoto[]
   highlights?: BandHighlight[]
   icon: typeof Users
   accent: BandAccent
@@ -71,32 +75,44 @@ const events: CommunityEvent[] = [
       { value: "30+", label: "equipos" },
       { value: "100+", label: "participantes" },
     ],
+    cover: {
+      src: "/events/ctf-conaiisi-2026-premiacion.jpg",
+      alt: "Equipo organizador frente al público durante la premiación, con el ranking proyectado",
+      width: 1600,
+      height: 1200,
+      // Se muestra la mitad de abajo de la foto: las personas suben y el techo queda fuera
+      position: "center 92%",
+    },
     photos: [
-      {
-        src: "/events/ctf-conaiisi-2026-premiacion.jpg",
-        alt: "Equipo organizador frente al público durante la premiación, con el ranking proyectado",
-      },
       {
         src: "/events/ctf-conaiisi-2026-publico.jpg",
         alt: "Selfie con el aula llena de participantes del CTF CoNaIISI 2026",
+        width: 1600,
+        height: 1200,
       },
       {
         src: "/events/ctf-conaiisi-2026-equipo.jpg",
         alt: "Equipo organizador del CTF CoNaIISI 2026 posando frente al pizarrón",
-        // Foto vertical: se encuadra arriba para no cortar las caras en la portada apaisada
-        position: "center 42%",
+        width: 1200,
+        height: 1600,
       },
       {
         src: "/events/ctf-conaiisi-2026-laboratorio.jpg",
         alt: "Equipos resolviendo los desafíos del CTF en un laboratorio de computadoras",
+        width: 532,
+        height: 440,
       },
       {
         src: "/events/ctf-conaiisi-2026-laboratorio-2.jpg",
         alt: "Participantes compitiendo en otro laboratorio de la facultad",
+        width: 532,
+        height: 440,
       },
       {
         src: "/events/ctf-conaiisi-2026-aula.jpg",
         alt: "Participantes con sus notebooks resolviendo desafíos en un aula",
+        width: 532,
+        height: 440,
       },
     ],
     highlights: [
@@ -127,18 +143,26 @@ const events: CommunityEvent[] = [
       { value: "450+", label: "inscriptos" },
       { value: "3.ª", label: "meetup de la comunidad" },
     ],
+    cover: {
+      src: "/events/v0-meetup-resistencia-apertura.jpg",
+      alt: "Apertura de la v0 Meetup en el escenario, con el logo de v0 proyectado",
+      width: 1280,
+      height: 720,
+      // Encuadre un poco hacia arriba para que entre el logo de v0 proyectado
+      position: "center 25%",
+    },
     photos: [
       {
         src: "/events/v0-meetup-resistencia-charla.jpg",
         alt: "Charla sobre gobierno de la ciberseguridad en la era de la IA vista desde el público",
+        width: 1280,
+        height: 853,
       },
       {
         src: "/events/v0-meetup-resistencia-publico.jpg",
         alt: "Sala de la Casa de las Culturas llena de asistentes durante la v0 Meetup",
-      },
-      {
-        src: "/events/v0-meetup-resistencia-apertura.jpg",
-        alt: "Apertura de la v0 Meetup en el escenario, con el logo de v0 proyectado",
+        width: 1280,
+        height: 720,
       },
     ],
     highlights: [
@@ -179,7 +203,7 @@ export function Events() {
             title={event.title}
             icon={event.icon}
             accent={event.accent}
-            cover={event.photos}
+            cover={event.cover}
             links={links}
             meta={
               <>
@@ -214,6 +238,7 @@ export function Events() {
             {event.stats && <BandStats items={event.stats} accent={event.accent} />}
             <BandProse text={event.description} />
             {event.highlights && <BandHighlights items={event.highlights} accent={event.accent} />}
+            {event.photos && <BandGallery photos={event.photos} />}
           </FeatureBand>
         )
       })}
