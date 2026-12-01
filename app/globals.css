@@ -574,21 +574,12 @@
   }
 }
 
-/* Retrato del Hero: se desvanece hacia todos los bordes (el elipse llega a
-   transparente justo en el borde de la imagen, asi no queda ningun lado recto)
-   y, sobre todo, hacia abajo, donde se apoyan la ubicacion y el nombre.
-   Esta centrado un poco a la izquierda y arriba, donde esta la cara. */
+/* Retrato del Hero: se ve casi completo y solo se apaga cerca de los bordes
+   (mascara horizontal x vertical, sin el ovalo cerrado que hacia efecto
+   zoom). Abajo se desvanece mas, donde se superpone la terminal. */
 .hero-portrait {
   mask-image:
-    radial-gradient(ellipse 50% 50% at 46% 44%, black 38%, transparent 100%),
-    linear-gradient(to bottom, black 50%, transparent 90%);
+    linear-gradient(to right, transparent 0%, black 20%, black 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 62%, transparent 100%);
   mask-composite: intersect;
-}
-
-/* En tema claro el fondo oscuro de la foto se apaga antes, para que no quede
-   una mancha oscura alrededor de la cara */
-:root:not(.dark) .hero-portrait {
-  mask-image:
-    radial-gradient(ellipse 46% 46% at 46% 44%, black 28%, transparent 100%),
-    linear-gradient(to bottom, black 45%, transparent 85%);
 }

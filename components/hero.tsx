@@ -23,44 +23,22 @@ export function Hero() {
     <section className="min-h-svh flex flex-col justify-center pt-24 pb-16 lg:py-20 relative overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none" />
-      
-      {/* En desktop: presentacion a la izquierda y terminal a la derecha */}
-      <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-2 xl:gap-20">
-        <div>
-          {/* Retrato desvanecido sobre el fondo, como las portadas de las franjas:
-              sin borde ni esquinas, con un brillo esmeralda/azul detras */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-            className="relative w-72 sm:w-80 xl:w-96 2xl:w-[28rem]"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute inset-[10%] rounded-full bg-gradient-to-br from-primary/30 via-accent/20 to-transparent blur-3xl"
-            />
-            <img
-              src="/foto-perfil.jpg"
-              alt="Gonzalo Orban hablando con un micrófono sobre un escenario"
-              width={800}
-              height={1000}
-              fetchPriority="high"
-              className="hero-portrait relative aspect-[4/5] w-full object-cover"
-            />
-          </motion.div>
 
-          {/* La ubicacion y el nombre se apoyan sobre la parte desvanecida del retrato */}
+      {/* Desktop: presentacion a la izquierda; retrato a la derecha (mirando hacia el
+          nombre) con la terminal superpuesta abajo. Celular: retrato, texto y terminal. */}
+      <div className="container-wide relative z-10 grid items-center gap-8 lg:grid-cols-2 xl:gap-20">
+        <div className="order-2 lg:order-1">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="relative -mt-16 sm:-mt-20 mb-8 flex items-center gap-2 text-muted-foreground"
+            className="mb-8 flex items-center gap-2 text-muted-foreground"
           >
             <MapPin className="w-4 h-4" />
             <span className="text-sm font-mono">Resistencia, Chaco, Argentina</span>
           </motion.div>
 
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -70,7 +48,7 @@ export function Hero() {
             <span className="text-primary whitespace-nowrap">Orban</span>
           </motion.h1>
 
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -79,7 +57,7 @@ export function Hero() {
             Desarrollando Sistemas Seguros y Escalables. Apasionado por la arquitectura de software y la ciberseguridad.
           </motion.p>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -100,7 +78,37 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <Terminal />
+        <div className="relative order-1 lg:order-2">
+          {/* Retrato desvanecido sobre el fondo, con un brillo esmeralda/azul detras */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+            className="relative"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-[15%] rounded-full bg-gradient-to-br from-primary/30 via-accent/20 to-transparent blur-3xl"
+            />
+            <img
+              src="/foto-perfil.jpg"
+              alt="Gonzalo Orban hablando con un micrófono sobre un escenario"
+              width={1200}
+              height={1534}
+              fetchPriority="high"
+              className="hero-portrait relative mx-auto h-[min(55svh,460px)] w-auto lg:h-[min(70svh,700px)]"
+            />
+          </motion.div>
+
+          {/* En desktop la terminal se superpone a la parte baja (ya desvanecida) del retrato */}
+          <div className="relative -mt-40 hidden lg:-ml-12 lg:block lg:w-[80%]">
+            <Terminal />
+          </div>
+        </div>
+
+        <div className="order-3 lg:hidden">
+          <Terminal />
+        </div>
       </div>
     </section>
   )
