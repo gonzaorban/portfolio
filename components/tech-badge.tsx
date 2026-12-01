@@ -18,7 +18,6 @@ import {
   SiNestjs,
   SiNextdotjs,
   SiNginx,
-  SiOpenssl,
   SiOwasp,
   SiPostgresql,
   SiPython,
@@ -73,7 +72,7 @@ const logos: Record<string, { icon: IconType; color?: string }> = {
   "Burp Suite": { icon: SiBurpsuite, color: "#FF6633" },
   "OWASP Top 10": { icon: SiOwasp },
   Hashcat: { icon: SiHashcat },
-  OpenSSL: { icon: SiOpenssl },
+  // OpenSSL queda sin logo: el suyo es solo el nombre en letra chica y no se lee
 }
 
 export function hasTechLogo(name: string) {
@@ -117,21 +116,5 @@ export function TechLogoList({ items }: { items: string[] }) {
         </ul>
       )}
     </div>
-  )
-}
-
-export function TechBadge({ name }: { name: string }) {
-  const logo = logos[name]
-  return (
-    <span className="tech-badge">
-      {logo && (
-        <logo.icon
-          aria-hidden="true"
-          className="tech-badge-icon"
-          style={logo.color ? { color: logo.color } : undefined}
-        />
-      )}
-      {name}
-    </span>
   )
 }

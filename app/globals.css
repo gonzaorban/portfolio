@@ -219,37 +219,6 @@
   border-color: color-mix(in oklch, var(--foreground) 14%, transparent);
 }
 
-/* Badge unificado para tecnologías (mismo estilo + glow al hover) */
-.tech-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  padding: 0.375rem 0.625rem;
-  border-radius: 0.375rem;
-  background: color-mix(in oklch, var(--foreground) 4%, transparent);
-  color: var(--muted-foreground);
-  border: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
-  transition: all 0.3s ease;
-  cursor: default;
-}
-
-/* Logo de la tecnologia (components/tech-badge.tsx) */
-.tech-badge-icon {
-  width: 0.875rem;
-  height: 0.875rem;
-  flex-shrink: 0;
-}
-
-.tech-badge:hover {
-  color: var(--foreground);
-  background: color-mix(in oklch, var(--foreground) 8%, transparent);
-  border-color: color-mix(in oklch, var(--primary) 40%, transparent);
-  box-shadow: 0 0 12px color-mix(in oklch, var(--primary) 30%, transparent);
-}
-
 /* ---------------------------------------------------------------
    Links: LinkedIn / repositorio / perfil
    Colores por tema (variables --linkedin*) + subrayado animado y lift.
