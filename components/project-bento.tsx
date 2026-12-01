@@ -23,7 +23,6 @@ import {
   BandHighlights,
   BandAsideBlock,
   BandTech,
-  BandLinks,
   accentStyles,
   type BandAccent,
   type BandHighlight,
@@ -96,9 +95,9 @@ export function ProjectBento() {
 
       {projects.map((project, index) => {
         const links: BandLink[] = [
-          project.liveUrl && { url: project.liveUrl, label: "Ver Deploy", icon: Globe, className: "link-live" },
-          project.repoUrl && { url: project.repoUrl, label: "Ver Repositorio", icon: Github, className: "link-repo" },
-          project.linkedinUrl && { url: project.linkedinUrl, label: "LinkedIn", icon: Linkedin, className: "link-linkedin" },
+          project.liveUrl && { url: project.liveUrl, label: "Ver deploy", icon: Globe },
+          project.repoUrl && { url: project.repoUrl, label: "Repositorio", icon: Github },
+          project.linkedinUrl && { url: project.linkedinUrl, label: "LinkedIn", icon: Linkedin },
         ].filter((link): link is BandLink => Boolean(link))
 
         return (
@@ -112,6 +111,7 @@ export function ProjectBento() {
             icon={project.icon}
             accent={project.accent}
             cover={project.cover}
+            links={links}
             meta={
               <>
                 <span className={`font-mono ${accentStyles[project.accent].text}`}>{project.role}</span>
@@ -128,11 +128,6 @@ export function ProjectBento() {
                 <BandAsideBlock title="Stack">
                   <BandTech items={project.tech} />
                 </BandAsideBlock>
-                {links.length > 0 && (
-                  <BandAsideBlock title="Links">
-                    <BandLinks links={links} />
-                  </BandAsideBlock>
-                )}
               </>
             }
           >

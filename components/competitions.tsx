@@ -27,7 +27,6 @@ import {
   BandHighlights,
   BandAsideBlock,
   BandTech,
-  BandLinks,
   accentStyles,
   type BandAccent,
   type BandHighlight,
@@ -208,14 +207,14 @@ const competitions: Competition[] = [
   },
 ]
 
-// Cada tipo de link reutiliza un estilo existente de globals.css
-const linkStyles: Record<CompetitionLink["kind"], { icon: typeof Trophy; className: string }> = {
-  repo: { icon: Github, className: "link-repo" },
-  linkedin: { icon: Linkedin, className: "link-linkedin" },
-  video: { icon: PlayCircle, className: "link-live" },
-  prototype: { icon: MonitorSmartphone, className: "link-repo" },
-  icpc: { icon: UserRound, className: "link-highlight" },
-  event: { icon: ExternalLink, className: "link-live" },
+// Icono de cada tipo de link (se muestran como botones en la portada)
+const linkIcons: Record<CompetitionLink["kind"], typeof Trophy> = {
+  repo: Github,
+  linkedin: Linkedin,
+  video: PlayCircle,
+  prototype: MonitorSmartphone,
+  icpc: UserRound,
+  event: ExternalLink,
 }
 
 // Puestos de podio (1.º a 3.º) se destacan con medalla en ambar
@@ -241,10 +240,8 @@ export function Competitions() {
         const links: BandLink[] = competition.links.map((link) => ({
           url: link.url,
           label: link.label,
-          icon: linkStyles[link.kind].icon,
-          className: linkStyles[link.kind].className,
+          icon: linkIcons[link.kind],
         }))
-        const hasAside = Boolean(competition.tech) || links.length > 0
 
         return (
           <FeatureBand
@@ -257,6 +254,7 @@ export function Competitions() {
             icon={competition.icon}
             accent={competition.accent}
             cover={competition.cover}
+            links={links}
             meta={
               <>
                 {competition.role && (
@@ -275,19 +273,10 @@ export function Competitions() {
               )
             }
             aside={
-              hasAside && (
-                <>
-                  {competition.tech && (
-                    <BandAsideBlock title="Herramientas">
-                      <BandTech items={competition.tech} />
-                    </BandAsideBlock>
-                  )}
-                  {links.length > 0 && (
-                    <BandAsideBlock title="Links">
-                      <BandLinks links={links} />
-                    </BandAsideBlock>
-                  )}
-                </>
+              competition.tech && (
+                <BandAsideBlock title="Herramientas">
+                  <BandTech items={competition.tech} />
+                </BandAsideBlock>
               )
             }
           >

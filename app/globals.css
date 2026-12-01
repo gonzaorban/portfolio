@@ -481,5 +481,93 @@
       color-mix(in oklch, var(--page-bg) 50%, transparent) 40%,
       transparent 70%
     ),
+    /* Desde la izquierda, detras del titulo: sostiene el contraste sobre fotos muy claras */
+    linear-gradient(to right, color-mix(in oklch, var(--page-bg) 60%, transparent) 0%, transparent 55%),
     linear-gradient(to bottom, color-mix(in oklch, var(--page-bg) 55%, transparent) 0%, transparent 22%);
+}
+
+/* Botones de links en la portada de cada franja. El principal va relleno con
+   el color de texto (contrasta en ambos temas y con cualquier acento); los
+   secundarios, translucidos con desenfoque para leerse sobre la foto. */
+.band-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.band-button:hover,
+.band-button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.band-button-primary {
+  background: var(--foreground);
+  color: var(--page-bg);
+}
+
+.band-button-primary:hover,
+.band-button-primary:focus-visible {
+  box-shadow: 0 8px 24px color-mix(in oklch, var(--band-accent) 35%, transparent);
+}
+
+.band-button-secondary {
+  background: color-mix(in oklch, var(--page-bg) 55%, transparent);
+  color: var(--foreground);
+  border: 1px solid color-mix(in oklch, var(--foreground) 18%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.band-button-secondary:hover,
+.band-button-secondary:focus-visible {
+  border-color: color-mix(in oklch, var(--band-accent) 60%, transparent);
+  background: color-mix(in oklch, var(--page-bg) 75%, transparent);
+}
+
+/* La flecha se desplaza en diagonal al pasar el mouse */
+.band-button-arrow {
+  opacity: 0.6;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.band-button:hover .band-button-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* Flechas del carrusel de la portada */
+.band-carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--page-bg) 55%, transparent);
+  border: 1px solid color-mix(in oklch, var(--foreground) 18%, transparent);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.band-carousel-arrow:hover,
+.band-carousel-arrow:focus-visible {
+  border-color: color-mix(in oklch, var(--band-accent) 60%, transparent);
+  background: color-mix(in oklch, var(--page-bg) 75%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-button,
+  .band-button-arrow {
+    transition: none;
+  }
+  .band-button:hover,
+  .band-button:hover .band-button-arrow {
+    transform: none;
+  }
 }

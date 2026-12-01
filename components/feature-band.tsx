@@ -1,18 +1,22 @@
 "use client"
 
-import type { CSSProperties, ReactNode } from "react"
-import { motion } from "framer-motion"
-import type { LucideIcon } from "lucide-react"
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from "react"
+import { motion, useInView, useReducedMotion } from "framer-motion"
+import { ArrowUpRight, ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { TechBadge } from "@/components/tech-badge"
 
 /* ---------------------------------------------------------------
    Franja full bleed: cada item de la landing (proyecto, competencia,
    evento, investigacion) se muestra como un caso de estudio a todo el
-   ancho. Arriba va la portada (imagen o, si no hay, un fondo generado con
-   el color de acento y el icono) con el titulo encima; abajo, el contenido
-   en dos columnas: cuerpo a la izquierda y ficha lateral a la derecha.
+   ancho. Arriba va la portada (una imagen, varias en carrusel o, si no
+   hay, un fondo generado con el color de acento y el icono) con el titulo
+   y los links como botones encima; abajo, el contenido en dos columnas:
+   cuerpo a la izquierda y ficha lateral a la derecha.
    --------------------------------------------------------------- */
+
+// Tiempo que se muestra cada foto del carrusel antes de pasar a la siguiente
+const SLIDE_MS = 6000
 
 export type BandAccent = "primary" | "accent" | "highlight"
 
@@ -40,6 +44,14 @@ export const accentStyles: Record<BandAccent, { text: string; textSoft: string; 
 export interface BandImage {
   src: string
   alt: string
+  // Encuadre dentro de la portada (object-position), p. ej. "center 30%" para no cortar cabezas
+  position?: string
+}
+
+export interface BandLink {
+  url: string
+  label: string
+  icon: LucideIcon
 }
 
 interface FeatureBandProps {
@@ -52,14 +64,17 @@ interface FeatureBandProps {
   title: string
   icon: LucideIcon
   accent: BandAccent
-  cover?: BandImage
+  // Una imagen o varias: con mas de una, la portada es un carrusel
+  cover?: BandImage | BandImage[]
   // Linea bajo el titulo: rol, fecha, lugar...
   meta?: ReactNode
   // Distintivo destacado bajo la linea de meta (p. ej. un puesto obtenido)
   badge?: ReactNode
+  // Botones en la portada; el primero es el principal (relleno)
+  links?: BandLink[]
   // Columna principal
   children: ReactNode
-  // Ficha lateral (stack, links...)
+  // Ficha lateral (stack, temas...)
   aside?: ReactNode
 }
 
@@ -76,12 +91,16 @@ export function FeatureBand({
   cover,
   meta,
   badge,
+  links = [],
   children,
   aside,
 }: FeatureBandProps) {
   const styles = accentStyles[accent]
   // Los titulos largos (p. ej. el del paper) bajan un escalon para no ocupar media pantalla
   const longTitle = title.length > 60
+  const images = cover ? [cover].flat() : []
+  const hasImage = images.length > 0
+  const carousel = useCarousel(images.length)
 
   return (
     <article
@@ -91,18 +110,39 @@ export function FeatureBand({
     >
       {/* Portada a todo el ancho */}
       <div
+        ref={carousel.ref}
+        {...carousel.handlers}
+        // Altura minima (no fija): si el titulo y los botones no entran, por ejemplo en
+        // celular, la portada crece en vez de cortar el contenido por arriba
         className={cn(
-          "relative flex items-end overflow-hidden",
-          cover ? "h-[68svh] min-h-[420px] max-h-[760px]" : "h-[46svh] min-h-[340px] max-h-[520px]",
+          "relative flex items-end overflow-hidden pt-28",
+          hasImage ? "min-h-[clamp(460px,68svh,760px)]" : "min-h-[clamp(380px,46svh,540px)]",
         )}
       >
-        {cover ? (
-          <img
-            src={cover.src}
-            alt={cover.alt}
-            loading="lazy"
-            className="band-cover absolute inset-0 h-full w-full object-cover"
-          />
+        {hasImage ? (
+          images.map((image, i) => {
+            const active = i === carousel.active
+            return (
+              <img
+                key={image.src}
+                src={image.src}
+                alt={active ? image.alt : ""}
+                aria-hidden={!active}
+                loading="lazy"
+                style={{ objectPosition: image.position }}
+                className={cn(
+                  "band-cover absolute inset-0 h-full w-full object-cover",
+                  // Fundido entre fotos y un zoom lento sobre la activa (solo en carrusel)
+                  carousel.enabled &&
+                    "transition-[opacity,transform] ease-out motion-reduce:transform-none motion-reduce:transition-none",
+                  // La que sale vuelve a su escala recien cuando ya es invisible, para que no salte
+                  carousel.enabled &&
+                    (active ? "scale-[1.06] duration-[1200ms,7000ms]" : "scale-100 duration-[1200ms,0ms] delay-[0ms,1200ms]"),
+                  active ? "opacity-100" : "opacity-0",
+                )}
+              />
+            )
+          })
         ) : (
           <div aria-hidden="true" className="band-fallback absolute inset-0">
             <Icon
@@ -116,7 +156,7 @@ export function FeatureBand({
         )}
 
         {/* Velo de contraste para el titulo; el fondo generado no lo necesita */}
-        {cover && <div aria-hidden="true" className="band-scrim-cover absolute inset-0" />}
+        {hasImage && <div aria-hidden="true" className="band-scrim-cover absolute inset-0" />}
 
         {/* Hairline superior con el acento del item, separa una franja de la anterior */}
         <div
@@ -154,6 +194,39 @@ export function FeatureBand({
           )}
 
           {badge && <div className="mt-4">{badge}</div>}
+
+          {/* Botones de links y, si hay varias fotos, los controles del carrusel */}
+          {(links.length > 0 || carousel.enabled) && (
+            <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+              {links.length > 0 && (
+                <div className="flex flex-wrap gap-2.5">
+                  {links.map((link, i) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn("band-button", i === 0 ? "band-button-primary" : "band-button-secondary")}
+                    >
+                      <link.icon className="h-4 w-4" />
+                      {link.label}
+                      <ArrowUpRight className="band-button-arrow h-3.5 w-3.5" />
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              {carousel.enabled && (
+                <CarouselControls
+                  count={images.length}
+                  active={carousel.active}
+                  onSelect={carousel.goTo}
+                  onPrev={carousel.prev}
+                  onNext={carousel.next}
+                />
+              )}
+            </div>
+          )}
         </motion.div>
       </div>
 
@@ -256,41 +329,6 @@ export function BandStats({ items, accent }: { items: BandStat[]; accent: BandAc
   )
 }
 
-// Galeria de fotos sin huecos: 2 columnas en celular y 3 desde md (2 si son 2 o 4 fotos).
-// Cuando la cuenta no cierra, la primera foto ocupa dos columnas.
-export function BandGallery({ photos }: { photos: BandImage[] }) {
-  const n = photos.length
-  if (n === 0) return null
-  const threeCols = n !== 2 && n !== 4
-  const oddMobile = n % 2 === 1
-  const wideOnMd = threeCols && n % 3 === 2
-  return (
-    <div className={cn("grid grid-cols-2 gap-3", threeCols && "md:grid-cols-3")}>
-      {photos.map((photo, i) => (
-        <a
-          key={photo.src}
-          href={photo.src}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            "group/photo block overflow-hidden rounded-lg border border-border/40",
-            i === 0 && oddMobile && "col-span-2",
-            i === 0 && wideOnMd && "md:col-span-2",
-            i === 0 && oddMobile && threeCols && !wideOnMd && "md:col-span-1",
-          )}
-        >
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            loading="lazy"
-            className="aspect-[4/3] h-full w-full object-cover transition-transform duration-500 group-hover/photo:scale-105"
-          />
-        </a>
-      ))}
-    </div>
-  )
-}
-
 // Bloque de la ficha lateral con titulo en mono
 export function BandAsideBlock({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -311,34 +349,6 @@ export function BandTech({ items }: { items: string[] }) {
   )
 }
 
-export interface BandLink {
-  url: string
-  label: string
-  icon: LucideIcon
-  // Clase de color de globals.css (link-live, link-repo, link-linkedin...)
-  className: string
-}
-
-export function BandLinks({ links }: { links: BandLink[] }) {
-  return (
-    <ul className="space-y-2.5">
-      {links.map((link) => (
-        <li key={link.url}>
-          <a
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn("link-anim text-sm font-medium", link.className)}
-          >
-            <link.icon className="h-4 w-4" />
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 // Encabezado de cada seccion (Experiencia, Competencias...), sobre las franjas
 export function SectionHeading({ icon: Icon, title, subtitle }: { icon: LucideIcon; title: string; subtitle?: string }) {
   return (
@@ -355,6 +365,98 @@ export function SectionHeading({ icon: Icon, title, subtitle }: { icon: LucideIc
         </div>
         {subtitle && <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{subtitle}</p>}
       </motion.div>
+    </div>
+  )
+}
+
+/* ----------------------------- Carrusel ----------------------------- */
+
+// Estado del carrusel de la portada: avanza solo mientras la franja esta en
+// pantalla, se pausa con el mouse encima o con foco dentro, no avanza solo si
+// el usuario pidio menos movimiento, y responde a deslizar en celular.
+function useCarousel(count: number) {
+  const enabled = count > 1
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { amount: 0.5 })
+  const reduceMotion = useReducedMotion()
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const touchX = useRef<number | null>(null)
+
+  const goTo = (i: number) => setActive(((i % count) + count) % count)
+  const next = () => goTo(active + 1)
+  const prev = () => goTo(active - 1)
+
+  useEffect(() => {
+    if (!enabled || paused || !inView || reduceMotion) return
+    const timer = setTimeout(() => setActive((i) => (i + 1) % count), SLIDE_MS)
+    return () => clearTimeout(timer)
+  }, [enabled, paused, inView, reduceMotion, active, count])
+
+  const handlers = enabled
+    ? {
+        onMouseEnter: () => setPaused(true),
+        onMouseLeave: () => setPaused(false),
+        onFocus: () => setPaused(true),
+        onBlur: () => setPaused(false),
+        onTouchStart: (e: TouchEvent) => {
+          touchX.current = e.touches[0].clientX
+        },
+        onTouchEnd: (e: TouchEvent) => {
+          if (touchX.current === null) return
+          const dx = e.changedTouches[0].clientX - touchX.current
+          touchX.current = null
+          if (Math.abs(dx) > 50) {
+            if (dx < 0) next()
+            else prev()
+          }
+        },
+      }
+    : {}
+
+  return { enabled, ref, active, goTo, next, prev, handlers }
+}
+
+function CarouselControls({
+  count,
+  active,
+  onSelect,
+  onPrev,
+  onNext,
+}: {
+  count: number
+  active: number
+  onSelect: (i: number) => void
+  onPrev: () => void
+  onNext: () => void
+}) {
+  return (
+    <div className="flex items-center gap-3">
+      <button type="button" onClick={onPrev} aria-label="Foto anterior" className="band-carousel-arrow">
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+      <div className="flex items-center">
+        {Array.from({ length: count }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => onSelect(i)}
+            aria-label={`Ver foto ${i + 1} de ${count}`}
+            aria-current={i === active}
+            className="group/dot p-1.5"
+          >
+            <span
+              className={cn(
+                "block h-1.5 rounded-full transition-all duration-300",
+                i === active ? "w-6 bg-foreground" : "w-1.5 bg-foreground/35 group-hover/dot:bg-foreground/70",
+              )}
+            />
+          </button>
+        ))}
+      </div>
+      <button type="button" onClick={onNext} aria-label="Foto siguiente" className="band-carousel-arrow">
+        <ChevronRight className="h-4 w-4" />
+      </button>
     </div>
   )
 }

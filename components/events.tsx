@@ -19,9 +19,6 @@ import {
   BandProse,
   BandHighlights,
   BandStats,
-  BandGallery,
-  BandAsideBlock,
-  BandLinks,
   accentStyles,
   type BandAccent,
   type BandHighlight,
@@ -47,7 +44,7 @@ interface CommunityEvent {
   // Un string es un parrafo; una lista se muestra como varios parrafos
   description: string | string[]
   stats?: BandStat[]
-  // Fotos en public/events; la primera es la portada de la franja y el resto forma la galeria
+  // Fotos en public/events: pasan en carrusel por la portada, empezando por la primera
   photos?: BandImage[]
   highlights?: BandHighlight[]
   icon: typeof Users
@@ -86,8 +83,9 @@ const events: CommunityEvent[] = [
       {
         src: "/events/ctf-conaiisi-2026-equipo.jpg",
         alt: "Equipo organizador del CTF CoNaIISI 2026 posando frente al pizarrón",
+        // Foto vertical: se encuadra arriba para no cortar las caras en la portada apaisada
+        position: "center 42%",
       },
-      // Fotos de la competencia con computadoras, en las filas de abajo
       {
         src: "/events/ctf-conaiisi-2026-laboratorio.jpg",
         alt: "Equipos resolviendo los desafíos del CTF en un laboratorio de computadoras",
@@ -153,10 +151,10 @@ const events: CommunityEvent[] = [
   },
 ]
 
-// Cada tipo de link reutiliza un estilo existente de globals.css
-const linkStyles: Record<EventLink["kind"], { icon: typeof Users; className: string }> = {
-  linkedin: { icon: Linkedin, className: "link-linkedin" },
-  event: { icon: ExternalLink, className: "link-live" },
+// Icono de cada tipo de link (se muestran como botones en la portada)
+const linkIcons: Record<EventLink["kind"], typeof Users> = {
+  linkedin: Linkedin,
+  event: ExternalLink,
 }
 
 export function Events() {
@@ -165,13 +163,10 @@ export function Events() {
       <SectionHeading icon={CalendarDays} title="Eventos" />
 
       {events.map((event, index) => {
-        // La primera foto es la portada de la franja; el resto va a la galeria
-        const [cover, ...gallery] = event.photos ?? []
         const links: BandLink[] = event.links.map((link) => ({
           url: link.url,
           label: link.label,
-          icon: linkStyles[link.kind].icon,
-          className: linkStyles[link.kind].className,
+          icon: linkIcons[link.kind],
         }))
 
         return (
@@ -184,7 +179,8 @@ export function Events() {
             title={event.title}
             icon={event.icon}
             accent={event.accent}
-            cover={cover}
+            cover={event.photos}
+            links={links}
             meta={
               <>
                 <span className={`font-mono ${accentStyles[event.accent].text}`}>{event.role}</span>
@@ -214,17 +210,9 @@ export function Events() {
                 )}
               </>
             }
-            aside={
-              links.length > 0 && (
-                <BandAsideBlock title="Links">
-                  <BandLinks links={links} />
-                </BandAsideBlock>
-              )
-            }
           >
             {event.stats && <BandStats items={event.stats} accent={event.accent} />}
             <BandProse text={event.description} />
-            <BandGallery photos={gallery} />
             {event.highlights && <BandHighlights items={event.highlights} accent={event.accent} />}
           </FeatureBand>
         )

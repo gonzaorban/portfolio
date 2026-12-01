@@ -8,7 +8,6 @@ import {
   BandHighlights,
   BandAsideBlock,
   BandTech,
-  BandLinks,
   type BandAccent,
   type BandHighlight,
   type BandImage,
@@ -48,12 +47,11 @@ const research: ResearchItem[] = [
     icon: Award,
     accent: "primary",
     links: [
-      { url: "https://cinaptic-ciberseguridad.app", label: "Ver Deploy", icon: Globe, className: "link-live" },
+      { url: "https://cinaptic-ciberseguridad.app", label: "Ver deploy", icon: Globe },
       {
         url: "https://www.linkedin.com/posts/gonzaorban_este-s%C3%A1bado-tuvimos-el-orgullo-de-exponer-activity-7469116587887845376-t5LU",
         label: "Exposición en el Simposio",
         icon: Linkedin,
-        className: "link-linkedin",
       },
     ],
   },
@@ -91,7 +89,6 @@ const research: ResearchItem[] = [
         url: "https://www.linkedin.com/posts/gonzaorban_presentamos-nuestro-paper-en-el-13-conaiisi-activity-7393672118036496384-Xelh",
         label: "LinkedIn",
         icon: Linkedin,
-        className: "link-linkedin",
       },
     ],
   },
@@ -113,18 +110,12 @@ export function ResearchSpotlight() {
           icon={item.icon}
           accent={item.accent}
           cover={item.cover}
+          links={item.links}
           meta={<span>{item.context}</span>}
           aside={
-            <>
-              <BandAsideBlock title="Temas">
-                <BandTech items={item.tags} />
-              </BandAsideBlock>
-              {item.links.length > 0 && (
-                <BandAsideBlock title="Links">
-                  <BandLinks links={item.links} />
-                </BandAsideBlock>
-              )}
-            </>
+            <BandAsideBlock title="Temas">
+              <BandTech items={item.tags} />
+            </BandAsideBlock>
           }
         >
           <BandProse text={item.description} />
