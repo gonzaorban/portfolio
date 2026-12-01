@@ -23,11 +23,12 @@ export function Hero() {
     <section className="min-h-svh flex flex-col justify-center pt-24 pb-16 lg:py-20 relative overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none" />
-      
-      {/* En desktop: presentacion a la izquierda y terminal a la derecha */}
-      <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-2 xl:gap-20">
-        <div>
-          <motion.div 
+
+      {/* Desktop: presentacion a la izquierda; retrato a la derecha (mirando hacia el
+          nombre) con la terminal superpuesta abajo. Celular: retrato, texto y terminal. */}
+      <div className="container-wide relative z-10 grid items-center gap-8 lg:grid-cols-2 xl:gap-20">
+        <div className="order-2 lg:order-1">
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -37,7 +38,7 @@ export function Hero() {
             <span className="text-sm font-mono">Resistencia, Chaco, Argentina</span>
           </motion.div>
 
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -47,7 +48,7 @@ export function Hero() {
             <span className="text-primary whitespace-nowrap">Orban</span>
           </motion.h1>
 
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -56,7 +57,7 @@ export function Hero() {
             Desarrollando Sistemas Seguros y Escalables. Apasionado por la arquitectura de software y la ciberseguridad.
           </motion.p>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -77,7 +78,41 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <Terminal />
+        {/* En desktop el retrato y la terminal comparten este ancho, asi la foto nunca
+            se pasa de los bordes de la terminal */}
+        <div className="relative order-1 lg:order-2 lg:-ml-12 lg:w-[80%]">
+          {/* Retrato desvanecido sobre el fondo, con un brillo esmeralda/azul detras */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+            className="relative"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-[15%] rounded-full bg-gradient-to-br from-primary/30 via-accent/20 to-transparent blur-3xl"
+            />
+            <img
+              src="/foto-perfil.jpg"
+              alt="Gonzalo Orban hablando con un micrófono sobre un escenario"
+              width={1200}
+              height={1534}
+              fetchPriority="high"
+              className="hero-portrait relative mx-auto h-[min(55svh,460px)] w-auto max-w-full object-cover object-top lg:h-[min(60svh,600px)]"
+            />
+          </motion.div>
+
+          {/* En desktop la terminal se superpone a la parte baja (ya desvanecida) del
+              retrato. El fondo solido detras evita que la foto se transparente a traves
+              de la terminal, que es translucida (se nota sobre todo en tema claro). */}
+          <div className="relative -mt-28 hidden rounded-lg bg-[var(--page-bg)] lg:block">
+            <Terminal />
+          </div>
+        </div>
+
+        <div className="order-3 lg:hidden">
+          <Terminal />
+        </div>
       </div>
     </section>
   )

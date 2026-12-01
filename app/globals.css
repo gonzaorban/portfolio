@@ -219,29 +219,6 @@
   border-color: color-mix(in oklch, var(--foreground) 14%, transparent);
 }
 
-/* Badge unificado para tecnologías (mismo estilo + glow al hover) */
-.tech-badge {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  padding: 0.375rem 0.625rem;
-  border-radius: 0.375rem;
-  background: color-mix(in oklch, var(--foreground) 4%, transparent);
-  color: var(--muted-foreground);
-  border: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
-  transition: all 0.3s ease;
-  cursor: default;
-}
-
-.tech-badge:hover {
-  color: var(--foreground);
-  background: color-mix(in oklch, var(--foreground) 8%, transparent);
-  border-color: color-mix(in oklch, var(--primary) 40%, transparent);
-  box-shadow: 0 0 12px color-mix(in oklch, var(--primary) 30%, transparent);
-}
-
 /* ---------------------------------------------------------------
    Links: LinkedIn / repositorio / perfil
    Colores por tema (variables --linkedin*) + subrayado animado y lift.
@@ -425,4 +402,153 @@
   .card-anim:hover {
     transform: none;
   }
+}
+
+/* ---------------------------------------------------------------
+   Franjas full bleed (components/feature-band.tsx)
+   --band-accent lo define cada franja con su color de acento.
+   --------------------------------------------------------------- */
+
+/* Portada generada cuando el item no tiene imagen: brillos del acento y
+   una cuadricula mas grande que la de la pagina, desvanecida hacia los bordes */
+.band-fallback {
+  background:
+    radial-gradient(ellipse 55% 75% at 82% 35%, color-mix(in oklch, var(--band-accent) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 60% at 8% 95%, color-mix(in oklch, var(--band-accent) 10%, transparent), transparent 70%);
+  /* Igual que la foto: se apaga hacia abajo para no cortar el icono ni el brillo */
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+.band-fallback::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--band-accent) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--band-accent) 14%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 60% 80% at 75% 40%, black, transparent 75%);
+}
+
+/* La foto de portada se desvanece hacia abajo con una mascara (en vez de
+   pintarla con el color de fondo), asi la cuadricula de la pagina sigue
+   visible y no queda una costura donde termina la portada. */
+.band-cover {
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+/* Velo sobre la portada: da contraste al titulo en ambos temas (usa
+   --page-bg, y el titulo usa el color de texto del tema). Se apaga en el
+   borde inferior para fundirse con la cuadricula, y arriba oscurece un
+   poco para que la nav fija se lea sobre la foto. */
+.band-scrim-cover {
+  background:
+    linear-gradient(
+      to top,
+      transparent 0%,
+      color-mix(in oklch, var(--page-bg) 78%, transparent) 16%,
+      color-mix(in oklch, var(--page-bg) 50%, transparent) 40%,
+      transparent 70%
+    ),
+    /* Desde la izquierda, detras del titulo: sostiene el contraste sobre fotos muy claras */
+    linear-gradient(to right, color-mix(in oklch, var(--page-bg) 60%, transparent) 0%, transparent 55%),
+    linear-gradient(to bottom, color-mix(in oklch, var(--page-bg) 55%, transparent) 0%, transparent 22%);
+}
+
+/* Botones de links en la portada de cada franja: todos translucidos, con
+   desenfoque para leerse sobre la foto, y el borde toma el acento al hover. */
+.band-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--page-bg) 45%, transparent);
+  border: 1px solid color-mix(in oklch, var(--foreground) 18%, transparent);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.band-button:hover,
+.band-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklch, var(--band-accent) 60%, transparent);
+  background: color-mix(in oklch, var(--page-bg) 65%, transparent);
+  box-shadow: 0 8px 24px color-mix(in oklch, var(--band-accent) 25%, transparent);
+}
+
+/* La flecha se desplaza en diagonal al pasar el mouse */
+.band-button-arrow {
+  opacity: 0.6;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.band-button:hover .band-button-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* Logo de tecnologia suelto (stack de cada franja): sin recuadro, crece un
+   poco al pasar el mouse y muestra el nombre como tooltip */
+.tech-logo {
+  position: relative;
+  display: inline-flex;
+  transition: transform 0.25s ease;
+}
+
+.tech-logo:hover {
+  transform: translateY(-2px) scale(1.1);
+}
+
+.tech-logo::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  white-space: nowrap;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  color: var(--foreground);
+  background: var(--popover);
+  border: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+  box-shadow: 0 6px 16px var(--shadow-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+.tech-logo:hover::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-button,
+  .band-button-arrow,
+  .tech-logo,
+  .tech-logo::after {
+    transition: none;
+  }
+  .band-button:hover,
+  .band-button:hover .band-button-arrow,
+  .tech-logo:hover {
+    transform: none;
+  }
+}
+
+/* Retrato del Hero: se ve casi completo y solo se apaga cerca de los bordes
+   (mascara horizontal x vertical, sin el ovalo cerrado que hacia efecto
+   zoom). Abajo se desvanece mas, donde se superpone la terminal. */
+.hero-portrait {
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 20%, black 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 62%, transparent 100%);
+  mask-composite: intersect;
 }

@@ -1,11 +1,9 @@
 "use client"
 
-import { motion } from "framer-motion"
 import {
   CalendarDays,
   MapPin,
   Linkedin,
-  ExternalLink,
   Users,
   Mic,
   Handshake,
@@ -13,6 +11,22 @@ import {
   Trophy,
   GraduationCap,
 } from "lucide-react"
+import {
+  FeatureBand,
+  SectionHeading,
+  MetaDot,
+  BandProse,
+  BandHighlights,
+  BandStats,
+  BandGallery,
+  accentStyles,
+  type BandAccent,
+  type BandHighlight,
+  type BandImage,
+  type BandPhoto,
+  type BandLink,
+  type BandStat,
+} from "@/components/feature-band"
 
 interface EventLink {
   url: string
@@ -20,12 +34,9 @@ interface EventLink {
   kind: "linkedin" | "event"
 }
 
-interface EventStat {
-  value: string
-  label: string
-}
-
 interface CommunityEvent {
+  // Ancla de la franja (/#slug)
+  slug: string
   title: string
   role: string
   date: string
@@ -33,17 +44,20 @@ interface CommunityEvent {
   locationUrl?: string
   // Un string es un parrafo; una lista se muestra como varios parrafos
   description: string | string[]
-  stats?: EventStat[]
-  // Fotos en public/events; con 3, la primera ocupa todo el ancho en celular
-  photos?: { src: string; alt: string }[]
-  highlights?: { icon: typeof Users; text: string }[]
+  stats?: BandStat[]
+  // Portada de la franja (public/events): una sola foto y obligatoriamente horizontal
+  cover: BandImage
+  // Resto de las fotos: se acomodan abajo segun su tamaño real (width/height en pixeles)
+  photos?: BandPhoto[]
+  highlights?: BandHighlight[]
   icon: typeof Users
-  accent: "highlight" | "accent" | "primary"
+  accent: BandAccent
   links: EventLink[]
 }
 
 const events: CommunityEvent[] = [
   {
+    slug: "ctf-conaiisi-2026",
     title: "CTF CoNaIISI 2026",
     role: "Co-organizador",
     date: "13/11/2026",
@@ -60,31 +74,44 @@ const events: CommunityEvent[] = [
       { value: "30+", label: "equipos" },
       { value: "100+", label: "participantes" },
     ],
+    cover: {
+      src: "/events/ctf-conaiisi-2026-premiacion.jpg",
+      alt: "Equipo organizador frente al público durante la premiación, con el ranking proyectado",
+      width: 1600,
+      height: 1200,
+      // Se muestra la mitad de abajo de la foto: las personas suben y el techo queda fuera
+      position: "center 92%",
+    },
     photos: [
       {
         src: "/events/ctf-conaiisi-2026-publico.jpg",
         alt: "Selfie con el aula llena de participantes del CTF CoNaIISI 2026",
-      },
-      {
-        src: "/events/ctf-conaiisi-2026-premiacion.jpg",
-        alt: "Equipo organizador frente al público durante la premiación, con el ranking proyectado",
+        width: 1600,
+        height: 1200,
       },
       {
         src: "/events/ctf-conaiisi-2026-equipo.jpg",
         alt: "Equipo organizador del CTF CoNaIISI 2026 posando frente al pizarrón",
+        width: 1200,
+        height: 1600,
       },
-      // Fotos de la competencia con computadoras, en las filas de abajo
       {
         src: "/events/ctf-conaiisi-2026-laboratorio.jpg",
         alt: "Equipos resolviendo los desafíos del CTF en un laboratorio de computadoras",
+        width: 532,
+        height: 440,
       },
       {
         src: "/events/ctf-conaiisi-2026-laboratorio-2.jpg",
         alt: "Participantes compitiendo en otro laboratorio de la facultad",
+        width: 532,
+        height: 440,
       },
       {
         src: "/events/ctf-conaiisi-2026-aula.jpg",
         alt: "Participantes con sus notebooks resolviendo desafíos en un aula",
+        width: 532,
+        height: 440,
       },
     ],
     highlights: [
@@ -100,6 +127,7 @@ const events: CommunityEvent[] = [
     links: [{ url: "https://lnkd.in/p/dGQcKc6p", label: "LinkedIn", kind: "linkedin" }],
   },
   {
+    slug: "v0-meetup-resistencia",
     title: "v0 Meetup Resistencia",
     role: "Co-organizador",
     date: "28/03/2026",
@@ -114,18 +142,26 @@ const events: CommunityEvent[] = [
       { value: "450+", label: "inscriptos" },
       { value: "3.ª", label: "meetup de la comunidad" },
     ],
+    cover: {
+      src: "/events/v0-meetup-resistencia-apertura.jpg",
+      alt: "Apertura de la v0 Meetup en el escenario, con el logo de v0 proyectado",
+      width: 1280,
+      height: 720,
+      // Encuadre un poco hacia arriba para que entre el logo de v0 proyectado
+      position: "center 25%",
+    },
     photos: [
-      {
-        src: "/events/v0-meetup-resistencia-publico.jpg",
-        alt: "Sala de la Casa de las Culturas llena de asistentes durante la v0 Meetup",
-      },
-      {
-        src: "/events/v0-meetup-resistencia-apertura.jpg",
-        alt: "Apertura de la v0 Meetup en el escenario, con el logo de v0 proyectado",
-      },
       {
         src: "/events/v0-meetup-resistencia-charla.jpg",
         alt: "Charla sobre gobierno de la ciberseguridad en la era de la IA vista desde el público",
+        width: 1280,
+        height: 853,
+      },
+      {
+        src: "/events/v0-meetup-resistencia-publico.jpg",
+        alt: "Sala de la Casa de las Culturas llena de asistentes durante la v0 Meetup",
+        width: 1280,
+        height: 720,
       },
     ],
     highlights: [
@@ -138,179 +174,74 @@ const events: CommunityEvent[] = [
   },
 ]
 
-const accentStyles: Record<CommunityEvent["accent"], { text: string; textHover: string; textSoft: string; bg: string }> = {
-  primary: {
-    text: "text-primary",
-    textHover: "group-hover:text-primary",
-    textSoft: "text-primary/70",
-    bg: "bg-primary/10",
-  },
-  highlight: {
-    text: "text-highlight",
-    textHover: "group-hover:text-highlight",
-    textSoft: "text-highlight/70",
-    bg: "bg-highlight/10",
-  },
-  accent: {
-    text: "text-accent",
-    textHover: "group-hover:text-accent",
-    textSoft: "text-accent/70",
-    bg: "bg-accent/10",
-  },
-}
-
-// Cada tipo de link reutiliza un estilo existente de globals.css
-const linkStyles: Record<EventLink["kind"], { icon: typeof Users; className: string }> = {
-  linkedin: { icon: Linkedin, className: "link-linkedin" },
-  event: { icon: ExternalLink, className: "link-live" },
+// Icono de cada tipo de link (se muestran como botones en la portada)
+const linkIcons: Record<EventLink["kind"], typeof Users | undefined> = {
+  linkedin: Linkedin,
+  // Link al evento: sin icono, la flecha ya indica que es externo
+  event: undefined,
 }
 
 export function Events() {
   return (
-    <section id="eventos" className="scroll-mt-20 py-20">
-      <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-8"
-        >
-          <CalendarDays className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">Eventos</h2>
-        </motion.div>
+    <section id="eventos" className="scroll-mt-20 pt-20">
+      <SectionHeading icon={CalendarDays} title="Eventos" />
 
-        {/* Si queda una tarjeta sola en la ultima fila, ocupa todo el ancho */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {events.map((event, index) => {
-            const accent = accentStyles[event.accent]
-            return (
-              <motion.div
-                key={event.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="card-anim group flex flex-col rounded-xl border border-border/40 p-6 bg-secondary/15 md:last:odd:col-span-2"
-              >
-                {/* Header */}
-                <div className="flex items-start gap-4 mb-4">
-                  <div className={`w-12 h-12 rounded-lg ${accent.bg} flex items-center justify-center shrink-0`}>
-                    <event.icon className={`w-6 h-6 ${accent.text}`} />
-                  </div>
-                  <div>
-                    <h3 className={`font-semibold text-lg ${accent.textHover} transition-colors`}>{event.title}</h3>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
-                      <span className={`text-xs font-mono ${accent.text}`}>{event.role}</span>
-                      <span className="text-muted-foreground">·</span>
-                      <span className="text-xs text-muted-foreground">{event.date}</span>
-                    </div>
-                    {event.location &&
-                      (event.locationUrl ? (
-                        <a
-                          href={event.locationUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="Ver ubicación en Google Maps"
-                          className="flex w-fit items-center gap-1.5 mt-1 text-xs text-muted-foreground underline-offset-2 transition-colors hover:text-primary hover:underline"
-                        >
-                          <MapPin className="w-3.5 h-3.5 shrink-0" />
-                          {event.location}
-                        </a>
-                      ) : (
-                        <div className="flex items-center gap-1.5 mt-1 text-xs text-muted-foreground">
-                          <MapPin className="w-3.5 h-3.5 shrink-0" />
-                          {event.location}
-                        </div>
-                      ))}
-                  </div>
-                </div>
+      {events.map((event, index) => {
+        const links: BandLink[] = event.links.map((link) => ({
+          url: link.url,
+          label: link.label,
+          icon: linkIcons[link.kind],
+        }))
 
-                {/* Cifras del evento */}
-                {event.stats && (
-                  <dl
-                    className={`grid grid-cols-2 gap-3 mb-5 ${event.stats.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}
-                  >
-                    {event.stats.map((stat) => (
-                      <div key={stat.label} className="rounded-lg border border-border/40 bg-secondary/30 px-3 py-2.5">
-                        <dt className="sr-only">{stat.label}</dt>
-                        <dd>
-                          <span className={`block text-xl font-bold tabular-nums ${accent.text}`}>{stat.value}</span>
-                          <span className="block text-xs text-muted-foreground">{stat.label}</span>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-
-                <div className="space-y-3 mb-4">
-                  {[event.description].flat().map((paragraph) => (
-                    <p key={paragraph} className="text-sm text-muted-foreground leading-relaxed">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-
-                {/* Multiplos de 3: 3 columnas desde sm (con 3, la primera va ancha en celular); si no, grilla de 2 */}
-                {event.photos && (
-                  <div
-                    className={`grid grid-cols-2 gap-2 mb-5 ${event.photos.length % 3 === 0 ? "sm:grid-cols-3" : ""}`}
-                  >
-                    {event.photos.map((photo, i) => (
+        return (
+          <FeatureBand
+            key={event.slug}
+            id={event.slug}
+            kicker="Evento"
+            index={index}
+            total={events.length}
+            title={event.title}
+            icon={event.icon}
+            accent={event.accent}
+            cover={event.cover}
+            links={links}
+            meta={
+              <>
+                <span className={`font-mono ${accentStyles[event.accent].text}`}>{event.role}</span>
+                <MetaDot />
+                <span>{event.date}</span>
+                {event.location && (
+                  <>
+                    <MetaDot />
+                    {event.locationUrl ? (
                       <a
-                        key={photo.src}
-                        href={photo.src}
+                        href={event.locationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`block overflow-hidden rounded-lg border border-border/40 ${i === 0 && event.photos!.length === 3 ? "col-span-2 sm:col-span-1" : ""}`}
+                        title="Ver ubicación en Google Maps"
+                        className="inline-flex items-center gap-1.5 underline-offset-2 transition-colors hover:text-primary hover:underline"
                       >
-                        <img
-                          src={photo.src}
-                          alt={photo.alt}
-                          loading="lazy"
-                          className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
-                        />
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        {event.location}
                       </a>
-                    ))}
-                  </div>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        {event.location}
+                      </span>
+                    )}
+                  </>
                 )}
-
-                {event.highlights && (
-                  <div className="space-y-2 mb-5">
-                    {event.highlights.map((highlight, i) => (
-                      <div key={i} className="flex items-start gap-3 text-sm">
-                        <highlight.icon className={`w-4 h-4 mt-0.5 shrink-0 ${accent.textSoft}`} />
-                        <span className="text-muted-foreground leading-relaxed">{highlight.text}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Pie anclado abajo con los links, solo si hay alguno */}
-                {event.links.length > 0 && (
-                  <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-border/30">
-                    {event.links.map((link) => {
-                      const style = linkStyles[link.kind]
-                      return (
-                        <a
-                          key={link.url}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`link-anim ${style.className} text-sm font-medium`}
-                        >
-                          <style.icon className="w-4 h-4" />
-                          {link.label}
-                        </a>
-                      )
-                    })}
-                  </div>
-                )}
-              </motion.div>
-            )
-          })}
-        </div>
-      </div>
+              </>
+            }
+          >
+            {event.stats && <BandStats items={event.stats} accent={event.accent} />}
+            <BandProse text={event.description} />
+            {event.highlights && <BandHighlights items={event.highlights} accent={event.accent} />}
+            {event.photos && <BandGallery photos={event.photos} />}
+          </FeatureBand>
+        )
+      })}
     </section>
   )
 }
