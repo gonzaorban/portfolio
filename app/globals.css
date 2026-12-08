@@ -542,13 +542,3 @@
     transform: none;
   }
 }
-
-/* Retrato del Hero: se ve casi completo y solo se apaga cerca de los bordes
-   (mascara horizontal x vertical, sin el ovalo cerrado que hacia efecto
-   zoom). Abajo se desvanece mas, donde se superpone la terminal. */
-.hero-portrait {
-  mask-image:
-    linear-gradient(to right, transparent 0%, black 20%, black 82%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 10%, black 62%, transparent 100%);
-  mask-composite: intersect;
-}
