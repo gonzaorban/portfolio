@@ -62,7 +62,9 @@ export function Terminal() {
         </div>
         
         {/* Terminal Body */}
-        <div className="p-4 font-mono text-sm min-h-[280px] space-y-3">
+        {/* El alto minimo es el de la terminal con todos los comandos ya escritos, asi
+            no crece mientras tipea y no empuja el resto del Hero. */}
+        <div className="p-4 font-mono text-[13px] leading-5 min-h-[348px] space-y-3">
           {/* Previous commands */}
           {commands.slice(0, displayedCommands).map((cmd, index) => (
             <div key={index} className="space-y-1">
