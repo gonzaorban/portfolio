@@ -33,7 +33,7 @@ export function Hero() {
             derecho: el padding (porcentaje del ancho de columna, que escala igual que el
             alto del retrato) deja el nombre a la altura de los ojos, asi la mirada cae
             sobre el. */}
-        <div className="order-2 lg:order-1 lg:self-start lg:pt-[13%] xl:pt-[14.5%]">
+        <div className="order-2 lg:order-1 lg:self-start lg:pt-[5%] xl:pt-[11%]">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,7 +92,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-            className="relative mx-auto w-[min(72%,300px)] lg:mx-0 lg:w-[62%] xl:w-[56%]"
+            className="relative mx-auto w-[min(82%,340px)] lg:mx-0 lg:w-[60%] xl:w-[66%]"
           >
             <div
               aria-hidden="true"
@@ -111,19 +111,20 @@ export function Hero() {
                 src="/foto-perfil.jpg"
                 alt="Gonzalo Orban hablando con un micrófono sobre un escenario"
                 width={1200}
-                height={1600}
+                height={1200}
                 fetchPriority="high"
-                className="block aspect-[3/4] w-full object-cover"
+                className="block aspect-square w-full object-cover"
               />
             </div>
           </motion.figure>
 
           {/* En desktop la terminal se apila sobre la esquina inferior derecha del retrato,
-              que es solo camisa negra: la cara, el microfono y la mano abierta quedan
-              libres. El margen negativo es porcentaje del ancho de columna, igual que el
-              alto del retrato, asi el solape se mantiene proporcional. El fondo solido
-              evita que la foto se transparente a traves de la terminal, que es translucida. */}
-          <div className="relative hidden rounded-lg bg-[var(--page-bg)] shadow-[0_24px_60px_-16px_var(--shadow-color)] lg:ml-auto lg:-mt-[32%] lg:block lg:w-[68%] xl:-mt-[30%]">
+              que es solo camisa negra: la cara, el microfono, la mano abierta y el brazo
+              quedan libres. Arranca al 60% del ancho del retrato en ambos breakpoints. El
+              margen negativo es porcentaje del ancho de columna, igual que el alto del
+              retrato, asi el solape se mantiene proporcional. El fondo solido evita que la
+              foto se transparente a traves de la terminal, que es translucida. */}
+          <div className="relative hidden rounded-lg bg-[var(--page-bg)] shadow-[0_24px_60px_-16px_var(--shadow-color)] lg:ml-auto lg:-mt-[27%] lg:block lg:w-[64%] xl:w-[60.4%]">
             <Terminal />
           </div>
         </div>
