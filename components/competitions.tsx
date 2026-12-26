@@ -19,6 +19,8 @@ import {
   Users,
   Atom,
   GraduationCap,
+  ShieldCheck,
+  Swords,
 } from "lucide-react"
 import {
   FeatureBand,
@@ -215,6 +217,81 @@ const getCompetitions = (t: Translate): Competition[] => [
       },
     ],
     links: [],
+  },
+  {
+    slug: "picanthon-2026",
+    title: "Picanthon 2026",
+    context: t("Diciembre 2026 · fardo House, CABA", "December 2026 · fardo House, Buenos Aires"),
+    placement: t("2.º puesto", "2nd place"),
+    description: [
+      t(
+        "Hackathon presencial de ciberseguridad organizada por Picante, con formato de \"CTF invertido\": construir una aplicación, defenderla mientras la atacan, corregirla y presentarla. Competí junto a Juan Ignacio Rodríguez Leiva y Gaston Lovera.",
+        "In-person cybersecurity hackathon organized by Picante, with a \"reverse CTF\" format: build an application, defend it while it is under attack, fix it and present it. I competed with Juan Ignacio Rodríguez Leiva and Gaston Lovera.",
+      ),
+      t(
+        "En 2 horas construimos un e-commerce con 10 funciones obligatorias. Durante las 3 horas en que el equipo de Faraday lo atacó en producción, revisamos los logs y corregimos en paralelo; cuando llegó la auditoría, varios hallazgos ya estaban resueltos.",
+        "In 2 hours we built an e-commerce site with 10 mandatory features. During the 3 hours in which the Faraday team attacked it in production, we monitored the logs and shipped fixes in parallel; by the time the audit arrived, several findings were already resolved.",
+      ),
+    ],
+    highlights: [
+      {
+        icon: ShieldCheck,
+        text: t(
+          "Controles del OWASP Top 10, transacciones atómicas para el stock y pasarela de pago simulada",
+          "OWASP Top 10 controls, atomic stock transactions and a simulated payment gateway",
+        ),
+      },
+      {
+        icon: Swords,
+        text: t(
+          "Corrección de vulnerabilidades en producción, con el ataque en curso",
+          "Vulnerability fixes in production while the attack was under way",
+        ),
+      },
+    ],
+    tech: ["Django", "PostgreSQL", "Redis", "Docker"],
+    icon: ShieldCheck,
+    accent: "accent",
+    // Recorte horizontal de la foto original, que es vertical
+    cover: {
+      src: "/competitions/picanthon-2026-equipo.jpg",
+      alt: t(
+        "Los tres integrantes del equipo Big Brain, dos de ellos con la remera de Picanthon",
+        "The three members of team Big Brain, two of them wearing the Picanthon T-shirt",
+      ),
+      width: 1717,
+      height: 1069,
+      // Deja las caras por encima del titulo
+      position: "center top",
+    },
+    photos: [
+      {
+        src: "/competitions/picanthon-2026-premiacion.jpg",
+        alt: t("El equipo Big Brain recibe el premio al segundo puesto", "Team Big Brain receiving the second place prize"),
+        width: 1190,
+        height: 708,
+      },
+      {
+        src: "/competitions/picanthon-2026-pitch.jpg",
+        alt: t("El equipo presenta su solución en el pitch final", "The team presenting its solution in the final pitch"),
+        width: 1170,
+        height: 729,
+      },
+      {
+        src: "/competitions/picanthon-2026-trabajo.jpg",
+        alt: t("Selfie del equipo en su mesa de trabajo durante la hackathon", "Team selfie at their work table during the hackathon"),
+        width: 1600,
+        height: 921,
+        newRow: true,
+      },
+      {
+        src: "/competitions/picanthon-2026-concentrados.jpg",
+        alt: t("Dos integrantes del equipo concentrados frente a sus computadoras", "Two team members focused on their computers"),
+        width: 1600,
+        height: 1333,
+      },
+    ],
+    links: [{ url: "https://lnkd.in/p/d_Dm3Gf2", label: "LinkedIn", kind: "linkedin" }],
   },
   {
     slug: "icpc-tap",
