@@ -50,7 +50,12 @@ export interface BandImage {
 }
 
 // Foto de galeria: el tamaño es obligatorio para acomodarla sin recortes
-export type BandPhoto = BandImage & { width: number; height: number }
+export type BandPhoto = BandImage & {
+  width: number
+  height: number
+  // Etiqueta corta sobre la foto (p. ej. la edicion)
+  caption?: string
+}
 
 export interface BandLink {
   url: string
@@ -312,7 +317,7 @@ export function BandGallery({ photos }: { photos: BandPhoto[] }) {
             href={photo.src}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/photo block overflow-hidden rounded-lg"
+            className="group/photo relative block overflow-hidden rounded-lg"
             style={{ flexGrow: ratio, flexBasis: `calc(var(--row-h) * ${ratio})` }}
           >
             <img
@@ -323,6 +328,11 @@ export function BandGallery({ photos }: { photos: BandPhoto[] }) {
               loading="lazy"
               className="block h-auto w-full transition-transform duration-500 group-hover/photo:scale-105"
             />
+            {photo.caption && (
+              <span className="absolute bottom-2 left-2 rounded-md bg-black/70 px-2 py-1 font-mono text-[11px] text-white backdrop-blur-sm">
+                {photo.caption}
+              </span>
+            )}
           </a>
         )
       })}

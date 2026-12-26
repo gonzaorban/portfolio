@@ -243,6 +243,74 @@ const getCompetitions = (t: Translate): Competition[] => [
     tech: ["Python"],
     icon: Trophy,
     accent: "highlight",
+    // Recorte horizontal de la foto original: arriba era techo y abajo, escritorios
+    cover: {
+      src: "/competitions/icpc-tap-laboratorio.jpg",
+      alt: t(
+        "Foto grupal de los participantes saludando en el laboratorio de computación",
+        "Group photo of the participants waving in the computer lab",
+      ),
+      width: 2000,
+      height: 900,
+    },
+    photos: [
+      {
+        src: "/competitions/icpc-tap-2026.jpg",
+        alt: t(
+          "Los tres integrantes del equipo Big Brain en su puesto durante el Torneo Argentino de Programación 2026",
+          "The three members of team Big Brain at their station during the 2026 Argentine Programming Tournament",
+        ),
+        width: 1200,
+        height: 1600,
+        caption: "TAP 2026",
+      },
+      {
+        src: "/competitions/icpc-tap-2025.jpg",
+        alt: t(
+          "Los tres integrantes del equipo Big Brain en su puesto durante el Torneo Argentino de Programación 2025",
+          "The three members of team Big Brain at their station during the 2025 Argentine Programming Tournament",
+        ),
+        width: 1200,
+        height: 1600,
+        caption: "TAP 2025",
+      },
+      {
+        src: "/competitions/icpc-tap-santa-fe-participantes.jpg",
+        alt: t(
+          "Foto grupal de participantes de la competencia en el auditorio de la UTN Santa Fe",
+          "Group photo of contest participants in the UTN Santa Fe auditorium",
+        ),
+        width: 1170,
+        height: 581,
+      },
+      {
+        src: "/competitions/icpc-tap-utn.jpg",
+        alt: t(
+          "Foto grupal frente al logo de la UTN",
+          "Group photo in front of the UTN logo",
+        ),
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: "/competitions/icpc-tap-regional-banners.jpg",
+        alt: t(
+          "Banners de la UTN Santa Fe y de la Regional Latinoamericana de ICPC",
+          "UTN Santa Fe and ICPC Latin American Regional banners",
+        ),
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: "/competitions/icpc-tap-santa-fe-aula.jpg",
+        alt: t(
+          "Foto grupal en un aula, con los logos de ICPC y UTN Santa Fe y el texto \"Argentina 2026\"",
+          "Group photo in a classroom, with the ICPC and UTN Santa Fe logos and the text \"Argentina 2026\"",
+        ),
+        width: 1080,
+        height: 1350,
+      },
+    ],
     links: [
       { url: "https://github.com/gonzaorban/TAP", label: t("Ver Repositorio", "View Repository"), kind: "repo" },
       { url: "https://icpc.global/ICPCID/X4SWHQVP5DRB", label: t("Perfil", "Profile"), kind: "icpc" },
