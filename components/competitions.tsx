@@ -236,6 +236,87 @@ const getCompetitions = (t: Translate): Competition[] => [
     ],
   },
   {
+    slug: "ship-ba-2026",
+    title: "Ship BA 2026",
+    context: t("Diciembre 2026 · Buenos Aires", "December 2026 · Buenos Aires"),
+    description: [
+      t(
+        "Hackathon presencial con 8 horas para construir un producto que funcionara y 90 segundos para presentarlo en un pitch.",
+        "In-person hackathon with 8 hours to build a working product and 90 seconds to pitch it.",
+      ),
+      t(
+        "En equipo de cuatro hicimos un software para que una persona con ELA avanzada pueda conversar usando solo los ojos. El sistema escucha la pregunta y una IA, con el contexto de la persona, le sugiere dos respuestas; la elegida se reproduce en voz alta. Solo necesita una notebook con cámara, micrófono y parlantes.",
+        "As a team of four, we built software that lets a person with advanced ALS hold a conversation using only their eyes. The system listens to the question and an AI, with context about the person, suggests two answers; the chosen one is read aloud. All it needs is a laptop with a camera, microphone and speakers.",
+      ),
+    ],
+    highlights: [
+      {
+        icon: Eye,
+        text: t(
+          "Control con la mirada: a un lado para elegir, hacia arriba para pedir otras opciones y un parpadeo largo para confirmar",
+          "Eye control: look to one side to choose, look up to get other options and use a long blink to confirm",
+        ),
+      },
+      {
+        icon: LifeBuoy,
+        text: t("Gesto para pedir ayuda que funciona incluso sin internet", "Gesture to ask for help that works even without internet"),
+      },
+    ],
+    icon: Eye,
+    accent: "highlight",
+    cover: {
+      src: "/competitions/ship-ba-2026-pitch.jpg",
+      alt: t(
+        "Gonzalo Orban presenta el proyecto con un micrófono en el pitch de Ship BA 2026",
+        "Gonzalo Orban presenting the project with a microphone at the Ship BA 2026 pitch",
+      ),
+      width: 2000,
+      height: 1123,
+      // En celular corre el encuadre hacia quien presenta; en escritorio sube la cara
+      position: "35% 70%",
+    },
+    photos: [
+      {
+        src: "/competitions/ship-ba-2026-equipo.jpg",
+        alt: t(
+          "Los cuatro integrantes del equipo al cierre de la hackathon",
+          "The four team members at the end of the hackathon",
+        ),
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/competitions/ship-ba-2026-publico.jpg",
+        alt: t(
+          "El equipo presenta el proyecto ante el público, con la frase \"Necesito ayuda, vení por favor\" en la pantalla",
+          "The team presenting the project to the audience, with the sentence \"Necesito ayuda, vení por favor\" (I need help, please come) on the screen",
+        ),
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/competitions/ship-ba-2026-trabajo.jpg",
+        alt: t(
+          "Tres integrantes del equipo trabajando en sus computadoras",
+          "Three team members working on their computers",
+        ),
+        width: 1600,
+        height: 898,
+        newRow: true,
+      },
+      {
+        src: "/competitions/ship-ba-2026-ideas.jpg",
+        alt: t(
+          "El equipo discute ideas alrededor de la mesa de trabajo",
+          "The team discussing ideas around the work table",
+        ),
+        width: 1600,
+        height: 898,
+      },
+    ],
+    links: [{ url: "https://www.shipba.dev", label: t("Competencia", "Competition"), kind: "event" }],
+  },
+  {
     slug: "hacklab",
     title: "HackLab",
     role: "CTF Player",
@@ -485,87 +566,6 @@ const getCompetitions = (t: Translate): Competition[] => [
       { url: "https://caminito.vercel.app/", label: t("Prototipo", "Prototype"), kind: "prototype" },
       { url: "https://lnkd.in/p/dUqE2YZ3", label: "LinkedIn", kind: "linkedin" },
     ],
-  },
-  {
-    slug: "ship-ba-2026",
-    title: "Ship BA 2026",
-    context: t("Diciembre 2026 · Buenos Aires", "December 2026 · Buenos Aires"),
-    description: [
-      t(
-        "Hackathon presencial con 8 horas para construir un producto que funcionara y 90 segundos para presentarlo en un pitch.",
-        "In-person hackathon with 8 hours to build a working product and 90 seconds to pitch it.",
-      ),
-      t(
-        "En equipo de cuatro hicimos un software para que una persona con ELA avanzada pueda conversar usando solo los ojos. El sistema escucha la pregunta y una IA, con el contexto de la persona, le sugiere dos respuestas; la elegida se reproduce en voz alta. Solo necesita una notebook con cámara, micrófono y parlantes.",
-        "As a team of four, we built software that lets a person with advanced ALS hold a conversation using only their eyes. The system listens to the question and an AI, with context about the person, suggests two answers; the chosen one is read aloud. All it needs is a laptop with a camera, microphone and speakers.",
-      ),
-    ],
-    highlights: [
-      {
-        icon: Eye,
-        text: t(
-          "Control con la mirada: a un lado para elegir, hacia arriba para pedir otras opciones y un parpadeo largo para confirmar",
-          "Eye control: look to one side to choose, look up to get other options and use a long blink to confirm",
-        ),
-      },
-      {
-        icon: LifeBuoy,
-        text: t("Gesto para pedir ayuda que funciona incluso sin internet", "Gesture to ask for help that works even without internet"),
-      },
-    ],
-    icon: Eye,
-    accent: "primary",
-    cover: {
-      src: "/competitions/ship-ba-2026-pitch.jpg",
-      alt: t(
-        "Gonzalo Orban presenta el proyecto con un micrófono en el pitch de Ship BA 2026",
-        "Gonzalo Orban presenting the project with a microphone at the Ship BA 2026 pitch",
-      ),
-      width: 2000,
-      height: 1123,
-      // En celular corre el encuadre hacia quien presenta; en escritorio sube la cara
-      position: "35% 70%",
-    },
-    photos: [
-      {
-        src: "/competitions/ship-ba-2026-equipo.jpg",
-        alt: t(
-          "Los cuatro integrantes del equipo al cierre de la hackathon",
-          "The four team members at the end of the hackathon",
-        ),
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: "/competitions/ship-ba-2026-publico.jpg",
-        alt: t(
-          "El equipo presenta el proyecto ante el público, con la frase \"Necesito ayuda, vení por favor\" en la pantalla",
-          "The team presenting the project to the audience, with the sentence \"Necesito ayuda, vení por favor\" (I need help, please come) on the screen",
-        ),
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: "/competitions/ship-ba-2026-trabajo.jpg",
-        alt: t(
-          "Tres integrantes del equipo trabajando en sus computadoras",
-          "Three team members working on their computers",
-        ),
-        width: 1600,
-        height: 898,
-        newRow: true,
-      },
-      {
-        src: "/competitions/ship-ba-2026-ideas.jpg",
-        alt: t(
-          "El equipo discute ideas alrededor de la mesa de trabajo",
-          "The team discussing ideas around the work table",
-        ),
-        width: 1600,
-        height: 898,
-      },
-    ],
-    links: [{ url: "https://www.shipba.dev", label: t("Competencia", "Competition"), kind: "event" }],
   },
   {
     slug: "picoctf",
