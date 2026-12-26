@@ -91,7 +91,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "quantum-jam-2026",
     title: "Quantum Jam 2026",
-    context: t("21 de noviembre de 2026 · Palermo, CABA", "November 21, 2026 · Palermo, Buenos Aires"),
+    context: t("21 de noviembre de 2026 · Buenos Aires", "November 21, 2026 · Buenos Aires"),
     placement: t("1.er puesto", "1st place"),
     description: [
       t(
@@ -162,7 +162,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "picanthon-2026",
     title: "Picanthon 2026",
-    context: t("12 de diciembre de 2026 · fardo House, CABA", "December 12, 2026 · fardo House, Buenos Aires"),
+    context: t("12 de diciembre de 2026 · Buenos Aires", "December 12, 2026 · Buenos Aires"),
     placement: t("2.º puesto", "2nd place"),
     description: [
       t(
