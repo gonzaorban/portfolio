@@ -5,6 +5,7 @@ import { Shield, ExternalLink, Terminal as TerminalIcon, Target, Flag, Linkedin,
 import { TechLogoList } from "@/components/tech-badge"
 import { HexBackground } from "@/components/hex-background"
 import { SectionOpener } from "@/components/section-opener"
+import { Terminal } from "@/components/terminal"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 const getPlatforms = (t: Translate) => [
@@ -99,7 +100,11 @@ export function CybersecurityHub() {
     <section id="ciberseguridad" className="scroll-mt-14 pt-24 md:pt-32">
       <SectionOpener title={t("Ciberseguridad", "Cybersecurity")} background={<HexBackground />} />
 
-      <div className="container-wide pb-20 pt-10">
+      <div className="container-wide pb-20">
+        <div className="mb-14">
+          <Terminal interactive />
+        </div>
+
         {/* Platforms Grid */}
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mb-10">
           {platforms.map((platform, index) => {

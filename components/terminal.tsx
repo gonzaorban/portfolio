@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { useInView, useReducedMotion } from "framer-motion"
 import { useBands } from "@/components/bands-provider"
 import { Cat, useCatMood } from "@/components/cat"
+import { cn } from "@/lib/utils"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface Entry {
@@ -39,24 +40,22 @@ const getFiles = (t: Translate): Record<string, string[]> => ({
   ],
   [t("contacto.txt", "contact.txt")]: ["gonzaorban@gmail.com", "github.com/gonzaorban", "linkedin.com/in/gonzaorban"],
   "michi.txt": [t("Michi. Naranja atigrado. Especialista en siestas.", "Michi. Orange tabby. Nap specialist.")],
-  [t("desafio.txt", "challenge.txt")]: [
-    t("Escondí una flag en esta terminal.", "I hid a flag in this terminal."),
-    t("Pista: ls -a muestra los archivos ocultos.", "Hint: ls -a shows hidden files."),
-  ],
   [t(".secreto", ".secret")]: [ENCODED_FLAG],
 })
 
 // Se escriben solos la primera vez que la terminal entra en pantalla
-const getIntro = (t: Translate) => ["whoami", t("cat rol.txt", "cat role.txt"), t("cat desafio.txt", "cat challenge.txt")]
+const getIntro = (t: Translate, interactive: boolean) => (interactive ? ["help"] : ["whoami", t("cat rol.txt", "cat role.txt"), "pwd"])
 
-/* Terminal interactiva con la mascota sentada arriba. Los comandos son un juego:
+/* Hay dos: la del inicio solo presenta y la de Ciberseguridad es para jugar
+   (interactive). La pista del desafio no se dice aca: esta en HexBackground.
+   Terminal con la mascota sentada arriba. Los comandos son un juego:
    se resuelven en el navegador y no ejecutan nada real. */
-export function Terminal() {
+export function Terminal({ interactive = false }: { interactive?: boolean }) {
   const { t } = useLanguage()
   const { openBand } = useBands()
   const reducedMotion = useReducedMotion()
   const files = getFiles(t)
-  const intro = getIntro(t)
+  const intro = getIntro(t, interactive)
 
   const rootRef = useRef<HTMLDivElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
@@ -119,9 +118,6 @@ export function Terminal() {
           return [t("Miau. (Para leer un archivo: cat rol.txt)", "Meow. (To read a file: cat role.txt)")]
         }
         if (argument === "michi.txt") cheer("happy")
-        if (argument === t(".secreto", ".secret")) {
-          return [...files[argument], t(`Está en base64. Probá: decodificar ${argument}`, `It is base64. Try: decode ${argument}`)]
-        }
         return Object.hasOwn(files, argument)
           ? files[argument]
           : [t(`cat: ${argument}: no existe ese archivo`, `cat: ${argument}: no such file`)]
@@ -226,11 +222,11 @@ export function Terminal() {
     setValue(past[pastIndex.current] ?? "")
   }
 
-  const shortcuts = ["help", "ls -a", t("abrir hacklab", "open hacklab")]
+  const shortcuts = ["help", "ls", t("abrir hacklab", "open hacklab")]
   const playing = introStep < intro.length
 
   return (
-    <div ref={rootRef} id="terminal" className="dark scroll-mt-24 pt-24 md:pt-28">
+    <div ref={rootRef} id={interactive ? "terminal" : undefined} className="dark scroll-mt-24 pt-24 md:pt-28">
       <div className="relative">
         <button
           type="button"
@@ -257,7 +253,7 @@ export function Terminal() {
               // Click en cualquier parte enfoca, salvo que este seleccionando texto
               if (!window.getSelection()?.toString()) inputRef.current?.focus({ preventScroll: true })
             }}
-            className="h-[260px] space-y-3 xl:h-[220px] overflow-y-auto px-4 pt-4 font-mono text-sm leading-6"
+            className={cn("space-y-3 overflow-y-auto px-4 py-4 font-mono text-sm leading-6", interactive ? "h-[340px]" : "h-[312px] sm:h-[288px]")}
           >
             {entries.map((entry) => (
               <div key={entry.id}>
@@ -269,7 +265,7 @@ export function Terminal() {
                 ))}
               </div>
             ))}
-            {playing && (
+            {(playing || !interactive) && (
               <p aria-hidden="true" className="text-primary">
                 $ {typed}
                 <span className="terminal-cursor ml-0.5 inline-block h-4 w-2 bg-primary align-middle" />
@@ -277,43 +273,47 @@ export function Terminal() {
             )}
           </div>
 
-          <form
-            onSubmit={(event: FormEvent) => {
-              event.preventDefault()
-              submit(value)
-            }}
-            className="flex items-center gap-2 px-4 py-3 font-mono text-primary focus-within:bg-secondary/60"
-          >
-            <span aria-hidden="true">$</span>
-            {/* 16px: con menos, iPhone hace zoom al enfocar */}
-            <input
-              ref={inputRef}
-              value={value}
-              onChange={(event) => setValue(event.target.value)}
-              onKeyDown={onKeyDown}
-              aria-label={t("Escribí un comando", "Type a command")}
-              placeholder={t("escribí help para empezar", "type help to start")}
-              autoCapitalize="none"
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              maxLength={120}
-              className="min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
-            />
-          </form>
-
-          <div className="flex flex-wrap gap-2 border-t border-border px-4 py-3">
-            {shortcuts.map((command) => (
-              <button
-                key={command}
-                type="button"
-                onClick={() => submit(command)}
-                className="rounded-md bg-secondary px-3 py-2 font-mono text-sm text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+          {interactive && (
+            <>
+              <form
+                onSubmit={(event: FormEvent) => {
+                  event.preventDefault()
+                  submit(value)
+                }}
+                className="flex items-center gap-2 px-4 py-3 font-mono text-primary focus-within:bg-secondary/60"
               >
-                {command}
-              </button>
-            ))}
-          </div>
+                <span aria-hidden="true">$</span>
+                {/* 16px: con menos, iPhone hace zoom al enfocar */}
+                <input
+                  ref={inputRef}
+                  value={value}
+                  onChange={(event) => setValue(event.target.value)}
+                  onKeyDown={onKeyDown}
+                  aria-label={t("Escribí un comando", "Type a command")}
+                  placeholder={t("escribí un comando", "type a command")}
+                  autoCapitalize="none"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  maxLength={120}
+                  className="min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
+                />
+              </form>
+
+              <div className="flex flex-wrap gap-2 border-t border-border px-4 py-3">
+                {shortcuts.map((command) => (
+                  <button
+                    key={command}
+                    type="button"
+                    onClick={() => submit(command)}
+                    className="rounded-md bg-secondary px-3 py-2 font-mono text-sm text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                  >
+                    {command}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

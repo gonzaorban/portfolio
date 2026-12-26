@@ -89,7 +89,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* En escritorio ocupa el hueco oscuro de la foto; en celular va debajo del texto */}
+        {/* Solo presentacion. En escritorio ocupa el hueco oscuro de la foto; en celular va debajo del texto */}
         <Terminal />
       </div>
     </section>
