@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -21,6 +21,8 @@ export function SiteNav() {
   const [active, setActive] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  // Scroll pendiente hasta que termine de cerrarse el menu del celular
+  const pendingScroll = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     const elements = sections
@@ -55,20 +57,39 @@ export function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
+  // Al animar la altura del menu, framer-motion restaura la posicion de scroll y
+  // cancela un scroll suave en curso: con el menu abierto se espera a que se cierre.
+  const scrollAfterClose = (scroll: () => void) => {
+    if (!menuOpen) {
+      scroll()
+      return
+    }
+    pendingScroll.current = scroll
+    setMenuOpen(false)
+  }
+
+  const runPendingScroll = () => {
+    pendingScroll.current?.()
+    pendingScroll.current = null
+  }
+
+  const toggleMenu = () => {
+    pendingScroll.current = null
+    setMenuOpen((open) => !open)
+  }
+
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     const target = document.getElementById(id)
     if (!target) return
     event.preventDefault()
-    target.scrollIntoView({ behavior: "smooth", block: "start" })
     setActive(id)
-    setMenuOpen(false)
+    scrollAfterClose(() => target.scrollIntoView({ behavior: "smooth", block: "start" }))
   }
 
   const goTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
-    window.scrollTo({ top: 0, behavior: "smooth" })
     setActive(null)
-    setMenuOpen(false)
+    scrollAfterClose(() => window.scrollTo({ top: 0, behavior: "smooth" }))
   }
 
   return (
@@ -158,7 +179,7 @@ export function SiteNav() {
           {/* Celular y tablet: boton que despliega el menu */}
           <button
             type="button"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="menu-secciones"
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -169,7 +190,7 @@ export function SiteNav() {
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={runPendingScroll}>
         {menuOpen && (
           <motion.ul
             id="menu-secciones"
