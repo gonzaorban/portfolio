@@ -2,9 +2,9 @@
 
 import { useRef, type PointerEvent } from "react"
 import { motion } from "framer-motion"
-import { Cat, useCatMood } from "@/components/cat"
 import { Github, Linkedin, Mail } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { Terminal } from "@/components/terminal"
 
 // Custom X (Twitter) icon
 const XIcon = ({ className }: { className?: string }) => (
@@ -22,18 +22,12 @@ const socialLinks = [
 
 export function Hero() {
   const { t } = useLanguage()
-  const [mood, cheer] = useCatMood()
   const lightsRef = useRef<HTMLDivElement>(null)
 
   // Las luces siguen al mouse. Va directo al estilo, sin estado: no vuelve a renderizar
   const aimLights = (event: PointerEvent) => {
     if (event.pointerType !== "mouse") return
     lightsRef.current?.style.setProperty("--aim", `${(event.clientX / window.innerWidth - 0.5) * 9}deg`)
-  }
-
-  const goToTerminal = () => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    document.getElementById("terminal")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
   }
 
   return (
@@ -50,64 +44,54 @@ export function Hero() {
         width={1200}
         height={1200}
         fetchPriority="high"
-        className="hero-photo absolute right-0 top-0 h-[62svh] w-full object-cover object-top mix-blend-lighten lg:h-full lg:w-auto lg:max-w-none lg:right-[max(0px,calc(50vw-820px))]"
+        className="hero-photo absolute right-0 top-0 h-[62svh] w-full object-cover object-top mix-blend-lighten xl:h-full xl:w-auto xl:max-w-none xl:right-[max(0px,calc(50vw-820px))]"
       />
 
-      <div className="container-wide relative z-10 pb-10 pt-[42svh] md:pb-12 lg:pt-28">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-          className="display hero-title"
-        >
-          Gonzalo
-          <br />
-          Orban
-        </motion.h1>
+      <div className="container-wide relative z-10 pb-10 pt-[42svh] md:pb-12 xl:grid xl:pt-28 xl:grid-cols-[minmax(0,1fr)_430px] xl:items-end">
+        <div>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+            className="display hero-title"
+          >
+            Gonzalo
+            <br />
+            Orban
+          </motion.h1>
 
-        <p className="mt-6 max-w-xl text-lg text-foreground/90 md:mt-8 md:text-xl">
-          {t(
-            "Desarrollando Sistemas Seguros y Escalables. Apasionado por la arquitectura de software y la ciberseguridad.",
-            "Building Secure and Scalable Systems. Passionate about software architecture and cybersecurity.",
-          )}
-        </p>
-        <p className="mt-3 max-w-xl text-base text-muted-foreground">
-          {t(
-            "4to año de Ingeniería en Sistemas de Información en la UTN y becario de investigación en CInApTIC. Resistencia, Chaco, Argentina.",
-            "4th-year Information Systems Engineering student at UTN and research scholarship holder at CInApTIC. Resistencia, Chaco, Argentina.",
-          )}
-        </p>
+          <p className="mt-6 max-w-xl text-lg text-foreground/90 md:mt-8 md:text-xl">
+            {t(
+              "Desarrollando Sistemas Seguros y Escalables. Apasionado por la arquitectura de software y la ciberseguridad.",
+              "Building Secure and Scalable Systems. Passionate about software architecture and cybersecurity.",
+            )}
+          </p>
+          <p className="mt-3 max-w-xl text-base text-muted-foreground">
+            {t(
+              "4to año de Ingeniería en Sistemas de Información en la UTN y becario de investigación en CInApTIC. Resistencia, Chaco, Argentina.",
+              "4th-year Information Systems Engineering student at UTN and research scholarship holder at CInApTIC. Resistencia, Chaco, Argentina.",
+            )}
+          </p>
 
-        <div className="mt-7 flex gap-3">
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-foreground hover:bg-primary hover:text-primary-foreground"
-              aria-label={link.label}
-            >
-              <link.icon className="h-5 w-5" />
-            </a>
-          ))}
+          <div className="mt-7 flex gap-3">
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-foreground hover:bg-primary hover:text-primary-foreground"
+                aria-label={link.label}
+              >
+                <link.icon className="h-5 w-5" />
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* La mascota se asoma en el borde del escenario y lleva a la terminal */}
-      <button
-        type="button"
-        onClick={goToTerminal}
-        onPointerEnter={() => cheer("happy")}
-        onFocus={() => cheer("happy")}
-        aria-label={t("Seguir a Michi, el gato, hasta la terminal", "Follow Michi the cat to the terminal")}
-        className="group absolute bottom-0 right-4 z-10 flex cursor-pointer items-end gap-3 md:right-12"
-      >
-        <span className="mb-10 hidden bg-foreground px-3 py-1.5 text-sm font-medium text-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
-          {t("Seguime a la terminal", "Follow me to the terminal")}
-        </span>
-        <Cat mood={mood} className="block h-20 w-auto md:h-32" />
-      </button>
+        {/* Solo presentacion. En escritorio ocupa el hueco oscuro de la foto; en celular va debajo del texto */}
+        <Terminal />
+      </div>
     </section>
   )
 }

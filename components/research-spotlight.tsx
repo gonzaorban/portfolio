@@ -84,13 +84,21 @@ const getResearch = (t: Translate): ResearchItem[] => [
     ],
     icon: Award,
     accent: "primary",
+    cover: {
+      src: "/research/cinaptic-equipo.jpg",
+      alt: t("Foto grupal de integrantes de CInApTIC", "Group photo of CInApTIC members"),
+      width: 1600,
+      height: 1200,
+      position: "center 35%",
+      rowPosition: "center 30%",
+    },
     links: [
       { url: "https://cinaptic-ciberseguridad.app", label: "Deploy", icon: Globe },
     ],
   },
   {
     slug: "simposio-2026",
-    shortTitle: t("Póster M-GAP", "M-GAP Poster"),
+    shortTitle: t("Simposio 2026", "2026 Symposium"),
     glance: { text: t("Exposición de Póster", "Poster Presentation"), date: t("jun 2026", "Jun 2026") },
     kind: t("Exposición de Póster", "Poster Presentation"),
     title: "Desarrollo de un Esquema de Ciberseguridad para Entornos Empresariales",
@@ -172,12 +180,13 @@ const getResearch = (t: Translate): ResearchItem[] => [
   },
   {
     slug: "paper-conaiisi-2025",
-    shortTitle: "Paper CoNaIISI",
-    glance: { text: t("Presentación Paper", "Paper Presentation"), date: "2025" },
+    // Con edicion y sede, para distinguirlo de los proximos CoNaIISI
+    shortTitle: "CoNaIISI 2025",
+    glance: { text: t("13° edición, Córdoba", "13th edition, Córdoba"), date: t("Presentación Paper", "Paper Presentation") },
     kind: t("Presentación Paper", "Paper Presentation"),
     title:
       "Arquitectura híbrida para la detección de incidentes de seguridad en logs utilizando embeddings y aprendizaje automático clásico",
-    context: t("13° CoNaIISI (RIISIC / UTN-FRC) · 2025", "13th CoNaIISI (RIISIC / UTN-FRC) · 2025"),
+    context: t("13° CoNaIISI (RIISIC / UTN-FRC) · Córdoba, 2025", "13th CoNaIISI (RIISIC / UTN-FRC) · Córdoba, 2025"),
     description:
       t(
         "Investigación y propuesta de una arquitectura híbrida diseñada para optimizar la detección de amenazas en entornos de SOC reales, desarrollada junto a Tomas Duarte.",
@@ -218,6 +227,37 @@ const getResearch = (t: Translate): ResearchItem[] => [
     ),
     icon: Microscope,
     accent: "accent",
+    cover: {
+      src: "/research/conaiisi-2025-poster.jpg",
+      alt: t(
+        "Gonzalo Orban junto al póster de su trabajo en el CoNaIISI 2025",
+        "Gonzalo Orban next to the poster of his work at CoNaIISI 2025",
+      ),
+      width: 1500,
+      height: 1000,
+      position: "left top",
+      rowPosition: "center 12%",
+    },
+    photos: [
+      {
+        src: "/research/conaiisi-2025-panel.jpg",
+        alt: t(
+          "Panel de cuatro personas en el escenario, con la pantalla del XIII Congreso Nacional de Ingeniería Informática / Sistemas de Información en la UTN Córdoba",
+          "Four-person panel on stage, with the screen of the 13th National Congress of Computer / Information Systems Engineering at UTN Córdoba",
+        ),
+        width: 1200,
+        height: 926,
+      },
+      {
+        src: "/research/conaiisi-2025-equipo.jpg",
+        alt: t(
+          "Gonzalo Orban y cuatro compañeros sentados en el Patio del Estudiante durante el congreso",
+          "Gonzalo Orban and four peers sitting in the Patio del Estudiante courtyard during the congress",
+        ),
+        width: 960,
+        height: 1280,
+      },
+    ],
     links: [
       {
         url: "https://www.linkedin.com/posts/gonzaorban_presentamos-nuestro-paper-en-el-13-conaiisi-activity-7393672118036496384-Xelh",

@@ -102,7 +102,7 @@ export function CybersecurityHub() {
 
       <div className="container-wide pb-20">
         <div className="mb-14">
-          <Terminal />
+          <Terminal interactive />
         </div>
 
         {/* Platforms Grid */}
