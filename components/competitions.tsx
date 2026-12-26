@@ -27,7 +27,6 @@ import {
 } from "lucide-react"
 import {
   FeatureBand,
-  SectionHeading,
   MetaDot,
   BandProse,
   BandHighlights,
@@ -36,11 +35,13 @@ import {
   BandGallery,
   accentStyles,
   type BandAccent,
+  type BandGlance,
   type BandHighlight,
   type BandImage,
   type BandLink,
   type BandPhoto,
 } from "@/components/feature-band"
+import { SectionOpener } from "@/components/section-opener"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface CompetitionLink {
@@ -68,6 +69,9 @@ interface Competition {
   // Ancla de la franja (/#slug)
   slug: string
   title: string
+  // Fila cerrada: nombre corto (si el titulo es largo) y lo que se lee al lado
+  shortTitle?: string
+  glance: BandGlance
   role?: string
   context?: string
   placement?: string
@@ -90,6 +94,8 @@ interface Competition {
 const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "quantum-jam-2026",
+    shortTitle: "Quantum Jam",
+    glance: { text: t("1.er puesto", "1st place"), date: t("nov 2026", "Nov 2026"), award: true },
     title: "Quantum Jam 2026",
     context: t("21 de noviembre de 2026 · Buenos Aires", "November 21, 2026 · Buenos Aires"),
     placement: t("1.er puesto", "1st place"),
@@ -161,6 +167,8 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "picanthon-2026",
+    shortTitle: "Picanthon",
+    glance: { text: t("2.º puesto", "2nd place"), date: t("dic 2026", "Dec 2026"), award: true },
     title: "Picanthon 2026",
     context: t("12 de diciembre de 2026 · Buenos Aires", "December 12, 2026 · Buenos Aires"),
     placement: t("2.º puesto", "2nd place"),
@@ -240,6 +248,8 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "ship-ba-2026",
+    shortTitle: "Ship BA",
+    glance: { text: t("Producto en 8 horas", "Product in 8 hours"), date: t("dic 2026", "Dec 2026") },
     title: "Ship BA 2026",
     context: t("13 de diciembre de 2026 · Buenos Aires", "December 13, 2026 · Buenos Aires"),
     description: [
@@ -277,6 +287,7 @@ const getCompetitions = (t: Translate): Competition[] => [
       height: 1123,
       // En celular corre el encuadre hacia quien presenta; en escritorio sube la cara
       position: "35% 70%",
+      rowPosition: "center 36%",
     },
     photos: [
       {
@@ -324,6 +335,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "hacklab",
+    glance: { text: t("2.º regional, 5.º nacional", "2nd regional, 5th national"), date: "2025, 2026", award: true },
     title: "HackLab",
     role: "CTF Player",
     context: "2025 · 2026",
@@ -390,6 +402,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "icpc-tap",
+    glance: { text: t("5.º regional", "5th regional"), date: "2025, 2026" },
     title: "ICPC - TAP",
     role: "Competitive Programmer",
     context: "2025 · 2026",
@@ -428,6 +441,7 @@ const getCompetitions = (t: Translate): Competition[] => [
       height: 581,
       // Deja a la vista el cartel de la sede, que esta arriba de todo
       position: "center top",
+      rowPosition: "center 62%",
     },
     photos: [
       {
@@ -495,6 +509,8 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "rally-innovacion",
+    shortTitle: t("Rally de Innovación", "Innovation Rally"),
+    glance: { text: t("2.º en Impacto Social", "2nd in Social Impact"), date: "2026", award: true },
     title: t("Rally Latinoamericano de Innovación", "Latin American Innovation Rally"),
     context: "2026",
     placement: t("2.º puesto · Impacto Social · Sede UTN FRRe", "2nd place · Social Impact · UTN FRRe Site"),
@@ -580,6 +596,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "picoctf",
+    glance: { text: t("356.º de ~4.000", "356th of ~4,000"), date: "2026" },
     title: "picoCTF",
     role: "CTF Player",
     context: "2026",
@@ -604,6 +621,8 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "htb-university-ctf",
+    shortTitle: "Hack The Box",
+    glance: { text: t("171.º de 1.000+", "171st of 1,000+"), date: "2025" },
     title: "Hack The Box University CTF",
     role: "CTF Player",
     context: "2025",
@@ -677,10 +696,14 @@ export function Competitions() {
   const competitions = getCompetitions(t)
 
   return (
-    <section id="competencias" className="scroll-mt-20 pt-20">
-      <SectionHeading icon={Trophy} title={t("Competencias", "Competitions")} />
+    <section id="competencias" className="scroll-mt-14 pt-24 md:pt-32">
+      <SectionOpener
+        title={t("Competencias", "Competitions")}
+        subtitle={t("Tocá una para ver la historia completa.", "Tap one to see the full story.")}
+        image={{ src: "/competitions/quantum-jam-2026-participantes.jpg" }}
+      />
 
-      {competitions.map((competition, index) => {
+      {competitions.map((competition) => {
         const links: BandLink[] = competition.links.map((link) => ({
           url: link.url,
           label: link.label,
@@ -691,10 +714,9 @@ export function Competitions() {
           <FeatureBand
             key={competition.slug}
             id={competition.slug}
-            kicker={t("Competencia", "Competition")}
-            index={index}
-            total={competitions.length}
             title={competition.title}
+            shortTitle={competition.shortTitle}
+            glance={competition.glance}
             icon={competition.icon}
             accent={competition.accent}
             cover={competition.cover}

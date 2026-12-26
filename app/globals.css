@@ -4,36 +4,35 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Tema claro: fondo blanco frio, acentos un tono mas oscuros que en el
-     tema oscuro para mantener contraste AA sobre blanco */
-  --background: oklch(0.985 0.003 250);
-  --foreground: oklch(0.2 0.015 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.015 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.015 250);
-  /* Esmeralda - #059669 */
-  --primary: oklch(0.56 0.13 162.48);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.005 250);
-  --secondary-foreground: oklch(0.25 0.015 250);
-  --muted: oklch(0.94 0.005 250);
-  --muted-foreground: oklch(0.45 0.015 250);
-  --accent: oklch(0.52 0.2 255);
-  --accent-foreground: oklch(0.99 0 0);
-  --highlight: oklch(0.55 0.14 65);
-  --highlight-foreground: oklch(0.99 0 0);
+  /* Tema claro: fondo lila muy claro, con el ambar y el violeta del escenario
+     oscurecidos para mantener contraste AA */
+  --background: #f8f5fc;
+  --foreground: #1b0f33;
+  --card: #ffffff;
+  --card-foreground: #1b0f33;
+  --popover: #ffffff;
+  --popover-foreground: #1b0f33;
+  --primary: #a34a00;
+  --primary-foreground: #ffffff;
+  --secondary: #ede6f7;
+  --secondary-foreground: #1b0f33;
+  --muted: #ede6f7;
+  --muted-foreground: #5b4c78;
+  --accent: #5b2be0;
+  --accent-foreground: #ffffff;
+  --highlight: #a34a00;
+  --highlight-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.89 0.006 250);
-  --input: oklch(0.92 0.006 250);
-  --ring: oklch(0.56 0.13 162.48);
+  --border: #d9cfe8;
+  --input: #d9cfe8;
+  --ring: #5b2be0;
   --chart-1: oklch(0.56 0.13 162.48);
   --chart-2: oklch(0.52 0.2 255);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.7 0.17 84.429);
   --chart-5: oklch(0.65 0.18 70.08);
-  --radius: 0.5rem;
+  --radius: 3px;
   --sidebar: oklch(0.97 0.004 250);
   --sidebar-foreground: oklch(0.2 0.015 250);
   --sidebar-primary: oklch(0.56 0.13 162.48);
@@ -43,13 +42,12 @@
   --sidebar-border: oklch(0.89 0.006 250);
   --sidebar-ring: oklch(0.56 0.13 162.48);
 
-  /* Fondo de pagina: color, cuadricula y brillo radial (ver layout.tsx) */
-  --page-bg: #f5f7fa;
-  --grid-line: rgba(15, 23, 42, 0.05);
-  --glow-1: rgba(34, 211, 238, 0.16);
-  --glow-2: rgba(74, 222, 128, 0.12);
-  /* Superficie de las tarjetas: blanca translucida para despegarlas de la cuadricula */
-  --surface: rgba(255, 255, 255, 0.7);
+  /* Fondo de pagina: color y luces (ver root-document.tsx) */
+  --page-bg: #f8f5fc;
+  --glow-1: rgba(106, 53, 255, 0.10);
+  --glow-2: rgba(255, 154, 46, 0.12);
+  /* Superficie de las tarjetas */
+  --surface: #ffffff;
   --shadow-color: rgba(15, 23, 42, 0.08);
   /* Azul oficial de LinkedIn sobre fondo claro */
   --linkedin: #0a66c2;
@@ -58,37 +56,36 @@
 }
 
 .dark {
-  /* Tema oscuro - fondo #06090f */
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.12 0 0);
-  --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.1 0 0);
-  --popover-foreground: oklch(0.95 0 0);
-  /* Emerald Green Primary - #10b981 */
-  --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: oklch(0.08 0 0);
-  --secondary: oklch(0.15 0 0);
-  --secondary-foreground: oklch(0.9 0 0);
-  --muted: oklch(0.18 0 0);
-  --muted-foreground: oklch(0.6 0 0);
-  /* Electric Blue Accent */
-  --accent: oklch(0.65 0.2 250);
-  --accent-foreground: oklch(0.08 0 0);
-  /* Amber Highlight - competencias / logros */
-  --highlight: oklch(0.82 0.16 85);
-  --highlight-foreground: oklch(0.08 0 0);
+  /* Tema oscuro, "escenario": negro violaceo con luces ambar y violeta. La clase
+     tambien se usa suelta en el hero, las aperturas y las portadas abiertas, que
+     son oscuras en los dos temas */
+  --background: #08050f;
+  --foreground: #f6f1ff;
+  --card: #150d26;
+  --card-foreground: #f6f1ff;
+  --popover: #150d26;
+  --popover-foreground: #f6f1ff;
+  --primary: #ffb35c;
+  --primary-foreground: #1a0b00;
+  --secondary: #1d1333;
+  --secondary-foreground: #f6f1ff;
+  --muted: #1d1333;
+  --muted-foreground: #bdb0d6;
+  --accent: #a88bff;
+  --accent-foreground: #0d0618;
+  --highlight: #ffb35c;
+  --highlight-foreground: #1a0b00;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.95 0 0);
-  --border: oklch(0.2 0 0);
-  --input: oklch(0.15 0 0);
-  --ring: oklch(0.696 0.17 162.48);
+  --border: #33284a;
+  --input: #33284a;
+  --ring: #ffb35c;
   --chart-1: oklch(0.696 0.17 162.48);
   --chart-2: oklch(0.65 0.2 250);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.5rem;
+  --radius: 3px;
   --sidebar: oklch(0.1 0 0);
   --sidebar-foreground: oklch(0.95 0 0);
   --sidebar-primary: oklch(0.696 0.17 162.48);
@@ -98,20 +95,19 @@
   --sidebar-border: oklch(0.2 0 0);
   --sidebar-ring: oklch(0.696 0.17 162.48);
 
-  --page-bg: #06090f;
-  --grid-line: rgba(255, 255, 255, 0.07);
-  --glow-1: rgba(34, 211, 238, 0.25);
-  --glow-2: rgba(74, 222, 128, 0.18);
-  --surface: color-mix(in oklch, var(--secondary) 15%, transparent);
+  --page-bg: #08050f;
+  --glow-1: rgba(106, 53, 255, 0.20);
+  --glow-2: rgba(255, 154, 46, 0.10);
+  --surface: #120b20;
   --shadow-color: rgba(0, 0, 0, 0.35);
-  /* Azul LinkedIn aclarado para contraste sobre #06090f */
+  /* Azul LinkedIn aclarado para contraste sobre fondo oscuro */
   --linkedin: #4aa3f0;
   --linkedin-hover: #7cc0f7;
   --linkedin-glow: rgba(74, 163, 240, 0.45);
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-sans: var(--font-instrument), 'Instrument Sans', system-ui, sans-serif;
   --font-mono: var(--font-mono), 'JetBrains Mono', ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -160,10 +156,6 @@
   body {
     @apply text-foreground;
     background-color: var(--page-bg);
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 40px 40px;
   }
 }
 
@@ -313,7 +305,7 @@
   color: var(--foreground);
 }
 
-/* Botones sociales (hero / footer): lift + glow esmeralda */
+/* Botones sociales (hero / footer): lift + glow ambar */
 .social-link {
   transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease,
     transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
@@ -352,7 +344,7 @@
 }
 
 /* Tarjetas unificadas (proyectos, investigacion, skills, stack, contacto):
-   borde esmeralda + lift + barra superior con gradiente al hover. */
+   borde ambar + lift + barra superior con gradiente al hover. */
 .card-anim {
   position: relative;
   background-color: var(--surface);
@@ -405,70 +397,346 @@
 }
 
 /* ---------------------------------------------------------------
-   Franjas full bleed (components/feature-band.tsx)
-   --band-accent lo define cada franja con su color de acento.
+   Rediseño "escenario": titulos gigantes, aperturas de seccion y franjas
    --------------------------------------------------------------- */
 
-/* Portada generada cuando el item no tiene imagen: brillos del acento y
-   una cuadricula mas grande que la de la pagina, desvanecida hacia los bordes */
-.band-fallback {
-  background:
-    radial-gradient(ellipse 55% 75% at 82% 35%, color-mix(in oklch, var(--band-accent) 22%, transparent), transparent 70%),
-    radial-gradient(ellipse 45% 60% at 8% 95%, color-mix(in oklch, var(--band-accent) 10%, transparent), transparent 70%);
-  /* Igual que la foto: se apaga hacia abajo para no cortar el icono ni el brillo */
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+.display {
+  font-family: var(--font-shoulders), Impact, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
 }
 
-.band-fallback::before {
+/* Dos luces de escenario. --aim lo mueve el mouse (components/hero.tsx) */
+.stage-lights {
+  position: absolute;
+  inset: -40px 0 0;
+  background:
+    conic-gradient(from calc(168deg + var(--aim, 0deg)) at 20% -8%, transparent 0, #6a35ff66 9deg, #6a35ff90 14deg, transparent 27deg),
+    conic-gradient(from calc(186deg - var(--aim, 0deg)) at 90% -8%, transparent 0, #ff9a2e55 9deg, transparent 24deg);
+  filter: blur(14px);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+.hero-photo {
+  mask-image: linear-gradient(to right, transparent, black 22%), linear-gradient(to top, transparent 2%, black 30%);
+  mask-composite: intersect;
+}
+
+.hero-title {
+  font-size: min(25.5vw, 13.8rem);
+  line-height: 0.8;
+}
+
+/* Los estilos sueltos le ganan a las utilidades de Tailwind */
+.display.normal-case {
+  text-transform: none;
+}
+
+.section-opener {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(320px, 62svh, 600px);
+  overflow: hidden;
+  background: var(--page-bg);
+  color: var(--foreground);
+}
+
+.section-opener-img {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 78%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, black 45%), linear-gradient(to top, transparent, black 45%);
+  mask-composite: intersect;
+}
+
+/* Las mismas dos luces del hero, tiñendo la foto */
+.section-opener::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(color-mix(in oklch, var(--band-accent) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklch, var(--band-accent) 14%, transparent) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse 60% 80% at 75% 40%, black, transparent 75%);
+  background: linear-gradient(100deg, #6a35ff55, transparent 45%, #ff9a2e33);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
-/* La foto de portada se desvanece hacia abajo con una mascara (en vez de
-   pintarla con el color de fondo), asi la cuadricula de la pagina sigue
-   visible y no queda una costura donde termina la portada. */
-.band-cover {
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+.section-title {
+  font-size: min(15vw, 15rem);
+  margin-left: -0.02em;
 }
 
-/* Velo sobre la portada: da contraste al titulo en ambos temas (usa
-   --page-bg, y el titulo usa el color de texto del tema). Se apaga en el
-   borde inferior para fundirse con la cuadricula, y arriba oscurece un
-   poco para que la nav fija se lea sobre la foto. */
-.band-scrim-cover {
+/* Una sola palabra de 14 letras: Ciberseguridad */
+.section-title-wide {
+  font-size: min(13.8vw, 13.5rem);
+}
+
+.section-title-long {
+  font-size: min(12.5vw, 10.5rem);
+  text-wrap: balance;
+}
+
+.band {
+  border-bottom: 1px solid var(--border);
+}
+
+.band-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 104px;
+  overflow: hidden;
+  color: var(--foreground);
+}
+
+.band[data-size="large"] .band-head {
+  min-height: 300px;
+  padding-block: 1.75rem;
+}
+
+.band-media {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 42%;
+  mask-image: linear-gradient(to right, transparent, black 40%);
+}
+
+.band[data-size="large"] .band-media {
+  width: 58%;
+}
+
+.band-text {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 38%) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Los proyectos apilan rol y bajada bajo el nombre */
+.band[data-size="large"] .band-text {
+  grid-template-columns: minmax(0, 40%);
+  gap: 0.75rem;
+}
+
+.band-title {
+  min-width: 0;
+  font-size: clamp(2.1rem, 4vw, 4.1rem);
+}
+
+.band[data-size="large"] .band-title {
+  font-size: clamp(2.8rem, 6.4vw, 6.5rem);
+}
+
+.band-glance {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.band-toggle {
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* Cerrada, toda la fila es el boton */
+.band[data-open="false"] .band-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -50vh 0;
+  z-index: 1;
+}
+
+.band-toggle:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.band-plus {
+  position: absolute;
+  right: clamp(1rem, 4vw, 4rem);
+  z-index: 1;
+  padding: 0.35rem;
+  width: 2rem;
+  height: 2rem;
+  color: #fff;
+  background: #08050fb3;
+  pointer-events: none;
+  transition: rotate 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .band[data-open="false"]:hover .band-toggle {
+    color: var(--primary);
+  }
+  .band[data-open="false"]:hover .band-media {
+    width: 48%;
+  }
+  .band[data-size="large"][data-open="false"]:hover .band-media {
+    width: 62%;
+  }
+  .band:hover .band-plus {
+    rotate: 90deg;
+    color: #1a0b00;
+    background: #ffb35c;
+  }
+}
+
+/* Abierta. Las transiciones de tamaño van solo aca: la que se cierra lo hace de
+   golpe, asi bands-provider puede calcular donde quedo la que se abre. */
+.band[data-open="true"] .band-head {
+  align-items: flex-end;
+  min-height: clamp(440px, 70svh, 700px);
+  padding-top: 6rem;
+  padding-bottom: 1.75rem;
+  background: var(--page-bg);
+  transition: min-height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.band[data-open="true"] .band-media {
+  width: 100%;
+  mask-image: none;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.band[data-open="true"] .band-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
-    linear-gradient(
-      to top,
-      transparent 0%,
-      color-mix(in oklch, var(--page-bg) 78%, transparent) 16%,
-      color-mix(in oklch, var(--page-bg) 50%, transparent) 40%,
-      transparent 70%
-    ),
-    /* Desde la izquierda, detras del titulo: sostiene el contraste sobre fotos muy claras */
-    linear-gradient(to right, color-mix(in oklch, var(--page-bg) 60%, transparent) 0%, transparent 55%),
-    linear-gradient(to bottom, color-mix(in oklch, var(--page-bg) 55%, transparent) 0%, transparent 22%);
+    linear-gradient(to top, #08050f, #08050fcc 28%, #08050f66 55%, transparent 80%),
+    linear-gradient(to right, #08050f80, transparent 60%);
 }
 
-/* En celular el titulo ocupa todo el ancho de la foto: con el tema claro el
-   texto oscuro se pierde sobre ropa o fondos negros, asi que el velo va mas
-   cargado en la mitad de abajo. */
+.band[data-open="true"] .band-text {
+  display: block;
+}
+
+.band[data-open="true"] .band-title {
+  max-width: 14ch;
+  font-size: clamp(3.2rem, 9vw, 8.75rem);
+}
+
+.band[data-open="true"] .band-title-long {
+  max-width: 34ch;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 0.95;
+}
+
+/* Portada de los items sin foto */
+.band-fallback {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, #4b1fd0, #8a3a78 55%, #ff9a2e);
+}
+
+@media (max-width: 1023px) {
+  .hero-photo {
+    mask-image: linear-gradient(to top, transparent 2%, black 45%);
+  }
+}
+
 @media (max-width: 767px) {
-  html:not(.dark) .band-scrim-cover {
-    background:
-      linear-gradient(
-        to top,
-        transparent 0%,
-        color-mix(in oklch, var(--page-bg) 85%, transparent) 16%,
-        color-mix(in oklch, var(--page-bg) 80%, transparent) 52%,
-        transparent 74%
-      ),
-      linear-gradient(to bottom, color-mix(in oklch, var(--page-bg) 55%, transparent) 0%, transparent 22%);
+  .section-opener-img {
+    width: 100%;
+    mask-image: linear-gradient(to top, transparent, black 60%);
+  }
+  .band-head {
+    min-height: 92px;
+  }
+  .band[data-size="large"] .band-head {
+    min-height: 170px;
+  }
+  .band-text,
+  .band[data-size="large"] .band-text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+    padding-right: 34%;
+  }
+  .band[data-open="true"] .band-text {
+    padding-right: clamp(1rem, 4vw, 4rem);
+  }
+  .band-glance {
+    font-size: 0.875rem;
+  }
+  .band-plus {
+    display: none;
+  }
+}
+
+/* Gato de la terminal (components/cat.tsx) */
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: cat-tail 2.4s steps(3) infinite alternate;
+}
+
+@keyframes cat-tail {
+  to { transform: rotate(9deg); }
+}
+
+/* Parpadeo y tic de la oreja: casi todo el ciclo quietos */
+.cat-blink {
+  opacity: 0;
+  animation: cat-blink 5.3s step-end infinite;
+}
+
+@keyframes cat-blink {
+  0%, 94%, 97%, 100% { opacity: 0; }
+  92%, 95.5% { opacity: 1; }
+}
+
+.cat-ear {
+  animation: cat-ear 7.1s step-end infinite;
+}
+
+@keyframes cat-ear {
+  0%, 62%, 66%, 100% { transform: none; }
+  60%, 64% { transform: translate(1px, 1px); }
+}
+
+/* Dormido, el lomo sube y baja */
+.cat-breath {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cat-breath 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes cat-breath {
+  to { transform: scaleY(1.07); }
+}
+
+.cat[data-mood="happy"] {
+  animation: cat-hop 0.35s steps(3) 4 alternate;
+}
+
+@keyframes cat-hop {
+  to { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-head,
+  .band-media,
+  .band-plus,
+  .band-toggle {
+    transition: none !important;
+  }
+  .cat,
+  .cat-tail,
+  .cat-blink,
+  .cat-ear,
+  .cat-breath,
+  .terminal-cursor {
+    animation: none !important;
   }
 }
 
@@ -480,7 +748,7 @@
   gap: 0.5rem;
   height: 2.5rem;
   padding-inline: 1rem;
-  border-radius: 0.625rem;
+  border-radius: 3px;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--foreground);

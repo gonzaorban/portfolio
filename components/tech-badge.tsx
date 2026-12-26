@@ -115,7 +115,7 @@ export function TechLogoList({ items }: { items: string[] }) {
         </ul>
       )}
       {withoutLogo.length > 0 && (
-        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
           {withoutLogo.map((tech) => (
             <li key={tech}>{tech}</li>
           ))}

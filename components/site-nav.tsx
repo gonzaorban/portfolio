@@ -103,21 +103,11 @@ export function SiteNav() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 backdrop-blur-md transition-colors duration-300",
-        scrolled || menuOpen
-          ? "border-b border-primary/15 bg-background/80 shadow-[0_8px_30px_var(--shadow-color)]"
-          : "border-b border-transparent bg-background/40",
+        "fixed inset-x-0 top-0 z-50 text-foreground transition-colors duration-300",
+        // Arriba de todo queda sobre el escenario del hero, que es oscuro en los dos temas
+        scrolled || menuOpen ? "border-b border-border bg-background/95 backdrop-blur-md" : "dark border-b border-transparent",
       )}
     >
-      {/* Hairline con gradiente esmeralda -> azul, como las tarjetas */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-primary/60 via-accent/40 to-transparent transition-transform duration-500",
-          scrolled || menuOpen ? "scale-x-100" : "scale-x-0",
-        )}
-      />
-
       <div className="container-wide flex items-center justify-between gap-4 py-3">
         {/* Logotipo estilo terminal, en mono, acorde al Hero */}
         <a
@@ -137,8 +127,8 @@ export function SiteNav() {
 
         <div className="flex items-center gap-2">
           {/* Desktop: todas las secciones en linea */}
-          <ul className="hidden items-center gap-1 font-mono xl:flex">
-            {sections.map((section, index) => {
+          <ul className="hidden items-center gap-1 xl:flex">
+            {sections.map((section) => {
               const isActive = active === section.id
               return (
                 <li key={section.id} className="relative shrink-0">
@@ -147,30 +137,21 @@ export function SiteNav() {
                     onClick={(event) => handleClick(event, section.id)}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
-                      "relative flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] min-[1360px]:px-2.5 transition-colors duration-200",
+                      "relative flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1.5 text-[15px] min-[1360px]:px-2.5 transition-colors duration-200",
                       isActive
                         ? "text-primary"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {/* Pastilla deslizante detras del item activo */}
+                    {/* Linea que se desliza hasta el item activo */}
                     {isActive && (
                       <motion.span
                         layoutId="nav-pill"
                         aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-md border border-primary/25 bg-primary/10 shadow-[0_0_14px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
+                        className="absolute inset-x-2 bottom-0 h-0.5 bg-primary"
                         transition={{ type: "spring", stiffness: 400, damping: 32 }}
                       />
                     )}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "text-[10px] tabular-nums transition-colors",
-                        isActive ? "text-primary/70" : "text-muted-foreground/50",
-                      )}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     <span>{section.label}</span>
                   </a>
                 </li>
@@ -203,9 +184,9 @@ export function SiteNav() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-            className="container-wide overflow-hidden font-mono xl:hidden"
+            className="container-wide overflow-hidden xl:hidden"
           >
-            {sections.map((section, index) => {
+            {sections.map((section) => {
               const isActive = active === section.id
               return (
                 <li key={section.id} className="border-t border-border/30 first:border-t-0">
@@ -218,12 +199,6 @@ export function SiteNav() {
                       isActive ? "text-primary" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={cn("text-xs tabular-nums", isActive ? "text-primary/70" : "text-muted-foreground/50")}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     {section.label}
                   </a>
                 </li>

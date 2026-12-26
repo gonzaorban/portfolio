@@ -1,16 +1,24 @@
 import type { ReactNode } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Big_Shoulders, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { BandsProvider } from '@/components/bands-provider'
 import { LanguageProvider } from '@/components/language-provider'
 import { SiteNav } from '@/components/site-nav'
 import { ThemeProvider } from '@/components/theme-provider'
 import { langPaths, type Lang } from '@/lib/i18n'
 import '@/app/globals.css'
 
-const inter = Inter({ 
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: '--font-inter'
+  variable: '--font-instrument'
+})
+
+// Titulos gigantes: solo hace falta el peso mas grueso
+const bigShoulders = Big_Shoulders({
+  subsets: ["latin"],
+  weight: '900',
+  variable: '--font-shoulders'
 })
 
 const jetbrainsMono = JetBrains_Mono({ 
@@ -32,7 +40,7 @@ const metadataTexts: Record<Lang, { description: string; shortDescription: strin
     shortDescription: 'Portfolio de Gonzalo Orban - Desarrollador Backend y Especialista en Ciberseguridad.',
     keywords: ['Desarrollador Backend', 'Ciberseguridad', 'Arquitectura de Software', 'NestJS', 'Django', 'Investigación en Seguridad', 'UTN', 'Portfolio'],
     ogLocale: 'es_AR',
-    ogImage: '/og-gonzalo-orban-es.jpg',
+    ogImage: '/og-gonzalo-orban-escenario-es.jpg',
     ogImageAlt: 'Gonzalo Orban hablando con un micrófono, junto a su nombre y el texto "Backend & Ciberseguridad"',
   },
   en: {
@@ -40,7 +48,7 @@ const metadataTexts: Record<Lang, { description: string; shortDescription: strin
     shortDescription: 'Portfolio of Gonzalo Orban - Backend Developer and Cybersecurity Specialist.',
     keywords: ['Backend Developer', 'Cybersecurity', 'Software Architecture', 'NestJS', 'Django', 'Security Research', 'UTN', 'Portfolio'],
     ogLocale: 'en_US',
-    ogImage: '/og-gonzalo-orban-en.jpg',
+    ogImage: '/og-gonzalo-orban-escenario-en.jpg',
     ogImageAlt: 'Gonzalo Orban speaking into a microphone, next to his name and the text "Backend & Cybersecurity"',
   },
 }
@@ -82,8 +90,8 @@ export const siteViewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f7fa' },
-    { media: '(prefers-color-scheme: dark)', color: '#06090f' },
+    { media: '(prefers-color-scheme: light)', color: '#f8f5fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#08050f' },
   ],
 }
 
@@ -92,7 +100,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
   return (
     // next-themes agrega la clase "dark" en el cliente; suppressHydrationWarning
     // evita el aviso por esa diferencia con el HTML del servidor.
-    <html lang={lang} className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${instrumentSans.variable} ${bigShoulders.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         {/* Arranca con la preferencia del sistema; el boton de la nav la pisa */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
@@ -109,8 +117,10 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
           />
           <div className="relative" style={{ zIndex: 1 }}>
             <LanguageProvider lang={lang}>
-              <SiteNav />
-              {children}
+              <BandsProvider>
+                <SiteNav />
+                {children}
+              </BandsProvider>
             </LanguageProvider>
           </div>
         </ThemeProvider>
