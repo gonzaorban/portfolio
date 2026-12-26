@@ -79,7 +79,7 @@ interface FeatureBandProps {
   links?: BandLink[]
   // Columna principal
   children: ReactNode
-  // Ficha lateral (stack, temas...)
+  // Ficha lateral (stack, herramientas...)
   aside?: ReactNode
 }
 
@@ -343,6 +343,34 @@ export function BandAsideBlock({ title, children }: { title: string; children: R
 // Stack de cada item: logos grandes con el nombre al pasar el mouse
 export function BandTech({ items }: { items: string[] }) {
   return <TechLogoList items={items} />
+}
+
+export interface BandTopic {
+  icon: LucideIcon
+  label: string
+}
+
+// Temas de un trabajo: chips con icono y nombre a la vista. No usan BandTech porque
+// los temas no tienen logo de marca y quedarian como texto suelto
+export function BandTopics({ items, accent }: { items: BandTopic[]; accent: BandAccent }) {
+  const styles = accentStyles[accent]
+  return (
+    <ul className="flex flex-wrap gap-2.5">
+      {items.map((topic) => (
+        <li
+          key={topic.label}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium text-foreground",
+            styles.bg,
+            styles.border,
+          )}
+        >
+          <topic.icon aria-hidden="true" className={cn("h-4 w-4 shrink-0", styles.text)} />
+          {topic.label}
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 // Encabezado de cada seccion (Experiencia, Competencias...), sobre las franjas
