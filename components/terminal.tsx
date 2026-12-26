@@ -72,18 +72,19 @@ export function Terminal({ interactive = false }: { interactive?: boolean }) {
   const [past, setPast] = useState<string[]>([])
   const pastIndex = useRef(0)
 
-  // Recibe el texto o el nombre de un archivo, que en el celular es mas facil que copiar
-  const decode = (raw: string): string[] => {
-    const input = raw.replace(/^(["'])(.*)\1$/, "$2")
-    if (!input) return [t("Uso: decodificar <texto o archivo>", "Usage: decode <text or file>")]
-    const source = Object.hasOwn(files, input) ? files[input].join("") : input
-    return [decodeBase64(source) ?? t("Eso no es base64 válido.", "That is not valid base64.")]
-  }
+  const noSuchFile = (command: string, name: string) =>
+    t(`${command}: ${name}: no existe ese archivo`, `${command}: ${name}: no such file`)
+  const unquote = (text: string) => text.replace(/^(["'])(.*)\1$/, "$2")
+  const decode = (text: string) => [decodeBase64(text) ?? t("base64: entrada inválida", "base64: invalid input")]
 
   const run = (raw: string): string[] | "clear" => {
-    // La forma de Linux: echo <texto> | base64 -d
-    const piped = raw.trim().match(/^(?:echo|cat)\s+(.+?)\s*\|\s*base64\s+(?:-d|-D|--decode)$/)
-    if (piped) return decode(piped[1])
+    // echo <texto> | base64 -d  y  cat <archivo> | base64 -d
+    const piped = raw.trim().match(/^(echo|cat)\s+(.+?)\s*\|\s*base64\s+(?:-d|--decode)$/)
+    if (piped) {
+      const [, source, input] = piped
+      if (source === "echo") return decode(unquote(input))
+      return Object.hasOwn(files, input) ? decode(files[input].join("")) : [noSuchFile("cat", input)]
+    }
 
     const [command = "", ...args] = raw.trim().split(/\s+/)
     const argument = args.join(" ")
@@ -92,12 +93,12 @@ export function Terminal({ interactive = false }: { interactive?: boolean }) {
       case "help":
       case "ayuda":
         return [
-          t("ls           ver los archivos", "ls           list the files"),
-          t("cat          leer un archivo", "cat          read a file"),
-          t("decodificar  leer base64", "decode       read base64"),
-          t("abrir        ir a un proyecto", "open         go to a project"),
-          t("flag         validar la flag", "flag         check the flag"),
-          t("clear        limpiar la pantalla", "clear        clear the screen"),
+          t("ls                   ver los archivos", "ls                list the files"),
+          t("cat <archivo>        leer un archivo", "cat <file>        read a file"),
+          t("base64 -d <archivo>  decodificar", "base64 -d <file>  decode"),
+          t("abrir <proyecto>     ir a un proyecto", "open <project>    go to a project"),
+          t("flag <flag>          validar la flag", "flag <flag>       check the flag"),
+          t("clear                limpiar", "clear             clear"),
         ]
       case "whoami":
         return ["Gonzalo Tomás Orban"]
@@ -120,7 +121,7 @@ export function Terminal({ interactive = false }: { interactive?: boolean }) {
         if (argument === "michi.txt") cheer("happy")
         return Object.hasOwn(files, argument)
           ? files[argument]
-          : [t(`cat: ${argument}: no existe ese archivo`, `cat: ${argument}: no such file`)]
+          : [noSuchFile("cat", argument)]
       }
       case "abrir":
       case "open": {
@@ -131,11 +132,13 @@ export function Terminal({ interactive = false }: { interactive?: boolean }) {
         }
         return [t("Elegí uno: abrir <item>", "Pick one: open <item>"), slugs.join("  ")]
       }
-      case "decodificar":
-      case "decode":
-        return decode(argument)
-      case "base64":
-        return decode(argument.replace(/^(-d|-D|--decode)\s*/, ""))
+      case "echo":
+        return [unquote(argument)]
+      case "base64": {
+        const file = argument.match(/^(?:-d|--decode)\s+(.+)$/)?.[1]
+        if (!file) return [t("Uso: base64 -d <archivo>", "Usage: base64 -d <file>")]
+        return Object.hasOwn(files, file) ? decode(files[file].join("")) : [noSuchFile("base64", file)]
+      }
       case "flag": {
         if (!argument) return [t("Uso: flag gonza{...}", "Usage: flag gonza{...}")]
         if (argument === atob(ENCODED_FLAG)) {
