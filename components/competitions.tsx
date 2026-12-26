@@ -21,7 +21,6 @@ import {
   GraduationCap,
   ShieldCheck,
   Swords,
-  Globe,
 } from "lucide-react"
 import {
   FeatureBand,
@@ -44,7 +43,7 @@ import { useLanguage, type Translate } from "@/components/language-provider"
 interface CompetitionLink {
   url: string
   label: string
-  kind: "repo" | "deploy" | "linkedin" | "video" | "prototype" | "icpc" | "event"
+  kind: "repo" | "linkedin" | "video" | "prototype" | "icpc" | "event"
 }
 
 interface Rank {
@@ -294,7 +293,6 @@ const getCompetitions = (t: Translate): Competition[] => [
     ],
     links: [
       { url: "https://picanthon-cyber.vercel.app/", label: t("Competencia", "Competition"), kind: "event" },
-      { url: "https://bigbrain-picanthon.up.railway.app/", label: "Deploy", kind: "deploy" },
       { url: "https://github.com/Big-Brain-Oficial/Picanthon", label: t("Repositorio", "Repository"), kind: "repo" },
       { url: "https://lnkd.in/p/d_Dm3Gf2", label: "LinkedIn", kind: "linkedin" },
     ],
@@ -550,7 +548,6 @@ const getCompetitions = (t: Translate): Competition[] => [
 // Icono de cada tipo de link (se muestran como botones en la portada)
 const linkIcons: Record<CompetitionLink["kind"], typeof Trophy | undefined> = {
   repo: Github,
-  deploy: Globe,
   linkedin: Linkedin,
   video: PlayCircle,
   prototype: MonitorSmartphone,
