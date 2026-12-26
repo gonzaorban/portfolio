@@ -155,70 +155,6 @@ const getCompetitions = (t: Translate): Competition[] => [
     links: [{ url: "https://lnkd.in/p/dNPvJWke", label: "LinkedIn", kind: "linkedin" }],
   },
   {
-    slug: "hacklab",
-    title: "HackLab",
-    role: "CTF Player",
-    context: "2025 · 2026",
-    description: [
-      t(
-        "Competencia de ciberseguridad tipo Capture The Flag (CTF), donde equipos de Argentina y México ponen a prueba sus conocimientos resolviendo desafíos reales en un entorno seguro.",
-        "Capture The Flag (CTF) cybersecurity competition where teams from Argentina and Mexico put their knowledge to the test by solving real challenges in a safe environment.",
-      ),
-      t(
-        "Durante 32 horas analizamos sistemas, explotamos vulnerabilidades, investigamos incidentes y resolvimos problemas de distintas áreas de la seguridad informática. Categorías: Seguridad Web, Linux, Mobile, Criptografía, Forense, Reverse Engineering, Redes y Blockchain.",
-        "Over 32 hours we analyzed systems, exploited vulnerabilities, investigated incidents and solved problems from different areas of information security. Categories: Web Security, Linux, Mobile, Cryptography, Forensics, Reverse Engineering, Networking and Blockchain.",
-      ),
-    ],
-    results: [
-      {
-        edition: "2026",
-        regional: { position: 2, total: 22 },
-        national: { position: 5, total: 115 },
-        linkedinUrl: "https://lnkd.in/p/dmHdpS5Q",
-      },
-      {
-        edition: "2025",
-        regional: { position: 9, total: 13 },
-        national: { position: 28, total: 74 },
-        linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_hacklab-2025-competencia-nacional-de-activity-7382128483705200640-kd0p",
-      },
-    ],
-    icon: Shield,
-    accent: "primary",
-    // Los DNI de los certificados estan tapados en el archivo: no reemplazar por la foto original
-    cover: {
-      src: "/competitions/hacklab-premiacion.jpg",
-      alt: t(
-        "Premiación de HackLab en la UTN FRRe: los tres integrantes del equipo con sus certificados, junto a autoridades",
-        "HackLab awards ceremony at UTN FRRe: the three team members holding their certificates, alongside officials",
-      ),
-      width: 2000,
-      height: 1333,
-      position: "center 25%",
-    },
-    photos: [
-      {
-        src: "/competitions/hacklab-en-casa.jpg",
-        alt: t(
-          "Selfie de dos integrantes del equipo frente a sus computadoras durante la competencia",
-          "Selfie of two team members at their computers during the competition",
-        ),
-        width: 1600,
-        height: 1200,
-      },
-      {
-        src: "/competitions/hacklab-videollamada.jpg",
-        alt: t(
-          "Los tres integrantes del equipo en una videollamada",
-          "The three team members on a video call",
-        ),
-        width: 1437,
-        height: 836,
-      },
-    ],
-    links: [],
-  },
-  {
     slug: "picanthon-2026",
     title: "Picanthon 2026",
     context: t("Diciembre 2026 · fardo House, CABA", "December 2026 · fardo House, Buenos Aires"),
@@ -296,6 +232,70 @@ const getCompetitions = (t: Translate): Competition[] => [
       { url: "https://github.com/Big-Brain-Oficial/Picanthon", label: t("Repositorio", "Repository"), kind: "repo" },
       { url: "https://lnkd.in/p/d_Dm3Gf2", label: "LinkedIn", kind: "linkedin" },
     ],
+  },
+  {
+    slug: "hacklab",
+    title: "HackLab",
+    role: "CTF Player",
+    context: "2025 · 2026",
+    description: [
+      t(
+        "Competencia de ciberseguridad tipo Capture The Flag (CTF), donde equipos de Argentina y México ponen a prueba sus conocimientos resolviendo desafíos reales en un entorno seguro.",
+        "Capture The Flag (CTF) cybersecurity competition where teams from Argentina and Mexico put their knowledge to the test by solving real challenges in a safe environment.",
+      ),
+      t(
+        "Durante 32 horas analizamos sistemas, explotamos vulnerabilidades, investigamos incidentes y resolvimos problemas de distintas áreas de la seguridad informática. Categorías: Seguridad Web, Linux, Mobile, Criptografía, Forense, Reverse Engineering, Redes y Blockchain.",
+        "Over 32 hours we analyzed systems, exploited vulnerabilities, investigated incidents and solved problems from different areas of information security. Categories: Web Security, Linux, Mobile, Cryptography, Forensics, Reverse Engineering, Networking and Blockchain.",
+      ),
+    ],
+    results: [
+      {
+        edition: "2026",
+        regional: { position: 2, total: 22 },
+        national: { position: 5, total: 115 },
+        linkedinUrl: "https://lnkd.in/p/dmHdpS5Q",
+      },
+      {
+        edition: "2025",
+        regional: { position: 9, total: 13 },
+        national: { position: 28, total: 74 },
+        linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_hacklab-2025-competencia-nacional-de-activity-7382128483705200640-kd0p",
+      },
+    ],
+    icon: Shield,
+    accent: "primary",
+    // Los DNI de los certificados estan tapados en el archivo: no reemplazar por la foto original
+    cover: {
+      src: "/competitions/hacklab-premiacion.jpg",
+      alt: t(
+        "Premiación de HackLab en la UTN FRRe: los tres integrantes del equipo con sus certificados, junto a autoridades",
+        "HackLab awards ceremony at UTN FRRe: the three team members holding their certificates, alongside officials",
+      ),
+      width: 2000,
+      height: 1333,
+      position: "center 25%",
+    },
+    photos: [
+      {
+        src: "/competitions/hacklab-en-casa.jpg",
+        alt: t(
+          "Selfie de dos integrantes del equipo frente a sus computadoras durante la competencia",
+          "Selfie of two team members at their computers during the competition",
+        ),
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: "/competitions/hacklab-videollamada.jpg",
+        alt: t(
+          "Los tres integrantes del equipo en una videollamada",
+          "The three team members on a video call",
+        ),
+        width: 1437,
+        height: 836,
+      },
+    ],
+    links: [],
   },
   {
     slug: "icpc-tap",
