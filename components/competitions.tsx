@@ -79,6 +79,7 @@ interface Competition {
   links: CompetitionLink[]
 }
 
+// Ordenadas por relevancia, no por fecha: primero los mejores resultados y las mas conocidas
 const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "quantum-jam-2026",
@@ -152,6 +153,39 @@ const getCompetitions = (t: Translate): Competition[] => [
     links: [{ url: "https://lnkd.in/p/dNPvJWke", label: "LinkedIn", kind: "linkedin" }],
   },
   {
+    slug: "hacklab",
+    title: "HackLab",
+    role: "CTF Player",
+    context: "2025 · 2026",
+    description: [
+      t(
+        "Competencia de ciberseguridad tipo Capture The Flag (CTF), donde equipos de Argentina y México ponen a prueba sus conocimientos resolviendo desafíos reales en un entorno seguro.",
+        "Capture The Flag (CTF) cybersecurity competition where teams from Argentina and Mexico put their knowledge to the test by solving real challenges in a safe environment.",
+      ),
+      t(
+        "Durante 32 horas analizamos sistemas, explotamos vulnerabilidades, investigamos incidentes y resolvimos problemas de distintas áreas de la seguridad informática. Categorías: Seguridad Web, Linux, Mobile, Criptografía, Forense, Reverse Engineering, Redes y Blockchain.",
+        "Over 32 hours we analyzed systems, exploited vulnerabilities, investigated incidents and solved problems from different areas of information security. Categories: Web Security, Linux, Mobile, Cryptography, Forensics, Reverse Engineering, Networking and Blockchain.",
+      ),
+    ],
+    results: [
+      {
+        edition: "2026",
+        regional: { position: 2, total: 22 },
+        national: { position: 5, total: 115 },
+        linkedinUrl: "https://lnkd.in/p/dmHdpS5Q",
+      },
+      {
+        edition: "2025",
+        regional: { position: 9, total: 13 },
+        national: { position: 28, total: 74 },
+        linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_hacklab-2025-competencia-nacional-de-activity-7382128483705200640-kd0p",
+      },
+    ],
+    icon: Shield,
+    accent: "primary",
+    links: [],
+  },
+  {
     slug: "icpc-tap",
     title: "ICPC - TAP",
     role: "Competitive Programmer",
@@ -184,37 +218,62 @@ const getCompetitions = (t: Translate): Competition[] => [
     ],
   },
   {
-    slug: "hacklab",
-    title: "HackLab",
+    slug: "rally-innovacion",
+    title: t("Rally Latinoamericano de Innovación", "Latin American Innovation Rally"),
+    context: "2026",
+    placement: t("2.º puesto · Impacto Social · Sede UTN FRRe", "2nd place · Social Impact · UTN FRRe Site"),
+    description:
+      t(
+        "En 28 horas diseñamos una solución para las veredas en mal estado que limitan la movilidad de muchas personas, sin fabricar hardware nuevo.",
+        "In 28 hours we designed a solution for the damaged sidewalks that limit many people's mobility, without manufacturing new hardware.",
+      ),
+    highlights: [
+      {
+        icon: Scooter,
+        text: t(
+          "Caminante: reúne una base triangular rígida, tres apoyos y equipos reutilizados. Los celulares de la base registran movimiento; las cámaras superiores aportan contexto visual",
+          "Caminante: combines a rigid triangular base, three supports and reused devices. The phones on the base record movement; the upper cameras provide visual context",
+        ),
+      },
+      {
+        icon: Route,
+        text: t(
+          "Caminito: con esos datos, guía a personas con movilidad reducida o discapacidad visual por rutas accesibles, avisa de obstáculos y aporta evidencia al municipio para priorizar reparaciones",
+          "Caminito: uses that data to guide people with reduced mobility or visual impairments along accessible routes, warns about obstacles and gives the city evidence to prioritize repairs",
+        ),
+      },
+    ],
+    icon: Lightbulb,
+    accent: "accent",
+    links: [
+      { url: "https://youtu.be/nzMUxgbWwb0", label: "Video", kind: "video" },
+      { url: "https://caminito.vercel.app/", label: t("Prototipo", "Prototype"), kind: "prototype" },
+      { url: "https://lnkd.in/p/dUqE2YZ3", label: "LinkedIn", kind: "linkedin" },
+    ],
+  },
+  {
+    slug: "picoctf",
+    title: "picoCTF",
     role: "CTF Player",
-    context: "2025 · 2026",
+    context: "2026",
     description: [
       t(
-        "Competencia de ciberseguridad tipo Capture The Flag (CTF), donde equipos de Argentina y México ponen a prueba sus conocimientos resolviendo desafíos reales en un entorno seguro.",
-        "Capture The Flag (CTF) cybersecurity competition where teams from Argentina and Mexico put their knowledge to the test by solving real challenges in a safe environment.",
+        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jeronimo Zapata.",
+        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jeronimo Zapata.",
       ),
       t(
-        "Durante 32 horas analizamos sistemas, explotamos vulnerabilidades, investigamos incidentes y resolvimos problemas de distintas áreas de la seguridad informática. Categorías: Seguridad Web, Linux, Mobile, Criptografía, Forense, Reverse Engineering, Redes y Blockchain.",
-        "Over 32 hours we analyzed systems, exploited vulnerabilities, investigated incidents and solved problems from different areas of information security. Categories: Web Security, Linux, Mobile, Cryptography, Forensics, Reverse Engineering, Networking and Blockchain.",
+        "Durante varios días resolvimos desafíos de Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain y General Skills, automatizando ataques con scripts propios.",
+        "Over several days we solved Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain and General Skills challenges, automating attacks with our own scripts.",
       ),
     ],
-    results: [
-      {
-        edition: "2026",
-        regional: { position: 2, total: 22 },
-        national: { position: 5, total: 115 },
-        linkedinUrl: "https://lnkd.in/p/dmHdpS5Q",
-      },
-      {
-        edition: "2025",
-        regional: { position: 9, total: 13 },
-        national: { position: 28, total: 74 },
-        linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_hacklab-2025-competencia-nacional-de-activity-7382128483705200640-kd0p",
-      },
+    highlights: [
+      { icon: Trophy, text: t("Puesto 356.º mundial entre ~4.000 equipos que puntuaron", "Ranked 356th worldwide among ~4,000 scoring teams") },
+      { icon: CheckCircle2, text: t("67 de 70 desafíos resueltos · 13.100 / 14.500 puntos", "67 of 70 challenges solved · 13,100 / 14,500 points") },
     ],
-    icon: Shield,
-    accent: "primary",
-    links: [],
+    tech: ["Kali Linux", "Ghidra", "Wireshark", "ExifTool", "Remix IDE", "Python", "Netcat", "objdump"],
+    icon: Target,
+    accent: "highlight",
+    links: [{ url: "https://play.picoctf.org/events/79", label: t("Competencia", "Competition"), kind: "event" }],
   },
   {
     slug: "htb-university-ctf",
@@ -249,64 +308,6 @@ const getCompetitions = (t: Translate): Competition[] => [
         label: "LinkedIn",
         kind: "linkedin",
       },
-    ],
-  },
-  {
-    slug: "picoctf",
-    title: "picoCTF",
-    role: "CTF Player",
-    context: "2026",
-    description: [
-      t(
-        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jeronimo Zapata.",
-        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jeronimo Zapata.",
-      ),
-      t(
-        "Durante varios días resolvimos desafíos de Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain y General Skills, automatizando ataques con scripts propios.",
-        "Over several days we solved Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain and General Skills challenges, automating attacks with our own scripts.",
-      ),
-    ],
-    highlights: [
-      { icon: Trophy, text: t("Puesto 356.º mundial entre ~4.000 equipos que puntuaron", "Ranked 356th worldwide among ~4,000 scoring teams") },
-      { icon: CheckCircle2, text: t("67 de 70 desafíos resueltos · 13.100 / 14.500 puntos", "67 of 70 challenges solved · 13,100 / 14,500 points") },
-    ],
-    tech: ["Kali Linux", "Ghidra", "Wireshark", "ExifTool", "Remix IDE", "Python", "Netcat", "objdump"],
-    icon: Target,
-    accent: "highlight",
-    links: [{ url: "https://play.picoctf.org/events/79", label: t("Competencia", "Competition"), kind: "event" }],
-  },
-  {
-    slug: "rally-innovacion",
-    title: t("Rally Latinoamericano de Innovación", "Latin American Innovation Rally"),
-    context: "2026",
-    placement: t("2.º puesto · Impacto Social · Sede UTN FRRe", "2nd place · Social Impact · UTN FRRe Site"),
-    description:
-      t(
-        "En 28 horas diseñamos una solución para las veredas en mal estado que limitan la movilidad de muchas personas, sin fabricar hardware nuevo.",
-        "In 28 hours we designed a solution for the damaged sidewalks that limit many people's mobility, without manufacturing new hardware.",
-      ),
-    highlights: [
-      {
-        icon: Scooter,
-        text: t(
-          "Caminante: reúne una base triangular rígida, tres apoyos y equipos reutilizados. Los celulares de la base registran movimiento; las cámaras superiores aportan contexto visual",
-          "Caminante: combines a rigid triangular base, three supports and reused devices. The phones on the base record movement; the upper cameras provide visual context",
-        ),
-      },
-      {
-        icon: Route,
-        text: t(
-          "Caminito: con esos datos, guía a personas con movilidad reducida o discapacidad visual por rutas accesibles, avisa de obstáculos y aporta evidencia al municipio para priorizar reparaciones",
-          "Caminito: uses that data to guide people with reduced mobility or visual impairments along accessible routes, warns about obstacles and gives the city evidence to prioritize repairs",
-        ),
-      },
-    ],
-    icon: Lightbulb,
-    accent: "accent",
-    links: [
-      { url: "https://youtu.be/nzMUxgbWwb0", label: "Video", kind: "video" },
-      { url: "https://caminito.vercel.app/", label: t("Prototipo", "Prototype"), kind: "prototype" },
-      { url: "https://lnkd.in/p/dUqE2YZ3", label: "LinkedIn", kind: "linkedin" },
     ],
   },
 ]
