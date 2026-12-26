@@ -26,18 +26,22 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
 const title = 'Gonzalo Orban | Portfolio'
 
-const metadataTexts: Record<Lang, { description: string; shortDescription: string; keywords: string[]; ogLocale: string }> = {
+const metadataTexts: Record<Lang, { description: string; shortDescription: string; keywords: string[]; ogLocale: string; ogImage: string; ogImageAlt: string }> = {
   es: {
     description: 'Portfolio de Gonzalo Orban - Estudiante de Ingeniería en Sistemas, Desarrollador Backend y Especialista en Ciberseguridad.',
     shortDescription: 'Portfolio de Gonzalo Orban - Desarrollador Backend y Especialista en Ciberseguridad.',
     keywords: ['Desarrollador Backend', 'Ciberseguridad', 'Arquitectura de Software', 'NestJS', 'Django', 'Investigación en Seguridad', 'UTN', 'Portfolio'],
     ogLocale: 'es_AR',
+    ogImage: '/og-gonzalo-orban-es.jpg',
+    ogImageAlt: 'Gonzalo Orban hablando con un micrófono, junto a su nombre y el texto "Backend & Ciberseguridad"',
   },
   en: {
     description: 'Portfolio of Gonzalo Orban - Systems Engineering Student, Backend Developer and Cybersecurity Specialist.',
     shortDescription: 'Portfolio of Gonzalo Orban - Backend Developer and Cybersecurity Specialist.',
     keywords: ['Backend Developer', 'Cybersecurity', 'Software Architecture', 'NestJS', 'Django', 'Security Research', 'UTN', 'Portfolio'],
     ogLocale: 'en_US',
+    ogImage: '/og-gonzalo-orban-en.jpg',
+    ogImageAlt: 'Gonzalo Orban speaking into a microphone, next to his name and the text "Backend & Cybersecurity"',
   },
 }
 
@@ -62,13 +66,14 @@ export function getMetadata(lang: Lang): Metadata {
       url: langPaths[lang],
       locale: texts.ogLocale,
       type: 'website',
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Gonzalo Orban - Backend & Ciberseguridad' }],
+      // WhatsApp y otras apps guardan la preview por URL: si cambia la imagen, cambiar el nombre del archivo
+      images: [{ url: texts.ogImage, width: 1200, height: 630, alt: texts.ogImageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description: texts.shortDescription,
-      images: ['/og-image.png'],
+      images: [texts.ogImage],
     },
   }
 }
