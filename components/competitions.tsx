@@ -166,8 +166,8 @@ const getCompetitions = (t: Translate): Competition[] => [
     placement: t("2.º puesto", "2nd place"),
     description: [
       t(
-        "Hackathon presencial de ciberseguridad organizada por Picante, con formato de \"CTF invertido\": construir una aplicación, defenderla mientras la atacan, corregirla y presentarla. Competí junto a Juan Ignacio Rodríguez Leiva y Gaston Lovera.",
-        "In-person cybersecurity hackathon organized by Picante, with a \"reverse CTF\" format: build an application, defend it while it is under attack, fix it and present it. I competed with Juan Ignacio Rodríguez Leiva and Gaston Lovera.",
+        "Hackathon presencial de ciberseguridad organizada por Picante, con formato de \"CTF invertido\": construir una aplicación, defenderla mientras la atacan, corregirla y presentarla. Competí junto a Juan Ignacio Rodríguez Leiva y Gastón Lovera.",
+        "In-person cybersecurity hackathon organized by Picante, with a \"reverse CTF\" format: build an application, defend it while it is under attack, fix it and present it. I competed with Juan Ignacio Rodríguez Leiva and Gastón Lovera.",
       ),
       t(
         "En 2 horas construimos un e-commerce con 10 funciones obligatorias. Durante las 3 horas en que el equipo de Faraday lo atacó en producción, revisamos los logs y corregimos en paralelo; cuando llegó la auditoría, varios hallazgos ya estaban resueltos.",
@@ -248,8 +248,8 @@ const getCompetitions = (t: Translate): Competition[] => [
         "In-person hackathon with 8 hours to build a working product and 90 seconds to pitch it.",
       ),
       t(
-        "Junto a Tobias Orban, Juan Ignacio Rodríguez Leiva y Gaston Lovera hicimos un software para que una persona con ELA avanzada pueda conversar usando solo los ojos. El sistema escucha la pregunta y una IA, con el contexto de la persona, le sugiere dos respuestas; la elegida se reproduce en voz alta. Solo necesita una notebook con cámara, micrófono y parlantes.",
-        "Together with Tobias Orban, Juan Ignacio Rodríguez Leiva and Gaston Lovera, we built software that lets a person with advanced ALS hold a conversation using only their eyes. The system listens to the question and an AI, with context about the person, suggests two answers; the chosen one is read aloud. All it needs is a laptop with a camera, microphone and speakers.",
+        "Junto a Tobias Orban, Juan Ignacio Rodríguez Leiva y Gastón Lovera hicimos un software para que una persona con ELA avanzada pueda conversar usando solo los ojos. El sistema escucha la pregunta y una IA, con el contexto de la persona, le sugiere dos respuestas; la elegida se reproduce en voz alta. Solo necesita una notebook con cámara, micrófono y parlantes.",
+        "Together with Tobias Orban, Juan Ignacio Rodríguez Leiva and Gastón Lovera, we built software that lets a person with advanced ALS hold a conversation using only their eyes. The system listens to the question and an AI, with context about the person, suggests two answers; the chosen one is read aloud. All it needs is a laptop with a camera, microphone and speakers.",
       ),
     ],
     highlights: [
@@ -343,7 +343,7 @@ const getCompetitions = (t: Translate): Competition[] => [
         regional: { position: 2, total: 22 },
         national: { position: 5, total: 115 },
         linkedinUrl: "https://lnkd.in/p/dmHdpS5Q",
-        teammates: t("Jerónimo Zapata y Gaston Lovera", "Jerónimo Zapata and Gaston Lovera"),
+        teammates: t("Jerónimo Zapata y Gastón Lovera", "Jerónimo Zapata and Gastón Lovera"),
       },
       {
         edition: "2025",
@@ -394,8 +394,8 @@ const getCompetitions = (t: Translate): Competition[] => [
     role: "Competitive Programmer",
     context: "2025 · 2026",
     description: t(
-      "Soluciones y entrenamiento para competencias de programación ICPC y TAP. Competí los dos años junto a Jerónimo Zapata y Gaston Lovera.",
-      "Solutions and training for the ICPC and TAP programming contests. I competed both years with Jerónimo Zapata and Gaston Lovera.",
+      "Soluciones y entrenamiento para competencias de programación ICPC y TAP. Competí los dos años junto a Jerónimo Zapata y Gastón Lovera.",
+      "Solutions and training for the ICPC and TAP programming contests. I competed both years with Jerónimo Zapata and Gastón Lovera.",
     ),
     results: [
       {
@@ -585,8 +585,8 @@ const getCompetitions = (t: Translate): Competition[] => [
     context: "2026",
     description: [
       t(
-        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jerónimo Zapata.",
-        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jerónimo Zapata.",
+        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gastón Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jerónimo Zapata.",
+        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gastón Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jerónimo Zapata.",
       ),
       t(
         "Durante varios días resolvimos desafíos de Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain y General Skills, automatizando ataques con scripts propios.",
@@ -613,8 +613,8 @@ const getCompetitions = (t: Translate): Competition[] => [
         "International competition between universities from around the world, with more than 5,300 players in over 1,000 teams. Across 21 realistic scenarios we solved Web, Crypto, Pwn, Reversing, Forensics, Coding and OSINT challenges.",
       ),
       t(
-        "Cada facultad competía con un único equipo: representamos a la UTN FRRe junto a Gaston Lovera.",
-        "Each school competed with a single team: I represented UTN FRRe together with Gaston Lovera.",
+        "Cada facultad competía con un único equipo: representamos a la UTN FRRe junto a Gastón Lovera.",
+        "Each school competed with a single team: I represented UTN FRRe together with Gastón Lovera.",
       ),
     ],
     highlights: [
