@@ -1,17 +1,31 @@
 "use client"
 
-import { FlaskConical, Award, Linkedin, Microscope, CheckCircle2, Globe } from "lucide-react"
+import {
+  FlaskConical,
+  Award,
+  Linkedin,
+  Microscope,
+  CheckCircle2,
+  Globe,
+  ShieldCheck,
+  Network,
+  Radar,
+  BrainCircuit,
+  Trees,
+  ChartScatter,
+  MonitorCheck,
+} from "lucide-react"
 import {
   FeatureBand,
   SectionHeading,
   BandProse,
   BandHighlights,
-  BandAsideBlock,
-  BandTech,
+  BandTopics,
   type BandAccent,
   type BandHighlight,
   type BandImage,
   type BandLink,
+  type BandTopic,
 } from "@/components/feature-band"
 
 interface ResearchItem {
@@ -25,7 +39,7 @@ interface ResearchItem {
   // Un string es un parrafo; una lista se muestra como varios parrafos
   description: string | string[]
   highlights?: BandHighlight[]
-  tags: string[]
+  topics: BandTopic[]
   // Aclaracion breve sobre el estado del trabajo
   status?: string
   icon: typeof Award
@@ -43,7 +57,11 @@ const research: ResearchItem[] = [
     context: "Centro de Investigación Aplicada a Tecnologías de la Información y Comunicación",
     description:
       "Desarrollo de un Esquema de Ciberseguridad (Controles, Arquitecturas e Inteligencia de Amenazas) para Entornos Empresariales.",
-    tags: ["Security Controls", "Architectures", "Threat Intel"],
+    topics: [
+      { icon: ShieldCheck, label: "Security Controls" },
+      { icon: Network, label: "Architectures" },
+      { icon: Radar, label: "Threat Intel" },
+    ],
     icon: Award,
     accent: "primary",
     links: [
@@ -80,7 +98,12 @@ const research: ResearchItem[] = [
         text: "Integración de algoritmos clásicos (Random Forest / SVM) para detección eficiente.",
       },
     ],
-    tags: ["LLMs", "Random Forest", "SVM", "SOC"],
+    topics: [
+      { icon: BrainCircuit, label: "LLMs" },
+      { icon: Trees, label: "Random Forest" },
+      { icon: ChartScatter, label: "SVM" },
+      { icon: MonitorCheck, label: "SOC" },
+    ],
     status: "Propuesta de investigación presentada y aprobada por comité académico.",
     icon: Microscope,
     accent: "accent",
@@ -112,13 +135,9 @@ export function ResearchSpotlight() {
           cover={item.cover}
           links={item.links}
           meta={<span>{item.context}</span>}
-          aside={
-            <BandAsideBlock title="Temas">
-              <BandTech items={item.tags} />
-            </BandAsideBlock>
-          }
         >
           <BandProse text={item.description} />
+          <BandTopics items={item.topics} accent={item.accent} />
           {item.highlights && <BandHighlights items={item.highlights} accent={item.accent} />}
           {item.status && <p className="text-sm italic text-muted-foreground/70">Estado: {item.status}</p>}
         </FeatureBand>
