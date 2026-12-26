@@ -19,7 +19,6 @@ import {
   Users,
   Atom,
   GraduationCap,
-  Cpu,
 } from "lucide-react"
 import {
   FeatureBand,
@@ -30,14 +29,12 @@ import {
   BandAsideBlock,
   BandTech,
   BandGallery,
-  BandTopics,
   accentStyles,
   type BandAccent,
   type BandHighlight,
   type BandImage,
   type BandLink,
   type BandPhoto,
-  type BandTopic,
 } from "@/components/feature-band"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
@@ -69,8 +66,6 @@ interface Competition {
   placement?: string
   // Un string es un parrafo; una lista se muestra como varios parrafos
   description: string | string[]
-  // Chips bajo la descripcion: para pocos temas o herramientas, que dejarian vacia la ficha lateral
-  topics?: BandTopic[]
   results?: EditionResult[]
   highlights?: BandHighlight[]
   // Solo tecnologias; las competencias sin stack propio no lo llevan
@@ -100,10 +95,6 @@ const getCompetitions = (t: Translate): Competition[] => [
         "In 8 hours we used Qiskit and a simulated quantum computer to calculate the energy of a molecule as its atoms move apart, aiming for more accuracy than traditional methods precisely in the region where they fail.",
       ),
     ],
-    topics: [
-      { icon: Atom, label: t("Computación cuántica", "Quantum computing") },
-      { icon: Cpu, label: "Qiskit" },
-    ],
     highlights: [
       { icon: Trophy, text: t("Primer puesto entre más de 20 equipos", "First place among more than 20 teams") },
       {
@@ -114,6 +105,7 @@ const getCompetitions = (t: Translate): Competition[] => [
         ),
       },
     ],
+    tech: ["Qiskit"],
     icon: Atom,
     accent: "highlight",
     // Recorte horizontal de la foto original, que es vertical
@@ -405,7 +397,6 @@ export function Competitions() {
             }
           >
             <BandProse text={competition.description} />
-            {competition.topics && <BandTopics items={competition.topics} accent={competition.accent} />}
 
             {competition.results && (
               <div className="max-w-3xl">
