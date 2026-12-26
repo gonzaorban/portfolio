@@ -21,12 +21,12 @@ const links = [
 
 const lastUpdatedRaw = process.env.NEXT_PUBLIC_LAST_UPDATED
 
-// El mes va escrito en ingles: 03/04 se lee distinto segun el pais
+// Mes escrito, igual que el resto de las fechas del sitio
 function formatLastUpdated(lang: Lang) {
   if (!lastUpdatedRaw) return null
   return new Date(lastUpdatedRaw).toLocaleDateString(lang === "en" ? "en-US" : "es-AR", {
-    day: "2-digit",
-    month: lang === "en" ? "short" : "2-digit",
+    day: "numeric",
+    month: "long",
     year: "numeric",
   })
 }
