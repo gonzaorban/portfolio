@@ -1,16 +1,24 @@
 import type { ReactNode } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Big_Shoulders, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { BandsProvider } from '@/components/bands-provider'
 import { LanguageProvider } from '@/components/language-provider'
 import { SiteNav } from '@/components/site-nav'
 import { ThemeProvider } from '@/components/theme-provider'
 import { langPaths, type Lang } from '@/lib/i18n'
 import '@/app/globals.css'
 
-const inter = Inter({ 
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: '--font-inter'
+  variable: '--font-instrument'
+})
+
+// Titulos gigantes: solo hace falta el peso mas grueso
+const bigShoulders = Big_Shoulders({
+  subsets: ["latin"],
+  weight: '900',
+  variable: '--font-shoulders'
 })
 
 const jetbrainsMono = JetBrains_Mono({ 
@@ -82,8 +90,8 @@ export const siteViewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f7fa' },
-    { media: '(prefers-color-scheme: dark)', color: '#06090f' },
+    { media: '(prefers-color-scheme: light)', color: '#f8f5fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#08050f' },
   ],
 }
 
@@ -92,7 +100,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
   return (
     // next-themes agrega la clase "dark" en el cliente; suppressHydrationWarning
     // evita el aviso por esa diferencia con el HTML del servidor.
-    <html lang={lang} className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${instrumentSans.variable} ${bigShoulders.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         {/* Arranca con la preferencia del sistema; el boton de la nav la pisa */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
@@ -109,8 +117,10 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
           />
           <div className="relative" style={{ zIndex: 1 }}>
             <LanguageProvider lang={lang}>
-              <SiteNav />
-              {children}
+              <BandsProvider>
+                <SiteNav />
+                {children}
+              </BandsProvider>
             </LanguageProvider>
           </div>
         </ThemeProvider>

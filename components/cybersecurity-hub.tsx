@@ -1,8 +1,11 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Shield, Bug, Binary, Globe, Key, ExternalLink, Terminal, Target, Flag, Linkedin, FileCode, CheckCircle2, GitBranch, Github, FileSearch } from "lucide-react"
+import { Shield, ExternalLink, Terminal as TerminalIcon, Target, Flag, Linkedin, Github } from "lucide-react"
 import { TechLogoList } from "@/components/tech-badge"
+import { HexBackground } from "@/components/hex-background"
+import { SectionOpener } from "@/components/section-opener"
+import { Terminal } from "@/components/terminal"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 const getPlatforms = (t: Translate) => [
@@ -19,7 +22,7 @@ const getPlatforms = (t: Translate) => [
     name: "HackTheBox",
     subtitle: null,
     description: t("Ver mi perfil", "View my profile"),
-    icon: Terminal,
+    icon: TerminalIcon,
     color: "text-green-600 dark:text-green-400",
     link: "https://app.hackthebox.com/users/2634163?profile-top-tab=machines&ownership-period=1M&profile-bottom-tab=prolabs",
     linkedinPosts: [
@@ -56,19 +59,16 @@ const getPlatforms = (t: Translate) => [
 
 const getSkills = (t: Translate) => [
   {
-    icon: Globe,
     name: "Web Security",
     description: "Race conditions, mass assignment, JWT forgery, CSP bypass, IDOR, SQLi, XSS",
     tags: ["Burp Suite", "Turbo Intruder", "OWASP Top 10"]
   },
   {
-    icon: Binary,
     name: "Binary Exploitation",
     description: t("Buffer overflows, análisis de binarios, debugging dinámico", "Buffer overflows, binary analysis, dynamic debugging"),
     tags: ["GDB", "Ghidra", "pwntools"]
   },
   {
-    icon: Key,
     name: "Cryptography",
     description: t(
       "Ataques RSA (factor común), cifrados custom por análisis estadístico, cracking de hashes salteados",
@@ -77,13 +77,11 @@ const getSkills = (t: Translate) => [
     tags: ["Hashcat", "OpenSSL", "Python"]
   },
   {
-    icon: Bug,
     name: "Reverse Engineering",
     description: t("Reversing de APK, análisis estático, deobfuscación", "APK reversing, static analysis, deobfuscation"),
     tags: ["jadx", "apktool", "Ghidra"]
   },
   {
-    icon: FileSearch,
     name: "Forensics",
     description: t(
       "Recuperación de imágenes por lógica de paridad, inyección y análisis de metadata",
@@ -99,18 +97,13 @@ export function CybersecurityHub() {
   const skills = getSkills(t)
 
   return (
-    <section id="ciberseguridad" className="scroll-mt-20 py-20">
-      <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-8"
-        >
-          <Shield className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">{t("Ciberseguridad", "Cybersecurity")}</h2>
-        </motion.div>
+    <section id="ciberseguridad" className="scroll-mt-14 pt-24 md:pt-32">
+      <SectionOpener title={t("Ciberseguridad", "Cybersecurity")} background={<HexBackground />} />
+
+      <div className="container-wide pb-20">
+        <div className="mb-14">
+          <Terminal />
+        </div>
 
         {/* Platforms Grid */}
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mb-10">
@@ -211,48 +204,22 @@ export function CybersecurityHub() {
           </span>
         </motion.a>
 
-        {/* Skills Grid */}
-        <motion.h3
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-lg font-semibold mb-4 text-muted-foreground"
-        >
-          Skills
-        </motion.h3>
-        
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
-          {skills.map((skill, index) => (
-            <motion.div
+        <h3 className="display mb-6 mt-16 text-4xl md:text-5xl">Skills</h3>
+        <ul>
+          {skills.map((skill) => (
+            <li
               key={skill.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="card-anim group flex flex-col rounded-xl border border-border/40 p-5 bg-secondary/15"
+              className="grid items-start gap-x-8 gap-y-4 border-t border-border py-6 md:grid-cols-[minmax(0,38%)_1fr] lg:grid-cols-[minmax(0,38%)_1fr_minmax(0,24%)]"
             >
-              {/* Encabezado: icono en recuadro + titulo */}
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-primary/20 group-hover:border-primary/40">
-                  <skill.icon className="w-5 h-5 text-primary" />
-                </div>
-                <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                  {skill.name}
-                </h4>
-              </div>
-
-              <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                {skill.description}
-              </p>
-
+              <h4 className="display text-3xl md:text-4xl">{skill.name}</h4>
+              <p className="max-w-prose text-base leading-relaxed text-muted-foreground">{skill.description}</p>
               {/* Herramientas: logos con el nombre al pasar el mouse, igual que en el Stack */}
-              <div className="mt-auto pt-4 border-t border-border/30">
+              <div className="md:col-start-2 lg:col-start-3">
                 <TechLogoList items={skill.tags} />
               </div>
-            </motion.div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

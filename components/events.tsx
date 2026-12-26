@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  CalendarDays,
   MapPin,
   Linkedin,
   Users,
@@ -13,7 +12,6 @@ import {
 } from "lucide-react"
 import {
   FeatureBand,
-  SectionHeading,
   MetaDot,
   BandProse,
   BandHighlights,
@@ -21,12 +19,14 @@ import {
   BandGallery,
   accentStyles,
   type BandAccent,
+  type BandGlance,
   type BandHighlight,
   type BandImage,
   type BandPhoto,
   type BandLink,
   type BandStat,
 } from "@/components/feature-band"
+import { SectionOpener } from "@/components/section-opener"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface EventLink {
@@ -39,6 +39,10 @@ interface CommunityEvent {
   // Ancla de la franja (/#slug)
   slug: string
   title: string
+  // Fila cerrada: nombre corto (si el titulo es largo) y lo que se lee al lado
+  shortTitle?: string
+  keepCase?: boolean
+  glance: BandGlance
   role: string
   date: string
   location?: string
@@ -59,6 +63,8 @@ interface CommunityEvent {
 const getEvents = (t: Translate): CommunityEvent[] => [
   {
     slug: "ctf-conaiisi-2026",
+    shortTitle: "CTF CoNaIISI",
+    glance: { text: t("Co-organizador", "Co-organizer"), date: t("nov 2026", "Nov 2026") },
     title: "CTF CoNaIISI 2026",
     role: t("Co-organizador", "Co-organizer"),
     date: t("13 de noviembre de 2026", "November 13, 2026"),
@@ -138,6 +144,9 @@ const getEvents = (t: Translate): CommunityEvent[] => [
   },
   {
     slug: "v0-meetup-resistencia",
+    shortTitle: "v0 Meetup",
+    keepCase: true,
+    glance: { text: t("Co-organizador", "Co-organizer"), date: t("mar 2026", "Mar 2026") },
     title: "v0 Meetup Resistencia",
     role: t("Co-organizador", "Co-organizer"),
     date: t("28 de marzo de 2026", "March 28, 2026"),
@@ -221,10 +230,13 @@ export function Events() {
   const events = getEvents(t)
 
   return (
-    <section id="eventos" className="scroll-mt-20 pt-20">
-      <SectionHeading icon={CalendarDays} title={t("Eventos", "Events")} />
+    <section id="eventos" className="scroll-mt-14 pt-24 md:pt-32">
+      <SectionOpener
+        title={t("Eventos", "Events")}
+        image={{ src: "/events/v0-meetup-resistencia-apertura.jpg", position: "center 40%" }}
+      />
 
-      {events.map((event, index) => {
+      {events.map((event) => {
         const links: BandLink[] = event.links.map((link) => ({
           url: link.url,
           label: link.label,
@@ -235,10 +247,10 @@ export function Events() {
           <FeatureBand
             key={event.slug}
             id={event.slug}
-            kicker={t("Evento", "Event")}
-            index={index}
-            total={events.length}
             title={event.title}
+            shortTitle={event.shortTitle}
+            keepCase={event.keepCase}
+            glance={event.glance}
             icon={event.icon}
             accent={event.accent}
             cover={event.cover}

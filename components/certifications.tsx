@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Award, BadgeCheck, CalendarDays, Clock, FileText, Shield, Network } from "lucide-react"
+import { SectionTitle } from "@/components/section-opener"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface CertificationLink {
@@ -103,16 +104,7 @@ export function Certifications() {
   return (
     <section id="certificaciones" className="scroll-mt-20 py-20">
       <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-8"
-        >
-          <Award className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">{t("Certificaciones", "Certifications")}</h2>
-        </motion.div>
+        <SectionTitle>{t("Certificaciones", "Certifications")}</SectionTitle>
 
         <div className="grid gap-6 md:grid-cols-2">
           {certifications.map((cert, index) => {

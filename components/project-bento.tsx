@@ -1,7 +1,6 @@
 "use client"
 
 import { 
-  Folder, 
   Shield, 
   Server, 
   Users, 
@@ -17,7 +16,6 @@ import {
 } from "lucide-react"
 import {
   FeatureBand,
-  SectionHeading,
   MetaDot,
   BandProse,
   BandHighlights,
@@ -26,17 +24,22 @@ import {
   BandGallery,
   accentStyles,
   type BandAccent,
+  type BandGlance,
   type BandHighlight,
   type BandImage,
   type BandLink,
   type BandPhoto,
 } from "@/components/feature-band"
+import { SectionOpener } from "@/components/section-opener"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface Project {
   // Ancla de la franja (/#slug)
   slug: string
   title: string
+  // Fila cerrada: nombre corto (si el titulo es largo) y lo que se lee al lado
+  shortTitle?: string
+  glance: BandGlance
   role: string
   context?: string
   // Un string es un parrafo; una lista se muestra como varios parrafos
@@ -57,6 +60,7 @@ interface Project {
 const getProjects = (t: Translate): Project[] => [
   {
     slug: "sixty-club",
+    glance: { text: "Full Stack Developer", date: "2026" },
     title: "Sixty Club",
     role: "Full Stack Developer",
     context: "2026",
@@ -103,6 +107,8 @@ const getProjects = (t: Translate): Project[] => [
   },
   {
     slug: "modulo-logistica",
+    shortTitle: t("Módulo Logística", "Logistics Module"),
+    glance: { text: "Backend Developer", date: "UTN, 2025" },
     title: t("Módulo Logística E-Commerce", "E-Commerce Logistics Module"),
     role: "Backend Developer",
     context: t("Proyecto Académico UTN 2025", "UTN Academic Project 2025"),
@@ -150,10 +156,13 @@ export function ProjectBento() {
   const projects = getProjects(t)
 
   return (
-    <section id="experiencia" className="scroll-mt-20 pt-20">
-      <SectionHeading icon={Folder} title={t("Experiencia y Proyectos", "Experience and Projects")} />
+    <section id="experiencia" className="scroll-mt-14 pt-24 md:pt-32">
+      <SectionOpener
+        title={t("Experiencia y Proyectos", "Experience and Projects")}
+        image={{ src: "/projects/modulo-logistica-equipo.jpg", position: "center 40%" }}
+      />
 
-      {projects.map((project, index) => {
+      {projects.map((project) => {
         const links: BandLink[] = []
         if (project.liveUrl) links.push({ url: project.liveUrl, label: "Deploy", icon: Globe })
         if (project.repoUrl) links.push({ url: project.repoUrl, label: t("Repositorio", "Repository"), icon: Github })
@@ -163,10 +172,11 @@ export function ProjectBento() {
           <FeatureBand
             key={project.slug}
             id={project.slug}
-            kicker={t("Proyecto", "Project")}
-            index={index}
-            total={projects.length}
+            size="large"
             title={project.title}
+            shortTitle={project.shortTitle}
+            glance={project.glance}
+            teaser={[project.description].flat()[0]}
             icon={project.icon}
             accent={project.accent}
             cover={project.cover}

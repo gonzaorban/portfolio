@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  FlaskConical,
   Award,
   Linkedin,
   Microscope,
@@ -21,18 +20,19 @@ import {
 } from "lucide-react"
 import {
   FeatureBand,
-  SectionHeading,
   BandProse,
   BandHighlights,
   BandTopics,
   BandGallery,
   type BandAccent,
+  type BandGlance,
   type BandHighlight,
   type BandImage,
   type BandLink,
   type BandPhoto,
   type BandTopic,
 } from "@/components/feature-band"
+import { SectionOpener } from "@/components/section-opener"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface ResearchItem {
@@ -42,6 +42,9 @@ interface ResearchItem {
   kind: string
   // Los titulos de papers van siempre en su idioma original, no se traducen
   title: string
+  // Fila cerrada: nombre corto (si el titulo es largo) y lo que se lee al lado
+  shortTitle?: string
+  glance: BandGlance
   // Institucion o congreso, bajo el titulo
   context: string
   // Un string es un parrafo; una lista se muestra como varios parrafos
@@ -62,6 +65,7 @@ interface ResearchItem {
 const getResearch = (t: Translate): ResearchItem[] => [
   {
     slug: "beca-cinaptic",
+    glance: { text: t("Beca de Investigación", "Research Scholarship") },
     kind: t("Beca de Investigación", "Research Scholarship"),
     title: "CInApTIC",
     context: t(
@@ -86,6 +90,8 @@ const getResearch = (t: Translate): ResearchItem[] => [
   },
   {
     slug: "simposio-2026",
+    shortTitle: t("Póster M-GAP", "M-GAP Poster"),
+    glance: { text: t("Exposición de Póster", "Poster Presentation"), date: t("jun 2026", "Jun 2026") },
     kind: t("Exposición de Póster", "Poster Presentation"),
     title: "Desarrollo de un Esquema de Ciberseguridad para Entornos Empresariales",
     context: t(
@@ -166,6 +172,8 @@ const getResearch = (t: Translate): ResearchItem[] => [
   },
   {
     slug: "paper-conaiisi-2025",
+    shortTitle: "Paper CoNaIISI",
+    glance: { text: t("Presentación Paper", "Paper Presentation"), date: "2025" },
     kind: t("Presentación Paper", "Paper Presentation"),
     title:
       "Arquitectura híbrida para la detección de incidentes de seguridad en logs utilizando embeddings y aprendizaje automático clásico",
@@ -225,17 +233,20 @@ export function ResearchSpotlight() {
   const research = getResearch(t)
 
   return (
-    <section id="investigacion" className="scroll-mt-20 pt-20">
-      <SectionHeading icon={FlaskConical} title={t("Investigación", "Research")} />
+    <section id="investigacion" className="scroll-mt-14 pt-24 md:pt-32">
+      <SectionOpener
+        title={t("Investigación", "Research")}
+        image={{ src: "/research/simposio-2026-exposicion.jpg", position: "center 30%" }}
+      />
 
-      {research.map((item, index) => (
+      {research.map((item) => (
         <FeatureBand
           key={item.slug}
           id={item.slug}
           kicker={item.kind}
-          index={index}
-          total={research.length}
           title={item.title}
+          shortTitle={item.shortTitle}
+          glance={item.glance}
           icon={item.icon}
           accent={item.accent}
           cover={item.cover}

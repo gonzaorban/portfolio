@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Send, Mail, Check, Circle, MessageSquare, AlertCircle } from "lucide-react"
+import { Send, Mail, Check, Circle, AlertCircle } from "lucide-react"
+import { SectionTitle } from "@/components/section-opener"
 import { useLanguage } from "@/components/language-provider"
 
 const EMAIL = "gonzaorban@gmail.com"
@@ -64,16 +65,7 @@ export function Contact() {
   return (
     <section id="contacto" className="scroll-mt-20 py-20">
       <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-8"
-        >
-          <MessageSquare className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">{t("Contacto", "Contact")}</h2>
-        </motion.div>
+        <SectionTitle>{t("Contacto", "Contact")}</SectionTitle>
 
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Sidebar - Status & Quick Links */}
