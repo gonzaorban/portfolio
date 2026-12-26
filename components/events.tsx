@@ -233,7 +233,7 @@ export function Events() {
     <section id="eventos" className="scroll-mt-14 pt-24 md:pt-32">
       <SectionOpener
         title={t("Eventos", "Events")}
-        image={{ src: "/events/v0-meetup-resistencia-apertura.jpg", position: "center 40%" }}
+        image={{ src: "/events/v0-meetup-resistencia-publico.jpg", position: "center 60%" }}
       />
 
       {events.map((event) => {

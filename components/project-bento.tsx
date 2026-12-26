@@ -139,8 +139,23 @@ const getProjects = (t: Translate): Project[] => [
       ),
       width: 2000,
       height: 860,
+      // En la lista va la aplicacion: la foto del equipo ya abre la seccion
+      row: {
+        src: "/projects/modulo-logistica-inicio.jpg",
+        alt: t("Página de inicio de EnviGo, la aplicación de logística", "Home page of EnviGo, the logistics app"),
+      },
+      rowPosition: "center 22%",
     },
     photos: [
+      {
+        src: "/projects/modulo-logistica-inicio.jpg",
+        alt: t(
+          "Página de inicio de EnviGo, la aplicación de logística, con accesos para calcular costos, crear y consultar envíos",
+          "Home page of EnviGo, the logistics app, with options to calculate costs, create and track shipments",
+        ),
+        width: 1127,
+        height: 552,
+      },
       {
         src: "/projects/modulo-logistica-arquitectura.jpg",
         alt: t(
