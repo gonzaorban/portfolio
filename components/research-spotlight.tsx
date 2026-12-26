@@ -1,17 +1,31 @@
 "use client"
 
-import { FlaskConical, Award, Linkedin, Microscope, CheckCircle2, Globe } from "lucide-react"
+import {
+  FlaskConical,
+  Award,
+  Linkedin,
+  Microscope,
+  CheckCircle2,
+  Globe,
+  ShieldCheck,
+  Network,
+  Radar,
+  BrainCircuit,
+  Trees,
+  ChartScatter,
+  MonitorCheck,
+} from "lucide-react"
 import {
   FeatureBand,
   SectionHeading,
   BandProse,
   BandHighlights,
-  BandAsideBlock,
-  BandTech,
+  BandTopics,
   type BandAccent,
   type BandHighlight,
   type BandImage,
   type BandLink,
+  type BandTopic,
 } from "@/components/feature-band"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
@@ -20,13 +34,14 @@ interface ResearchItem {
   slug: string
   // Tipo de trabajo, se muestra arriba del titulo
   kind: string
+  // Los titulos de papers van siempre en su idioma original, no se traducen
   title: string
   // Institucion o congreso, bajo el titulo
   context: string
   // Un string es un parrafo; una lista se muestra como varios parrafos
   description: string | string[]
   highlights?: BandHighlight[]
-  tags: string[]
+  topics: BandTopic[]
   // Aclaracion breve sobre el estado del trabajo
   status?: string
   icon: typeof Award
@@ -50,7 +65,11 @@ const getResearch = (t: Translate): ResearchItem[] => [
         "Desarrollo de un Esquema de Ciberseguridad (Controles, Arquitecturas e Inteligencia de Amenazas) para Entornos Empresariales.",
         "Development of a Cybersecurity Framework (Controls, Architectures and Threat Intelligence) for Enterprise Environments.",
       ),
-    tags: ["Security Controls", "Architectures", "Threat Intel"],
+    topics: [
+      { icon: ShieldCheck, label: "Security Controls" },
+      { icon: Network, label: "Architectures" },
+      { icon: Radar, label: "Threat Intel" },
+    ],
     icon: Award,
     accent: "primary",
     links: [
@@ -66,10 +85,7 @@ const getResearch = (t: Translate): ResearchItem[] => [
     slug: "paper-conaiisi-2025",
     kind: t("Presentación Paper", "Paper Presentation"),
     title:
-      t(
-        "Arquitectura híbrida para la detección de incidentes de seguridad en logs utilizando embeddings y aprendizaje automático clásico",
-        "Hybrid architecture for detecting security incidents in logs using embeddings and classical machine learning",
-      ),
+      "Arquitectura híbrida para la detección de incidentes de seguridad en logs utilizando embeddings y aprendizaje automático clásico",
     context: t("13° CoNaIISI (RIISIC / UTN-FRC) · 2025", "13th CoNaIISI (RIISIC / UTN-FRC) · 2025"),
     description:
       t(
@@ -99,7 +115,12 @@ const getResearch = (t: Translate): ResearchItem[] => [
         ),
       },
     ],
-    tags: ["LLMs", "Random Forest", "SVM", "SOC"],
+    topics: [
+      { icon: BrainCircuit, label: "LLMs" },
+      { icon: Trees, label: "Random Forest" },
+      { icon: ChartScatter, label: "SVM" },
+      { icon: MonitorCheck, label: "SOC" },
+    ],
     status: t(
       "Propuesta de investigación presentada y aprobada por comité académico.",
       "Research proposal presented and approved by an academic committee.",
@@ -137,13 +158,9 @@ export function ResearchSpotlight() {
           cover={item.cover}
           links={item.links}
           meta={<span>{item.context}</span>}
-          aside={
-            <BandAsideBlock title={t("Temas", "Topics")}>
-              <BandTech items={item.tags} />
-            </BandAsideBlock>
-          }
         >
           <BandProse text={item.description} />
+          <BandTopics items={item.topics} accent={item.accent} />
           {item.highlights && <BandHighlights items={item.highlights} accent={item.accent} />}
           {item.status && <p className="text-sm italic text-muted-foreground/70">{t("Estado", "Status")}: {item.status}</p>}
         </FeatureBand>
