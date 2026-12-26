@@ -91,7 +91,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "quantum-jam-2026",
     title: "Quantum Jam 2026",
-    context: t("21/11/2026 · Palermo, CABA", "Nov 21, 2026 · Palermo, Buenos Aires"),
+    context: t("21 de noviembre de 2026 · Palermo, CABA", "November 21, 2026 · Palermo, Buenos Aires"),
     placement: t("1.er puesto", "1st place"),
     description: [
       t(
@@ -162,7 +162,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "picanthon-2026",
     title: "Picanthon 2026",
-    context: t("12/12/2026 · fardo House, CABA", "Dec 12, 2026 · fardo House, Buenos Aires"),
+    context: t("12 de diciembre de 2026 · fardo House, CABA", "December 12, 2026 · fardo House, Buenos Aires"),
     placement: t("2.º puesto", "2nd place"),
     description: [
       t(
@@ -241,7 +241,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "ship-ba-2026",
     title: "Ship BA 2026",
-    context: t("13/12/2026 · Buenos Aires", "Dec 13, 2026 · Buenos Aires"),
+    context: t("13 de diciembre de 2026 · Buenos Aires", "December 13, 2026 · Buenos Aires"),
     description: [
       t(
         "Hackathon presencial con 8 horas para construir un producto que funcionara y 90 segundos para presentarlo en un pitch.",

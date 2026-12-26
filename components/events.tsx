@@ -61,7 +61,7 @@ const getEvents = (t: Translate): CommunityEvent[] => [
     slug: "ctf-conaiisi-2026",
     title: "CTF CoNaIISI 2026",
     role: t("Co-organizador", "Co-organizer"),
-    date: t("13/11/2026", "Nov 13, 2026"),
+    date: t("13 de noviembre de 2026", "November 13, 2026"),
     location: "UTN FRRe · Resistencia, Chaco",
     locationUrl:
       "https://www.google.com/maps/search/?api=1&query=UTN+Facultad+Regional+Resistencia%2C+French+414%2C+Resistencia%2C+Chaco",
@@ -140,7 +140,7 @@ const getEvents = (t: Translate): CommunityEvent[] => [
     slug: "v0-meetup-resistencia",
     title: "v0 Meetup Resistencia",
     role: t("Co-organizador", "Co-organizer"),
-    date: t("28/03/2026", "Mar 28, 2026"),
+    date: t("28 de marzo de 2026", "March 28, 2026"),
     location: "Casa de las Culturas · Resistencia, Chaco",
     locationUrl: "https://maps.app.goo.gl/wne3rjieS7XVL6kr9",
     description: [

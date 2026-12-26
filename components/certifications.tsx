@@ -29,7 +29,7 @@ const getCertifications = (t: Translate): Certification[] => [
   {
     title: "API Security Fundamentals '25",
     issuer: "APIsec University",
-    date: t("11/09/2026", "Sep 11, 2026"),
+    date: t("11 de septiembre de 2026", "September 11, 2026"),
     duration: t("2 horas", "2 hours"),
     description: t(
       "Curso sobre los fundamentos de la seguridad en APIs, dictado por APIsec University.",
@@ -60,7 +60,7 @@ const getCertifications = (t: Translate): Certification[] => [
   {
     title: t("Introducción a la Ciberseguridad", "Introduction to Cybersecurity"),
     issuer: "Cisco Networking Academy",
-    date: t("19/02/2026", "Feb 19, 2026"),
+    date: t("19 de febrero de 2026", "February 19, 2026"),
     description: t(
       "Curso introductorio de ciberseguridad ofrecido a través del programa Cisco Networking Academy.",
       "Introductory cybersecurity course offered through the Cisco Networking Academy program.",
