@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react"
 import { useInView, useReducedMotion } from "framer-motion"
-import { useBands } from "@/components/bands-provider"
 import { Cat, useCatMood } from "@/components/cat"
 import { cn } from "@/lib/utils"
 import { useLanguage, type Translate } from "@/components/language-provider"
@@ -52,7 +51,6 @@ const getIntro = (t: Translate, interactive: boolean) => (interactive ? ["help"]
    se resuelven en el navegador y no ejecutan nada real. */
 export function Terminal({ interactive = false }: { interactive?: boolean }) {
   const { t } = useLanguage()
-  const { openBand } = useBands()
   const reducedMotion = useReducedMotion()
   const files = getFiles(t)
   const intro = getIntro(t, interactive)
@@ -96,7 +94,6 @@ export function Terminal({ interactive = false }: { interactive?: boolean }) {
           t("ls                   ver los archivos", "ls                list the files"),
           t("cat <archivo>        leer un archivo", "cat <file>        read a file"),
           t("base64 -d <archivo>  decodificar", "base64 -d <file>  decode"),
-          t("abrir <proyecto>     ir a un proyecto", "open <project>    go to a project"),
           t("flag <flag>          validar la flag", "flag <flag>       check the flag"),
           t("clear                limpiar", "clear             clear"),
         ]
@@ -122,15 +119,6 @@ export function Terminal({ interactive = false }: { interactive?: boolean }) {
         return Object.hasOwn(files, argument)
           ? files[argument]
           : [noSuchFile("cat", argument)]
-      }
-      case "abrir":
-      case "open": {
-        const slugs = [...document.querySelectorAll<HTMLElement>("[data-band]")].map((el) => el.dataset.band ?? "")
-        if (slugs.includes(argument)) {
-          openBand(argument)
-          return [t(`Abriendo ${argument}...`, `Opening ${argument}...`)]
-        }
-        return [t("Elegí uno: abrir <item>", "Pick one: open <item>"), slugs.join("  ")]
       }
       case "echo":
         return [unquote(argument)]
@@ -225,7 +213,7 @@ export function Terminal({ interactive = false }: { interactive?: boolean }) {
     setValue(past[pastIndex.current] ?? "")
   }
 
-  const shortcuts = ["help", "ls", t("abrir hacklab", "open hacklab")]
+  const shortcuts = ["help", "ls"]
   const playing = introStep < intro.length
 
   return (
