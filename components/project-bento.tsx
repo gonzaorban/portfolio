@@ -119,6 +119,27 @@ const getProjects = (t: Translate): Project[] => [
     tech: ["NestJS", "TypeORM", "Next.js", "MySQL", "Keycloak", "NGINX"],
     icon: Server,
     accent: "accent",
+    // Recorte horizontal de la foto original: la mitad de arriba era techo
+    cover: {
+      src: "/projects/modulo-logistica-equipo.jpg",
+      alt: t(
+        "Foto grupal del equipo del proyecto en el escenario, con la aplicación proyectada detrás",
+        "Group photo of the project team on stage, with the application projected behind them",
+      ),
+      width: 2000,
+      height: 860,
+    },
+    photos: [
+      {
+        src: "/projects/modulo-logistica-arquitectura.jpg",
+        alt: t(
+          "Arquitectura desplegada en Railway: API gateway y los backends de Logística y Stock, cada uno con su base de datos",
+          "Architecture deployed on Railway: API gateway plus the Logistics and Stock backends, each with its own database",
+        ),
+        width: 1149,
+        height: 501,
+      },
+    ],
     repoUrl: "https://github.com/FRRe-DS/2025-03-TPI",
     linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_de-la-teor%C3%ADa-a-la-pr%C3%A1ctica-microservicios-activity-7402749299010428928-mS7Y",
   },
