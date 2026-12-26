@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Terminal } from "./terminal"
 import { Github, Linkedin, Mail, MapPin } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
 
 // Custom X (Twitter) icon
 const XIcon = ({ className }: { className?: string }) => (
@@ -19,6 +20,7 @@ const socialLinks = [
 ]
 
 export function Hero() {
+  const { t } = useLanguage()
   return (
     <section className="min-h-svh flex flex-col justify-center pt-24 pb-16 lg:py-20 relative overflow-hidden">
       {/* Background gradient */}
@@ -60,7 +62,10 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl"
           >
-            Desarrollando Sistemas Seguros y Escalables. Apasionado por la arquitectura de software y la ciberseguridad.
+            {t(
+              "Desarrollando Sistemas Seguros y Escalables. Apasionado por la arquitectura de software y la ciberseguridad.",
+              "Building Secure and Scalable Systems. Passionate about software architecture and cybersecurity.",
+            )}
           </motion.p>
 
           <motion.div
@@ -105,11 +110,11 @@ export function Hero() {
                   <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
                   <div className="h-3 w-3 rounded-full bg-green-500/80" />
                 </div>
-                <span className="ml-2 font-mono text-xs text-muted-foreground">~/retrato.jpg</span>
+                <span className="ml-2 font-mono text-xs text-muted-foreground">{t("~/retrato.jpg", "~/portrait.jpg")}</span>
               </div>
               <img
                 src="/foto-perfil.jpg"
-                alt="Gonzalo Orban hablando con un micrófono sobre un escenario"
+                alt={t("Gonzalo Orban hablando con un micrófono sobre un escenario", "Gonzalo Orban speaking into a microphone on stage")}
                 width={1200}
                 height={1200}
                 fetchPriority="high"

@@ -3,10 +3,12 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
 import { Send, Mail, Check, Circle, MessageSquare, AlertCircle } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
 
 const EMAIL = "gonzaorban@gmail.com"
 
 export function Contact() {
+  const { t } = useLanguage()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -23,7 +25,7 @@ export function Contact() {
     const email = formData.get("email") as string
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!email || !emailRegex.test(email)) {
-      setError("Por favor, ingresa un correo electrónico válido.")
+      setError(t("Por favor, ingresa un correo electrónico válido.", "Please enter a valid email address."))
       setIsSubmitting(false)
       return
     }
@@ -45,12 +47,15 @@ export function Contact() {
         if (data.errors) {
           setError(data.errors.map((err: { message: string }) => err.message).join(", "))
         } else {
-          setError("Hubo un error al enviar el mensaje. Por favor, intenta nuevamente.")
+          setError(t("Hubo un error al enviar el mensaje. Por favor, intenta nuevamente.", "There was an error sending your message. Please try again."))
         }
       }
     } catch (err) {
       console.error("Error sending form:", err)
-      setError("Error de conexión. Por favor, verifica tu conexión a internet e intenta nuevamente.")
+      setError(t(
+        "Error de conexión. Por favor, verifica tu conexión a internet e intenta nuevamente.",
+        "Connection error. Please check your internet connection and try again.",
+      ))
     } finally {
       setIsSubmitting(false)
     }
@@ -67,7 +72,7 @@ export function Contact() {
           className="flex items-center gap-3 mb-8"
         >
           <MessageSquare className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">Contacto</h2>
+          <h2 className="text-2xl md:text-3xl font-bold">{t("Contacto", "Contact")}</h2>
         </motion.div>
 
         <div className="grid gap-8 lg:grid-cols-3">
@@ -83,10 +88,10 @@ export function Contact() {
             <div className="card-anim rounded-xl border border-border/40 p-5 bg-secondary/15">
               <div className="flex items-center gap-3 mb-3">
                 <Circle className="w-3 h-3 fill-primary text-primary animate-pulse" />
-                <span className="text-sm font-medium text-foreground">Estado</span>
+                <span className="text-sm font-medium text-foreground">{t("Estado", "Status")}</span>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Disponible para proyectos y consultas técnicas
+                {t("Disponible para proyectos y consultas técnicas", "Available for projects and technical inquiries")}
               </p>
             </div>
 
@@ -99,7 +104,7 @@ export function Contact() {
                 <Mail className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <span className="text-xs text-muted-foreground block">Email directo</span>
+                <span className="text-xs text-muted-foreground block">{t("Email directo", "Direct email")}</span>
                 <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{EMAIL}</span>
               </div>
             </a>
@@ -114,9 +119,9 @@ export function Contact() {
             className="lg:col-span-2"
           >
             <div className="card-anim card-static rounded-xl border border-border/40 p-6 md:p-8 bg-secondary/15">
-              <h3 className="text-lg font-semibold mb-2">Iniciemos una conversación</h3>
+              <h3 className="text-lg font-semibold mb-2">{t("Iniciemos una conversación", "Let's start a conversation")}</h3>
               <p className="text-sm text-muted-foreground mb-6">
-                Completá el formulario y te respondo a la brevedad.
+                {t("Completá el formulario y te respondo a la brevedad.", "Fill out the form and I'll get back to you shortly.")}
               </p>
 
               {isSubmitted ? (
@@ -128,15 +133,15 @@ export function Contact() {
                   <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
                     <Check className="w-8 h-8 text-primary" />
                   </div>
-                  <h4 className="text-lg font-semibold mb-2">Mensaje enviado</h4>
+                  <h4 className="text-lg font-semibold mb-2">{t("Mensaje enviado", "Message sent")}</h4>
                   <p className="text-sm text-muted-foreground">
-                    Gracias por contactarme. Te responderé pronto.
+                    {t("Gracias por contactarme. Te responderé pronto.", "Thanks for reaching out. I'll reply soon.")}
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
                     className="mt-6 text-sm text-primary hover:text-primary/80 transition-colors"
                   >
-                    Enviar otro mensaje
+                    {t("Enviar otro mensaje", "Send another message")}
                   </button>
                 </motion.div>
               ) : (
@@ -150,7 +155,7 @@ export function Contact() {
                     >
                       <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-sm text-red-500 font-medium">Error al enviar</p>
+                        <p className="text-sm text-red-500 font-medium">{t("Error al enviar", "Could not send")}</p>
                         <p className="text-xs text-red-600 dark:text-red-400 mt-1">{error}</p>
                       </div>
                     </motion.div>
@@ -159,7 +164,7 @@ export function Contact() {
                   <div className="grid gap-5 md:grid-cols-2">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                        Nombre
+                        {t("Nombre", "Name")}
                       </label>
                       <input
                         type="text"
@@ -167,12 +172,12 @@ export function Contact() {
                         name="name"
                         required
                         className="w-full px-4 py-3 rounded-lg bg-background border border-border/50 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-sm"
-                        placeholder="Tu nombre"
+                        placeholder={t("Tu nombre", "Your name")}
                       />
                     </div>
                     <div>
                       <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                        Correo electrónico
+                        {t("Correo electrónico", "Email address")}
                       </label>
                       <input
                         type="email"
@@ -180,27 +185,27 @@ export function Contact() {
                         name="email"
                         required
                         className="w-full px-4 py-3 rounded-lg bg-background border border-border/50 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-sm"
-                        placeholder="tu@email.com"
+                        placeholder={t("tu@email.com", "you@email.com")}
                       />
                     </div>
                   </div>
 
                   <div>
                     <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
-                      Asunto <span className="text-muted-foreground font-normal">(opcional)</span>
+                      {t("Asunto", "Subject")} <span className="text-muted-foreground font-normal">{t("(opcional)", "(optional)")}</span>
                     </label>
                     <input
                       type="text"
                       id="subject"
                       name="subject"
                       className="w-full px-4 py-3 rounded-lg bg-background border border-border/50 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-sm"
-                      placeholder="Asunto del mensaje"
+                      placeholder={t("Asunto del mensaje", "Message subject")}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                      Mensaje
+                      {t("Mensaje", "Message")}
                     </label>
                     <textarea
                       id="message"
@@ -208,7 +213,7 @@ export function Contact() {
                       required
                       rows={5}
                       className="w-full px-4 py-3 rounded-lg bg-background border border-border/50 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-sm resize-none"
-                      placeholder="Contame sobre tu proyecto o consulta..."
+                      placeholder={t("Contame sobre tu proyecto o consulta...", "Tell me about your project or question...")}
                     />
                   </div>
 
@@ -220,12 +225,12 @@ export function Contact() {
                     {isSubmitting ? (
                       <>
                         <div className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                        Enviando...
+                        {t("Enviando...", "Sending...")}
                       </>
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        Enviar mensaje
+                        {t("Enviar mensaje", "Send message")}
                       </>
                     )}
                   </button>

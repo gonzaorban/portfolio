@@ -3,10 +3,11 @@
 import { motion } from "framer-motion"
 import { Layers, Shield, Wrench, BookOpen, Languages, Code2, Database, Server, Monitor, FlaskConical } from "lucide-react"
 import { TechLogoList } from "@/components/tech-badge"
+import { useLanguage, type Translate } from "@/components/language-provider"
 
-const categories = [
+const getCategories = (t: Translate) => [
   {
-    title: "Lenguajes",
+    title: t("Lenguajes", "Languages"),
     icon: Code2,
     items: ["Python", "TypeScript", "SQL"],
   },
@@ -21,7 +22,7 @@ const categories = [
     items: ["Next.js", "React", "Tailwind CSS"],
   },
   {
-    title: "Bases de Datos",
+    title: t("Bases de Datos", "Databases"),
     icon: Database,
     items: ["PostgreSQL", "MySQL"],
   },
@@ -36,30 +37,34 @@ const categories = [
     items: ["Docker", "GitHub Actions", "GHCR", "Vercel", "Cloudflare", "Linux"],
   },
   {
-    title: "Seguridad",
+    title: t("Seguridad", "Security"),
     icon: Shield,
     items: ["JWT/OAuth2", "RBAC"],
   },
 ]
 
-const languages = [
+const getLanguages = (t: Translate) => [
   {
-    name: "Español",
-    level: "Nativo",
+    name: t("Español", "Spanish"),
+    level: t("Nativo", "Native"),
     progress: 100,
     accent: "primary" as const,
-    note: "Lengua materna",
+    note: t("Lengua materna", "Mother tongue"),
   },
   {
-    name: "Inglés",
+    name: t("Inglés", "English"),
     level: "A2",
     progress: 40,
     accent: "accent" as const,
-    note: "En formación activa · lectura técnica y documentación",
+    note: t("En formación activa · lectura técnica y documentación", "Actively improving · technical reading and documentation"),
   },
 ]
 
 export function TechStack() {
+  const { t } = useLanguage()
+  const categories = getCategories(t)
+  const languages = getLanguages(t)
+
   return (
     <section id="stack" className="scroll-mt-20 py-20">
       <div className="container-wide">
@@ -71,7 +76,7 @@ export function TechStack() {
           className="flex items-center gap-3 mb-8"
         >
           <Layers className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">Stack Tecnológico</h2>
+          <h2 className="text-2xl md:text-3xl font-bold">{t("Stack Tecnológico", "Tech Stack")}</h2>
         </motion.div>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4 mb-8">
@@ -110,7 +115,7 @@ export function TechStack() {
               <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                 <Languages className="w-4 h-4 text-primary" />
               </div>
-              <h4 className="font-semibold text-sm">Idiomas</h4>
+              <h4 className="font-semibold text-sm">{t("Idiomas", "Languages")}</h4>
             </div>
 
             <div className="space-y-4">
@@ -154,11 +159,13 @@ export function TechStack() {
               <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
                 <BookOpen className="w-4 h-4 text-accent" />
               </div>
-              <h4 className="font-semibold text-sm">Aprendizaje Continuo</h4>
+              <h4 className="font-semibold text-sm">{t("Aprendizaje Continuo", "Continuous Learning")}</h4>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Mejorando activamente mi nivel de inglés mientras me mantengo actualizado con las amenazas 
-              de seguridad emergentes y patrones de desarrollo Backend.
+              {t(
+                "Mejorando activamente mi nivel de inglés mientras me mantengo actualizado con las amenazas de seguridad emergentes y patrones de desarrollo Backend.",
+                "Actively improving my English while staying up to date with emerging security threats and Backend development patterns.",
+              )}
             </p>
           </div>
         </motion.div>

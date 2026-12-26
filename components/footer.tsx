@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion"
 import { Github, Linkedin, Mail } from "lucide-react"
+import type { Lang } from "@/lib/i18n"
+import { useLanguage } from "@/components/language-provider"
 
 // Custom X (Twitter) icon
 const XIcon = ({ className }: { className?: string }) => (
@@ -18,15 +20,21 @@ const links = [
 ]
 
 const lastUpdatedRaw = process.env.NEXT_PUBLIC_LAST_UPDATED
-const lastUpdated = lastUpdatedRaw
-  ? new Date(lastUpdatedRaw).toLocaleDateString("es-AR", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-    })
-  : null
+
+// El mes va escrito en ingles: 03/04 se lee distinto segun el pais
+function formatLastUpdated(lang: Lang) {
+  if (!lastUpdatedRaw) return null
+  return new Date(lastUpdatedRaw).toLocaleDateString(lang === "en" ? "en-US" : "es-AR", {
+    day: "2-digit",
+    month: lang === "en" ? "short" : "2-digit",
+    year: "numeric",
+  })
+}
 
 export function Footer() {
+  const { lang, t } = useLanguage()
+  const lastUpdated = formatLastUpdated(lang)
+
   return (
     <footer className="py-8 border-t border-border/30">
       <div className="container-wide">
@@ -40,7 +48,7 @@ export function Footer() {
           >
             <span className="font-semibold text-foreground">Gonza Orban</span>
             <span className="text-muted-foreground">·</span>
-            <span className="text-sm text-muted-foreground">Backend & Seguridad</span>
+            <span className="text-sm text-muted-foreground">{t("Backend & Seguridad", "Backend & Security")}</span>
           </motion.div>
 
           {/* Social Links */}
@@ -75,11 +83,11 @@ export function Footer() {
           className="mt-6 pt-6 border-t border-border/20 text-center"
         >
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Gonza Orban. Desarrollado con Next.js & Tailwind CSS.
+            © {new Date().getFullYear()} Gonza Orban. {t("Desarrollado con", "Built with")} Next.js & Tailwind CSS.
           </p>
           {lastUpdated && (
             <p className="text-xs text-muted-foreground/70 mt-1">
-              Última actualización: {lastUpdated}
+              {t("Última actualización", "Last updated")}: {lastUpdated}
             </p>
           )}
         </motion.div>

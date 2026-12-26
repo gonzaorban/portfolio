@@ -9,7 +9,7 @@ import { TechStack } from "@/components/tech-stack"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 
-export default function Home() {
+export function HomePage() {
   return (
     <main className="min-h-screen bg-transparent">
       <Hero />

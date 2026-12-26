@@ -29,6 +29,7 @@ import {
   type BandImage,
   type BandLink,
 } from "@/components/feature-band"
+import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface Project {
   // Ancla de la franja (/#slug)
@@ -49,18 +50,18 @@ interface Project {
   linkedinUrl?: string
 }
 
-const projects: Project[] = [
+const getProjects = (t: Translate): Project[] => [
   {
     slug: "sixty-club",
     title: "Sixty Club",
     role: "Full Stack Developer",
     context: "2026",
-    description: "Desarrollo de plataforma integral para gestión de clubes.",
+    description: t("Desarrollo de plataforma integral para gestión de clubes.", "Development of an all-in-one club management platform."),
     highlights: [
-      { icon: FileCode, text: "Documentación de API con OpenAPI/Swagger" },
-      { icon: Lock, text: "Autenticación JWT con rotación de tokens y RBAC" },
-      { icon: TestTube, text: "Suite de testing automatizado (Unitario, Integración, Seguridad)" },
-      { icon: GitBranch, text: "Scripts Bash con estrategia Fail-Fast" },
+      { icon: FileCode, text: t("Documentación de API con OpenAPI/Swagger", "API documentation with OpenAPI/Swagger") },
+      { icon: Lock, text: t("Autenticación JWT con rotación de tokens y RBAC", "JWT authentication with token rotation and RBAC") },
+      { icon: TestTube, text: t("Suite de testing automatizado (Unitario, Integración, Seguridad)", "Automated test suite (Unit, Integration, Security)") },
+      { icon: GitBranch, text: t("Scripts Bash con estrategia Fail-Fast", "Bash scripts with a Fail-Fast strategy") },
     ],
     tech: ["Django", "Next.js", "PostgreSQL", "JWT", "RBAC"],
     icon: Users,
@@ -70,15 +71,18 @@ const projects: Project[] = [
   },
   {
     slug: "modulo-logistica",
-    title: "Módulo Logística E-Commerce",
+    title: t("Módulo Logística E-Commerce", "E-Commerce Logistics Module"),
     role: "Backend Developer",
-    context: "Proyecto Académico UTN 2025",
-    description: "Co-desarrollo en ecosistema de microservicios (equipo de 30 personas), liderando el módulo de Logística.",
+    context: t("Proyecto Académico UTN 2025", "UTN Academic Project 2025"),
+    description: t(
+      "Co-desarrollo en ecosistema de microservicios (equipo de 30 personas), liderando el módulo de Logística.",
+      "Co-development within a microservices ecosystem (team of 30 people), leading the Logistics module.",
+    ),
     highlights: [
-      { icon: Boxes, text: "Clean Architecture y principios SOLID" },
-      { icon: Shield, text: "DTOs para validación (prevención Mass Assignment)" },
-      { icon: Lock, text: "Seguridad con Keycloak (SSO) y NGINX" },
-      { icon: Container, text: "Despliegue con Docker" },
+      { icon: Boxes, text: t("Clean Architecture y principios SOLID", "Clean Architecture and SOLID principles") },
+      { icon: Shield, text: t("DTOs para validación (prevención Mass Assignment)", "DTOs for validation (Mass Assignment prevention)") },
+      { icon: Lock, text: t("Seguridad con Keycloak (SSO) y NGINX", "Security with Keycloak (SSO) and NGINX") },
+      { icon: Container, text: t("Despliegue con Docker", "Deployment with Docker") },
     ],
     tech: ["NestJS", "TypeORM", "Next.js", "MySQL", "Keycloak", "NGINX"],
     icon: Server,
@@ -89,21 +93,24 @@ const projects: Project[] = [
 ]
 
 export function ProjectBento() {
+  const { t } = useLanguage()
+  const projects = getProjects(t)
+
   return (
     <section id="experiencia" className="scroll-mt-20 pt-20">
-      <SectionHeading icon={Folder} title="Experiencia y Proyectos" />
+      <SectionHeading icon={Folder} title={t("Experiencia y Proyectos", "Experience and Projects")} />
 
       {projects.map((project, index) => {
         const links: BandLink[] = []
         if (project.liveUrl) links.push({ url: project.liveUrl, label: "Deploy", icon: Globe })
-        if (project.repoUrl) links.push({ url: project.repoUrl, label: "Repositorio", icon: Github })
+        if (project.repoUrl) links.push({ url: project.repoUrl, label: t("Repositorio", "Repository"), icon: Github })
         if (project.linkedinUrl) links.push({ url: project.linkedinUrl, label: "LinkedIn", icon: Linkedin })
 
         return (
           <FeatureBand
             key={project.slug}
             id={project.slug}
-            kicker="Proyecto"
+            kicker={t("Proyecto", "Project")}
             index={index}
             total={projects.length}
             title={project.title}

@@ -29,15 +29,15 @@ El código se monta como volumen, así que **los cambios recargan en caliente** 
 
 ## Architecture
 
-Single-page personal portfolio built with **Next.js 16 (App Router) + React 19 + Tailwind CSS v4**. The entire site is one route: [app/page.tsx](app/page.tsx) renders a fixed sequence of full-width section components (`Hero`, `ProjectBento`, `ResearchSpotlight`, `CybersecurityHub`, `TechStack`, `Contact`, `Footer`). To reorder or add a section, edit this file — there is no routing or CMS.
+Single-page personal portfolio built with **Next.js 16 (App Router) + React 19 + Tailwind CSS v4**. The site is one page in two languages: `/` (Spanish, `app/(es)`) and `/en` (English, `app/en`). Both render [components/home-page.tsx](components/home-page.tsx), which is a fixed sequence of full-width section components (`Hero`, `ProjectBento`, `ResearchSpotlight`, `CybersecurityHub`, `TechStack`, `Contact`, `Footer`). To reorder or add a section, edit this file — there is no routing or CMS.
 
 - **Section components** live flat in [components/](components/) and are mostly `"use client"` because they use `framer-motion` for scroll/entrance animations. Content (projects, links, social handles, copy) is hardcoded as in-file arrays/objects, so editing portfolio content means editing the relevant component directly.
 - **UI primitives** in [components/ui/](components/ui/) are shadcn/ui (New York style, Radix-based). Most are unused by the actual page — treat them as a library to draw from, not as load-bearing code.
-- **Layout & theming** are set in [app/layout.tsx](app/layout.tsx): the site is hard-forced into dark mode (`className="...dark"` on `<html>`), loads Inter (`--font-inter`) and JetBrains Mono (`--font-mono`) via `next/font`, and renders a fixed full-screen radial-gradient glow div behind all content. The page background is intentionally transparent so this glow shows through (see `bg-transparent` on `main`).
+- **Layout & theming** are set in [components/root-document.tsx](components/root-document.tsx), shared by both root layouts: the site is hard-forced into dark mode (`className="...dark"` on `<html>`), loads Inter (`--font-inter`) and JetBrains Mono (`--font-mono`) via `next/font`, and renders a fixed full-screen radial-gradient glow div behind all content. The page background is intentionally transparent so this glow shows through (see `bg-transparent` on `main`).
 
 ### Styling
 - Tailwind v4 — **no `tailwind.config.js`**. All design tokens (colors as `oklch`, fonts, radius) are CSS variables defined in [app/globals.css](app/globals.css) via `@theme inline`. Change theme colors there, not in a config file.
-- **`app/globals.css` is the live stylesheet** (imported by `app/layout.tsx`). `styles/globals.css` is a stale, unimported duplicate — do not edit it expecting changes to take effect.
+- **`app/globals.css` is the live stylesheet** (imported by `components/root-document.tsx`). `styles/globals.css` is a stale, unimported duplicate — do not edit it expecting changes to take effect.
 - Use the `cn()` helper from [lib/utils.ts](lib/utils.ts) (clsx + tailwind-merge) for conditional classes.
 - Icons come from `lucide-react`; custom SVG icons (e.g. the X/Twitter logo) are defined inline within components.
 
@@ -45,7 +45,7 @@ Single-page personal portfolio built with **Next.js 16 (App Router) + React 19 +
 - Path alias `@/*` maps to the repo root (e.g. `@/components/hero`, `@/lib/utils`).
 - TypeScript build errors are **ignored at build time** (`next.config.mjs` → `typescript.ignoreBuildErrors: true`) and `images.unoptimized: true`. A successful `npm run build` does not mean the code is type-clean — run type checks separately if correctness matters.
 - Remote images are only allowed from `i.ibb.co` (configured in `next.config.mjs`).
-- UI copy is in **Spanish**; keep new user-facing text in Spanish.
+- UI copy is **bilingual**: write every user-facing text as `t("español", "English")`, with `t` from `useLanguage()` ([components/language-provider.tsx](components/language-provider.tsx)). Data arrays that contain text are functions that receive `t` (e.g. `getProjects(t)`). Section ids stay in Spanish in both languages, so anchors match.
 
 ## v0 / Deployment
 

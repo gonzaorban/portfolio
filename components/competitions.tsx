@@ -32,6 +32,7 @@ import {
   type BandImage,
   type BandLink,
 } from "@/components/feature-band"
+import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface CompetitionLink {
   url: string
@@ -72,13 +73,13 @@ interface Competition {
   links: CompetitionLink[]
 }
 
-const competitions: Competition[] = [
+const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "icpc-tap",
     title: "ICPC - TAP",
     role: "Competitive Programmer",
     context: "2025 · 2026",
-    description: "Soluciones y entrenamiento para competencias de programación ICPC y TAP.",
+    description: t("Soluciones y entrenamiento para competencias de programación ICPC y TAP.", "Solutions and training for the ICPC and TAP programming contests."),
     results: [
       {
         edition: "2026",
@@ -94,15 +95,15 @@ const competitions: Competition[] = [
       },
     ],
     highlights: [
-      { icon: FileCode, text: "Algoritmos y estructuras de datos avanzadas" },
-      { icon: CheckCircle2, text: "Problemas de competencias oficiales" },
+      { icon: FileCode, text: t("Algoritmos y estructuras de datos avanzadas", "Advanced algorithms and data structures") },
+      { icon: CheckCircle2, text: t("Problemas de competencias oficiales", "Problems from official contests") },
     ],
     tech: ["Python"],
     icon: Trophy,
     accent: "highlight",
     links: [
-      { url: "https://github.com/gonzaorban/TAP", label: "Ver Repositorio", kind: "repo" },
-      { url: "https://icpc.global/ICPCID/X4SWHQVP5DRB", label: "Perfil", kind: "icpc" },
+      { url: "https://github.com/gonzaorban/TAP", label: t("Ver Repositorio", "View Repository"), kind: "repo" },
+      { url: "https://icpc.global/ICPCID/X4SWHQVP5DRB", label: t("Perfil", "Profile"), kind: "icpc" },
     ],
   },
   {
@@ -111,8 +112,14 @@ const competitions: Competition[] = [
     role: "CTF Player",
     context: "2025 · 2026",
     description: [
-      "Competencia de ciberseguridad tipo Capture The Flag (CTF), donde equipos de Argentina y México ponen a prueba sus conocimientos resolviendo desafíos reales en un entorno seguro.",
-      "Durante 32 horas analizamos sistemas, explotamos vulnerabilidades, investigamos incidentes y resolvimos problemas de distintas áreas de la seguridad informática. Categorías: Seguridad Web, Linux, Mobile, Criptografía, Forense, Reverse Engineering, Redes y Blockchain.",
+      t(
+        "Competencia de ciberseguridad tipo Capture The Flag (CTF), donde equipos de Argentina y México ponen a prueba sus conocimientos resolviendo desafíos reales en un entorno seguro.",
+        "Capture The Flag (CTF) cybersecurity competition where teams from Argentina and Mexico put their knowledge to the test by solving real challenges in a safe environment.",
+      ),
+      t(
+        "Durante 32 horas analizamos sistemas, explotamos vulnerabilidades, investigamos incidentes y resolvimos problemas de distintas áreas de la seguridad informática. Categorías: Seguridad Web, Linux, Mobile, Criptografía, Forense, Reverse Engineering, Redes y Blockchain.",
+        "Over 32 hours we analyzed systems, exploited vulnerabilities, investigated incidents and solved problems from different areas of information security. Categories: Web Security, Linux, Mobile, Cryptography, Forensics, Reverse Engineering, Networking and Blockchain.",
+      ),
     ],
     results: [
       {
@@ -138,20 +145,26 @@ const competitions: Competition[] = [
     role: "CTF Player",
     context: "2025",
     description: [
-      "Competencia internacional entre universidades de todo el mundo, con más de 5.300 jugadores en más de 1.000 equipos. A lo largo de 21 escenarios realistas resolvimos desafíos de Web, Crypto, Pwn, Reversing, Forensics, Coding y OSINT.",
-      "Cada facultad competía con un único equipo: representamos a la UTN FRRe junto a Gaston Lovera.",
+      t(
+        "Competencia internacional entre universidades de todo el mundo, con más de 5.300 jugadores en más de 1.000 equipos. A lo largo de 21 escenarios realistas resolvimos desafíos de Web, Crypto, Pwn, Reversing, Forensics, Coding y OSINT.",
+        "International competition between universities from around the world, with more than 5,300 players in over 1,000 teams. Across 21 realistic scenarios we solved Web, Crypto, Pwn, Reversing, Forensics, Coding and OSINT challenges.",
+      ),
+      t(
+        "Cada facultad competía con un único equipo: representamos a la UTN FRRe junto a Gaston Lovera.",
+        "Each school competed with a single team: I represented UTN FRRe together with Gaston Lovera.",
+      ),
     ],
     highlights: [
-      { icon: Trophy, text: "Puesto 171.º entre más de 1.000 equipos" },
-      { icon: CheckCircle2, text: "30 de 34 desafíos resueltos" },
-      { icon: Users, text: "Trabajo colaborativo bajo presión en 7 categorías" },
+      { icon: Trophy, text: t("Puesto 171.º entre más de 1.000 equipos", "Ranked 171st out of more than 1,000 teams") },
+      { icon: CheckCircle2, text: t("30 de 34 desafíos resueltos", "30 of 34 challenges solved") },
+      { icon: Users, text: t("Trabajo colaborativo bajo presión en 7 categorías", "Teamwork under pressure across 7 categories") },
     ],
     icon: Flag,
     accent: "accent",
     links: [
       {
         url: "https://ctf.hackthebox.com/event/details/university-ctf-2025-tinsel-trouble-2993",
-        label: "Competencia",
+        label: t("Competencia", "Competition"),
         kind: "event",
       },
       {
@@ -167,40 +180,55 @@ const competitions: Competition[] = [
     role: "CTF Player",
     context: "2026",
     description: [
-      "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jeronimo Zapata.",
-      "Durante varios días resolvimos desafíos de Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain y General Skills, automatizando ataques con scripts propios.",
+      t(
+        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jeronimo Zapata.",
+        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jeronimo Zapata.",
+      ),
+      t(
+        "Durante varios días resolvimos desafíos de Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain y General Skills, automatizando ataques con scripts propios.",
+        "Over several days we solved Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain and General Skills challenges, automating attacks with our own scripts.",
+      ),
     ],
     highlights: [
-      { icon: Trophy, text: "Puesto 356.º mundial entre ~4.000 equipos que puntuaron" },
-      { icon: CheckCircle2, text: "67 de 70 desafíos resueltos · 13.100 / 14.500 puntos" },
+      { icon: Trophy, text: t("Puesto 356.º mundial entre ~4.000 equipos que puntuaron", "Ranked 356th worldwide among ~4,000 scoring teams") },
+      { icon: CheckCircle2, text: t("67 de 70 desafíos resueltos · 13.100 / 14.500 puntos", "67 of 70 challenges solved · 13,100 / 14,500 points") },
     ],
     tech: ["Kali Linux", "Ghidra", "Wireshark", "ExifTool", "Remix IDE", "Python", "Netcat", "objdump"],
     icon: Target,
     accent: "highlight",
-    links: [{ url: "https://play.picoctf.org/events/79", label: "Competencia", kind: "event" }],
+    links: [{ url: "https://play.picoctf.org/events/79", label: t("Competencia", "Competition"), kind: "event" }],
   },
   {
     slug: "rally-innovacion",
-    title: "Rally Latinoamericano de Innovación",
+    title: t("Rally Latinoamericano de Innovación", "Latin American Innovation Rally"),
     context: "2026",
-    placement: "2.º puesto · Impacto Social · Sede UTN FRRe",
+    placement: t("2.º puesto · Impacto Social · Sede UTN FRRe", "2nd place · Social Impact · UTN FRRe Site"),
     description:
-      "En 28 horas diseñamos una solución para las veredas en mal estado que limitan la movilidad de muchas personas, sin fabricar hardware nuevo.",
+      t(
+        "En 28 horas diseñamos una solución para las veredas en mal estado que limitan la movilidad de muchas personas, sin fabricar hardware nuevo.",
+        "In 28 hours we designed a solution for the damaged sidewalks that limit many people's mobility, without manufacturing new hardware.",
+      ),
     highlights: [
       {
         icon: Scooter,
-        text: "Caminante: reúne una base triangular rígida, tres apoyos y equipos reutilizados. Los celulares de la base registran movimiento; las cámaras superiores aportan contexto visual",
+        text: t(
+          "Caminante: reúne una base triangular rígida, tres apoyos y equipos reutilizados. Los celulares de la base registran movimiento; las cámaras superiores aportan contexto visual",
+          "Caminante: combines a rigid triangular base, three supports and reused devices. The phones on the base record movement; the upper cameras provide visual context",
+        ),
       },
       {
         icon: Route,
-        text: "Caminito: con esos datos, guía a personas con movilidad reducida o discapacidad visual por rutas accesibles, avisa de obstáculos y aporta evidencia al municipio para priorizar reparaciones",
+        text: t(
+          "Caminito: con esos datos, guía a personas con movilidad reducida o discapacidad visual por rutas accesibles, avisa de obstáculos y aporta evidencia al municipio para priorizar reparaciones",
+          "Caminito: uses that data to guide people with reduced mobility or visual impairments along accessible routes, warns about obstacles and gives the city evidence to prioritize repairs",
+        ),
       },
     ],
     icon: Lightbulb,
     accent: "accent",
     links: [
       { url: "https://youtu.be/nzMUxgbWwb0", label: "Video", kind: "video" },
-      { url: "https://caminito.vercel.app/", label: "Prototipo", kind: "prototype" },
+      { url: "https://caminito.vercel.app/", label: t("Prototipo", "Prototype"), kind: "prototype" },
       { url: "https://lnkd.in/p/dUqE2YZ3", label: "LinkedIn", kind: "linkedin" },
     ],
   },
@@ -217,14 +245,22 @@ const linkIcons: Record<CompetitionLink["kind"], typeof Trophy | undefined> = {
   event: undefined,
 }
 
+// 1st, 2nd, 3rd, 4th... (11th a 13th son la excepcion)
+function englishOrdinal(n: number) {
+  const teen = n % 100 >= 11 && n % 100 <= 13
+  const suffix = teen ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")
+  return `${n}${suffix}`
+}
+
 // Puestos de podio (1.º a 3.º) se destacan con medalla en ambar
 function RankCell({ rank }: { rank: Rank }) {
+  const { t } = useLanguage()
   const podium = rank.position <= 3
   return (
     <span className="inline-flex items-center gap-1 whitespace-nowrap tabular-nums">
-      {podium && <Medal aria-label="Podio" className="w-3.5 h-3.5 text-highlight" />}
+      {podium && <Medal aria-label={t("Podio", "Podium")} className="w-3.5 h-3.5 text-highlight" />}
       <span className={podium ? "font-semibold text-highlight" : "font-medium text-foreground"}>
-        {rank.position}.º
+        {t(`${rank.position}.º`, englishOrdinal(rank.position))}
       </span>
       <span className="text-muted-foreground">/ {rank.total}</span>
     </span>
@@ -232,9 +268,12 @@ function RankCell({ rank }: { rank: Rank }) {
 }
 
 export function Competitions() {
+  const { t } = useLanguage()
+  const competitions = getCompetitions(t)
+
   return (
     <section id="competencias" className="scroll-mt-20 pt-20">
-      <SectionHeading icon={Trophy} title="Competencias" />
+      <SectionHeading icon={Trophy} title={t("Competencias", "Competitions")} />
 
       {competitions.map((competition, index) => {
         const links: BandLink[] = competition.links.map((link) => ({
@@ -247,7 +286,7 @@ export function Competitions() {
           <FeatureBand
             key={competition.slug}
             id={competition.slug}
-            kicker="Competencia"
+            kicker={t("Competencia", "Competition")}
             index={index}
             total={competitions.length}
             title={competition.title}
@@ -274,7 +313,7 @@ export function Competitions() {
             }
             aside={
               competition.tech && (
-                <BandAsideBlock title="Herramientas">
+                <BandAsideBlock title={t("Herramientas", "Tools")}>
                   <BandTech items={competition.tech} />
                 </BandAsideBlock>
               )
@@ -288,11 +327,11 @@ export function Competitions() {
                   <table className="w-full text-sm">
                     <thead className="bg-secondary/40 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                       <tr>
-                        <th scope="col" className="px-3 py-2.5 text-left font-medium sm:px-4">Edición</th>
+                        <th scope="col" className="px-3 py-2.5 text-left font-medium sm:px-4">{t("Edición", "Edition")}</th>
                         <th scope="col" className="px-3 py-2.5 text-left font-medium sm:px-4">Regional</th>
-                        <th scope="col" className="px-3 py-2.5 text-left font-medium sm:px-4">Nacional</th>
+                        <th scope="col" className="px-3 py-2.5 text-left font-medium sm:px-4">{t("Nacional", "National")}</th>
                         <th scope="col" className="px-3 py-2.5 sm:px-4">
-                          <span className="sr-only">Publicación</span>
+                          <span className="sr-only">{t("Publicación", "Post")}</span>
                         </th>
                       </tr>
                     </thead>
@@ -314,8 +353,11 @@ export function Competitions() {
                                 href={result.linkedinUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label={`Publicación en LinkedIn sobre ${competition.title} ${result.edition}`}
-                                title="Ver publicación en LinkedIn"
+                                aria-label={t(
+                                  `Publicación en LinkedIn sobre ${competition.title} ${result.edition}`,
+                                  `LinkedIn post about ${competition.title} ${result.edition}`,
+                                )}
+                                title={t("Ver publicación en LinkedIn", "View LinkedIn post")}
                                 className="link-anim link-linkedin"
                               >
                                 <Linkedin className="w-4 h-4" />
@@ -327,7 +369,7 @@ export function Competitions() {
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-1.5 text-xs text-muted-foreground/70">Regional: sede Resistencia · puesto / total</p>
+                <p className="mt-1.5 text-xs text-muted-foreground/70">{t("Regional: sede Resistencia · puesto / total", "Regional: Resistencia site · rank / total")}</p>
               </div>
             )}
 
