@@ -183,6 +183,37 @@ const getCompetitions = (t: Translate): Competition[] => [
     ],
     icon: Shield,
     accent: "primary",
+    // Los DNI de los certificados estan tapados en el archivo: no reemplazar por la foto original
+    cover: {
+      src: "/competitions/hacklab-premiacion.jpg",
+      alt: t(
+        "Premiación de HackLab en la UTN FRRe: los tres integrantes del equipo con sus certificados, junto a autoridades",
+        "HackLab awards ceremony at UTN FRRe: the three team members holding their certificates, alongside officials",
+      ),
+      width: 2000,
+      height: 1333,
+      position: "center 25%",
+    },
+    photos: [
+      {
+        src: "/competitions/hacklab-en-casa.jpg",
+        alt: t(
+          "Selfie de dos integrantes del equipo frente a sus computadoras durante la competencia",
+          "Selfie of two team members at their computers during the competition",
+        ),
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: "/competitions/hacklab-videollamada.jpg",
+        alt: t(
+          "Los tres integrantes del equipo en una videollamada",
+          "The three team members on a video call",
+        ),
+        width: 1437,
+        height: 836,
+      },
+    ],
     links: [],
   },
   {
