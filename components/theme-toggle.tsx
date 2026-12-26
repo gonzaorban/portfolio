@@ -4,8 +4,10 @@ import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import { useLanguage } from "@/components/language-provider"
 
 export function ThemeToggle() {
+  const { t } = useLanguage()
   const { resolvedTheme, setTheme } = useTheme()
   // El tema real solo se conoce en el cliente; hasta montar se renderiza
   // un boton neutro para no generar un desajuste de hidratacion.
@@ -13,7 +15,11 @@ export function ThemeToggle() {
   useEffect(() => setMounted(true), [])
 
   const isDark = resolvedTheme === "dark"
-  const label = mounted ? (isDark ? "Activar modo claro" : "Activar modo oscuro") : "Cambiar tema"
+  const label = mounted
+    ? isDark
+      ? t("Activar modo claro", "Switch to light mode")
+      : t("Activar modo oscuro", "Switch to dark mode")
+    : t("Cambiar tema", "Toggle theme")
 
   return (
     <button

@@ -27,6 +27,7 @@ import {
   type BandLink,
   type BandStat,
 } from "@/components/feature-band"
+import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface EventLink {
   url: string
@@ -55,28 +56,34 @@ interface CommunityEvent {
   links: EventLink[]
 }
 
-const events: CommunityEvent[] = [
+const getEvents = (t: Translate): CommunityEvent[] => [
   {
     slug: "ctf-conaiisi-2026",
     title: "CTF CoNaIISI 2026",
-    role: "Co-organizador",
-    date: "13/11/2026",
+    role: t("Co-organizador", "Co-organizer"),
+    date: t("13/11/2026", "Nov 13, 2026"),
     location: "UTN FRRe · Resistencia, Chaco",
     locationUrl:
       "https://www.google.com/maps/search/?api=1&query=UTN+Facultad+Regional+Resistencia%2C+French+414%2C+Resistencia%2C+Chaco",
     description: [
-      "Organizamos junto a un gran equipo una competencia CTF presencial en el marco del CoNaIISI (Congreso Nacional de Ingeniería Informática y Sistemas de Información).",
-      "Fue nuestra primera vez organizando un evento así: muchas horas de trabajo y un enorme aprendizaje. Se sumaron desde personas sin experiencia previa en ciberseguridad hasta equipos de regionales de distintos puntos del país.",
+      t(
+        "Organizamos junto a un gran equipo una competencia CTF presencial en el marco del CoNaIISI (Congreso Nacional de Ingeniería Informática y Sistemas de Información).",
+        "Together with a great team, we organized an on-site CTF competition as part of CoNaIISI (National Conference on Computer and Information Systems Engineering).",
+      ),
+      t(
+        "Fue nuestra primera vez organizando un evento así: muchas horas de trabajo y un enorme aprendizaje. Se sumaron desde personas sin experiencia previa en ciberseguridad hasta equipos de regionales de distintos puntos del país.",
+        "It was our first time organizing an event like this: many hours of work and a huge learning experience. Participants ranged from people with no previous cybersecurity experience to teams from UTN regional faculties across the country.",
+      ),
     ],
     stats: [
-      { value: "12", label: "desafíos web" },
-      { value: "3 h", label: "de competencia" },
-      { value: "30+", label: "equipos" },
-      { value: "100+", label: "participantes" },
+      { value: "12", label: t("desafíos web", "web challenges") },
+      { value: "3 h", label: t("de competencia", "of competition") },
+      { value: "30+", label: t("equipos", "teams") },
+      { value: "100+", label: t("participantes", "participants") },
     ],
     cover: {
       src: "/events/ctf-conaiisi-2026-premiacion.jpg",
-      alt: "Equipo organizador frente al público durante la premiación, con el ranking proyectado",
+      alt: t("Equipo organizador frente al público durante la premiación, con el ranking proyectado", "Organizing team in front of the audience during the awards ceremony, with the ranking on screen"),
       width: 1600,
       height: 1200,
       // Se muestra la mitad de abajo de la foto: las personas suben y el techo queda fuera
@@ -85,42 +92,45 @@ const events: CommunityEvent[] = [
     photos: [
       {
         src: "/events/ctf-conaiisi-2026-publico.jpg",
-        alt: "Selfie con el aula llena de participantes del CTF CoNaIISI 2026",
+        alt: t("Selfie con el aula llena de participantes del CTF CoNaIISI 2026", "Selfie with a classroom full of CTF CoNaIISI 2026 participants"),
         width: 1600,
         height: 1200,
       },
       {
         src: "/events/ctf-conaiisi-2026-equipo.jpg",
-        alt: "Equipo organizador del CTF CoNaIISI 2026 posando frente al pizarrón",
+        alt: t("Equipo organizador del CTF CoNaIISI 2026 posando frente al pizarrón", "CTF CoNaIISI 2026 organizing team posing in front of the board"),
         width: 1200,
         height: 1600,
       },
       {
         src: "/events/ctf-conaiisi-2026-laboratorio.jpg",
-        alt: "Equipos resolviendo los desafíos del CTF en un laboratorio de computadoras",
+        alt: t("Equipos resolviendo los desafíos del CTF en un laboratorio de computadoras", "Teams solving the CTF challenges in a computer lab"),
         width: 532,
         height: 440,
       },
       {
         src: "/events/ctf-conaiisi-2026-laboratorio-2.jpg",
-        alt: "Participantes compitiendo en otro laboratorio de la facultad",
+        alt: t("Participantes compitiendo en otro laboratorio de la facultad", "Participants competing in another lab on campus"),
         width: 532,
         height: 440,
       },
       {
         src: "/events/ctf-conaiisi-2026-aula.jpg",
-        alt: "Participantes con sus notebooks resolviendo desafíos en un aula",
+        alt: t("Participantes con sus notebooks resolviendo desafíos en un aula", "Participants solving challenges on their laptops in a classroom"),
         width: 532,
         height: 440,
       },
     ],
     highlights: [
-      { icon: Trophy, text: "Entrega de premios a los primeros puestos y sorteo final" },
+      { icon: Trophy, text: t("Entrega de premios a los primeros puestos y sorteo final", "Awards for the top teams and a closing raffle") },
       {
         icon: Handshake,
-        text: "Con el soporte de Germán Nicolás Parisi y GISSIC a través de su plataforma SoftwareSeguro",
+        text: t(
+          "Con el soporte de Germán Nicolás Parisi y GISSIC a través de su plataforma SoftwareSeguro",
+          "With the support of Germán Nicolás Parisi and GISSIC through their SoftwareSeguro platform",
+        ),
       },
-      { icon: GraduationCap, text: "Con la colaboración de la UTN FRRe y de Maria Jose Ojeda" },
+      { icon: GraduationCap, text: t("Con la colaboración de la UTN FRRe y de Maria Jose Ojeda", "In collaboration with UTN FRRe and Maria Jose Ojeda") },
     ],
     icon: Flag,
     accent: "highlight",
@@ -129,22 +139,28 @@ const events: CommunityEvent[] = [
   {
     slug: "v0-meetup-resistencia",
     title: "v0 Meetup Resistencia",
-    role: "Co-organizador",
-    date: "28/03/2026",
+    role: t("Co-organizador", "Co-organizer"),
+    date: t("28/03/2026", "Mar 28, 2026"),
     location: "Casa de las Culturas · Resistencia, Chaco",
     locationUrl: "https://maps.app.goo.gl/wne3rjieS7XVL6kr9",
     description: [
-      "Organizamos junto a Alejo Rojas la primera Meetup de v0 by Vercel en Resistencia, con el respaldo oficial de Vercel, para profundizar sobre los desafíos actuales en IA y Ciberseguridad.",
-      "Fue la tercera meetup de la comunidad y la primera en la que me sumé a la organización. Cerramos la jornada con un espacio de networking para seguir conectando a la comunidad tecnológica de la región.",
+      t(
+        "Organizamos junto a Alejo Rojas la primera Meetup de v0 by Vercel en Resistencia, con el respaldo oficial de Vercel, para profundizar sobre los desafíos actuales en IA y Ciberseguridad.",
+        "Together with Alejo Rojas, we organized the first v0 by Vercel Meetup in Resistencia, officially backed by Vercel, to take a deeper look at the current challenges in AI and Cybersecurity.",
+      ),
+      t(
+        "Fue la tercera meetup de la comunidad y la primera en la que me sumé a la organización. Cerramos la jornada con un espacio de networking para seguir conectando a la comunidad tecnológica de la región.",
+        "It was the community's third meetup and the first one I helped organize. We closed the day with a networking session to keep connecting the region's tech community.",
+      ),
     ],
     stats: [
-      { value: "300+", label: "asistentes" },
-      { value: "450+", label: "inscriptos" },
-      { value: "3.ª", label: "meetup de la comunidad" },
+      { value: "300+", label: t("asistentes", "attendees") },
+      { value: "450+", label: t("inscriptos", "registrations") },
+      { value: t("3.ª", "3rd"), label: t("meetup de la comunidad", "community meetup") },
     ],
     cover: {
       src: "/events/v0-meetup-resistencia-apertura.jpg",
-      alt: "Apertura de la v0 Meetup en el escenario, con el logo de v0 proyectado",
+      alt: t("Apertura de la v0 Meetup en el escenario, con el logo de v0 proyectado", "Opening of the v0 Meetup on stage, with the v0 logo on screen"),
       width: 1280,
       height: 720,
       // Encuadre un poco hacia arriba para que entre el logo de v0 proyectado
@@ -153,20 +169,20 @@ const events: CommunityEvent[] = [
     photos: [
       {
         src: "/events/v0-meetup-resistencia-charla.jpg",
-        alt: "Charla sobre gobierno de la ciberseguridad en la era de la IA vista desde el público",
+        alt: t("Charla sobre gobierno de la ciberseguridad en la era de la IA vista desde el público", "Talk on cybersecurity governance in the AI era, seen from the audience"),
         width: 1280,
         height: 853,
       },
       {
         src: "/events/v0-meetup-resistencia-publico.jpg",
-        alt: "Sala de la Casa de las Culturas llena de asistentes durante la v0 Meetup",
+        alt: t("Sala de la Casa de las Culturas llena de asistentes durante la v0 Meetup", "Casa de las Culturas hall full of attendees during the v0 Meetup"),
         width: 1280,
         height: 720,
       },
     ],
     highlights: [
-      { icon: Mic, text: "Charlas de Diego Bolatti y Gonzalo Ivan Zelinka sobre IA y Ciberseguridad" },
-      { icon: Handshake, text: "Organizado con el apoyo del ICCTI Chaco y el equipo de Vercel" },
+      { icon: Mic, text: t("Charlas de Diego Bolatti y Gonzalo Ivan Zelinka sobre IA y Ciberseguridad", "Talks by Diego Bolatti and Gonzalo Ivan Zelinka on AI and Cybersecurity") },
+      { icon: Handshake, text: t("Organizado con el apoyo del ICCTI Chaco y el equipo de Vercel", "Organized with the support of ICCTI Chaco and the Vercel team") },
     ],
     icon: Users,
     accent: "primary",
@@ -182,9 +198,12 @@ const linkIcons: Record<EventLink["kind"], typeof Users | undefined> = {
 }
 
 export function Events() {
+  const { t } = useLanguage()
+  const events = getEvents(t)
+
   return (
     <section id="eventos" className="scroll-mt-20 pt-20">
-      <SectionHeading icon={CalendarDays} title="Eventos" />
+      <SectionHeading icon={CalendarDays} title={t("Eventos", "Events")} />
 
       {events.map((event, index) => {
         const links: BandLink[] = event.links.map((link) => ({
@@ -197,7 +216,7 @@ export function Events() {
           <FeatureBand
             key={event.slug}
             id={event.slug}
-            kicker="Evento"
+            kicker={t("Evento", "Event")}
             index={index}
             total={events.length}
             title={event.title}
@@ -218,7 +237,7 @@ export function Events() {
                         href={event.locationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        title="Ver ubicación en Google Maps"
+                        title={t("Ver ubicación en Google Maps", "View location on Google Maps")}
                         className="inline-flex items-center gap-1.5 underline-offset-2 transition-colors hover:text-primary hover:underline"
                       >
                         <MapPin className="w-3.5 h-3.5 shrink-0" />

@@ -3,12 +3,13 @@
 import { motion } from "framer-motion"
 import { Shield, Bug, Binary, Globe, Key, ExternalLink, Terminal, Target, Flag, Linkedin, FileCode, CheckCircle2, GitBranch, Github, FileSearch } from "lucide-react"
 import { TechLogoList } from "@/components/tech-badge"
+import { useLanguage, type Translate } from "@/components/language-provider"
 
-const platforms = [
+const getPlatforms = (t: Translate) => [
   {
     name: "SoftwareSeguro",
     subtitle: "Hacklab UTN",
-    description: "Plataforma de entrenamiento",
+    description: t("Plataforma de entrenamiento", "Training platform"),
     icon: Shield,
     color: "text-purple-600 dark:text-purple-400",
     link: "https://app.softwareseguro.com.ar/ranking",
@@ -17,7 +18,7 @@ const platforms = [
   {
     name: "HackTheBox",
     subtitle: null,
-    description: "Ver mi perfil",
+    description: t("Ver mi perfil", "View my profile"),
     icon: Terminal,
     color: "text-green-600 dark:text-green-400",
     link: "https://app.hackthebox.com/users/2634163?profile-top-tab=machines&ownership-period=1M&profile-bottom-tab=prolabs",
@@ -31,7 +32,7 @@ const platforms = [
   {
     name: "TryHackMe",
     subtitle: null,
-    description: "Ver mi perfil",
+    description: t("Ver mi perfil", "View my profile"),
     icon: Target,
     color: "text-red-600 dark:text-red-400",
     link: "https://tryhackme.com/p/gonzaorban",
@@ -40,7 +41,7 @@ const platforms = [
   {
     name: "CyLab Security Academy",
     subtitle: null,
-    description: "Ver mi perfil",
+    description: t("Ver mi perfil", "View my profile"),
     icon: Flag,
     color: "text-blue-600 dark:text-blue-400",
     link: "https://learn.cylabacademy.org/users/gonzaorban",
@@ -53,7 +54,7 @@ const platforms = [
   },
 ]
 
-const skills = [
+const getSkills = (t: Translate) => [
   {
     icon: Globe,
     name: "Web Security",
@@ -63,30 +64,40 @@ const skills = [
   {
     icon: Binary,
     name: "Binary Exploitation",
-    description: "Buffer overflows, análisis de binarios, debugging dinámico",
+    description: t("Buffer overflows, análisis de binarios, debugging dinámico", "Buffer overflows, binary analysis, dynamic debugging"),
     tags: ["GDB", "Ghidra", "pwntools"]
   },
   {
     icon: Key,
     name: "Cryptography",
-    description: "Ataques RSA (factor común), cifrados custom por análisis estadístico, cracking de hashes salteados",
+    description: t(
+      "Ataques RSA (factor común), cifrados custom por análisis estadístico, cracking de hashes salteados",
+      "RSA attacks (common factor), breaking custom ciphers through statistical analysis, salted hash cracking",
+    ),
     tags: ["Hashcat", "OpenSSL", "Python"]
   },
   {
     icon: Bug,
     name: "Reverse Engineering",
-    description: "Reversing de APK, análisis estático, deobfuscación",
+    description: t("Reversing de APK, análisis estático, deobfuscación", "APK reversing, static analysis, deobfuscation"),
     tags: ["jadx", "apktool", "Ghidra"]
   },
   {
     icon: FileSearch,
     name: "Forensics",
-    description: "Recuperación de imágenes por lógica de paridad, inyección y análisis de metadata",
+    description: t(
+      "Recuperación de imágenes por lógica de paridad, inyección y análisis de metadata",
+      "Image recovery using parity logic, metadata injection and analysis",
+    ),
     tags: ["ExifTool", "binwalk"]
   },
 ]
 
 export function CybersecurityHub() {
+  const { t } = useLanguage()
+  const platforms = getPlatforms(t)
+  const skills = getSkills(t)
+
   return (
     <section id="ciberseguridad" className="scroll-mt-20 py-20">
       <div className="container-wide">
@@ -98,7 +109,7 @@ export function CybersecurityHub() {
           className="flex items-center gap-3 mb-8"
         >
           <Shield className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">Ciberseguridad</h2>
+          <h2 className="text-2xl md:text-3xl font-bold">{t("Ciberseguridad", "Cybersecurity")}</h2>
         </motion.div>
 
         {/* Platforms Grid */}
@@ -185,14 +196,17 @@ export function CybersecurityHub() {
           </div>
           <div className="min-w-0 flex-1">
             <h3 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors leading-snug">
-              Writeups de CTFs
+              {t("Writeups de CTFs", "CTF Writeups")}
             </h3>
             <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-              Resoluciones documentadas de maquinas y desafios que fui completando
+              {t(
+                "Resoluciones documentadas de maquinas y desafios que fui completando",
+                "Documented solutions for the machines and challenges I have completed",
+              )}
             </p>
           </div>
           <span className="link-anim link-muted text-xs shrink-0 transition-colors group-hover:text-foreground group-hover:after:scale-x-100 group-hover:[&>svg]:translate-x-px group-hover:[&>svg]:scale-110">
-            <span className="hidden sm:inline">Ver repositorio</span>
+            <span className="hidden sm:inline">{t("Ver repositorio", "View repository")}</span>
             <ExternalLink className="w-3 h-3 shrink-0" />
           </span>
         </motion.a>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Award, BadgeCheck, CalendarDays, Clock, FileText, Shield, Network } from "lucide-react"
+import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface CertificationLink {
   url: string
@@ -24,23 +25,29 @@ interface Certification {
 }
 
 // Ordenadas de la mas reciente a la mas antigua
-const certifications: Certification[] = [
+const getCertifications = (t: Translate): Certification[] => [
   {
     title: "API Security Fundamentals '25",
     issuer: "APIsec University",
-    date: "11/09/2026",
-    duration: "2 horas",
-    description: "Curso sobre los fundamentos de la seguridad en APIs, dictado por APIsec University.",
+    date: t("11/09/2026", "Sep 11, 2026"),
+    duration: t("2 horas", "2 hours"),
+    description: t(
+      "Curso sobre los fundamentos de la seguridad en APIs, dictado por APIsec University.",
+      "Course on the fundamentals of API security, taught by APIsec University.",
+    ),
     preview: {
       src: "/certificates/apisec-api-security-fundamentals-2025.jpg",
-      alt: "Certificado de finalización del curso API Security Fundamentals '25 de APIsec University",
+      alt: t(
+        "Certificado de finalización del curso API Security Fundamentals '25 de APIsec University",
+        "Certificate of completion for the API Security Fundamentals '25 course by APIsec University",
+      ),
     },
     icon: Shield,
     accent: "accent",
     links: [
       {
         url: "/certificates/apisec-api-security-fundamentals-2025.pdf",
-        label: "Ver certificado",
+        label: t("Ver certificado", "View certificate"),
         kind: "pdf",
       },
       {
@@ -51,20 +58,26 @@ const certifications: Certification[] = [
     ],
   },
   {
-    title: "Introducción a la Ciberseguridad",
+    title: t("Introducción a la Ciberseguridad", "Introduction to Cybersecurity"),
     issuer: "Cisco Networking Academy",
-    date: "19/02/2026",
-    description: "Curso introductorio de ciberseguridad ofrecido a través del programa Cisco Networking Academy.",
+    date: t("19/02/2026", "Feb 19, 2026"),
+    description: t(
+      "Curso introductorio de ciberseguridad ofrecido a través del programa Cisco Networking Academy.",
+      "Introductory cybersecurity course offered through the Cisco Networking Academy program.",
+    ),
     preview: {
       src: "/certificates/cisco-introduccion-ciberseguridad.jpg",
-      alt: "Certificado de finalización del curso Introducción a la Ciberseguridad de Cisco Networking Academy",
+      alt: t(
+        "Certificado de finalización del curso Introducción a la Ciberseguridad de Cisco Networking Academy",
+        "Certificate of completion for the Introduction to Cybersecurity course by Cisco Networking Academy",
+      ),
     },
     icon: Network,
     accent: "primary",
     links: [
       {
         url: "/certificates/cisco-introduccion-ciberseguridad.pdf",
-        label: "Ver certificado",
+        label: t("Ver certificado", "View certificate"),
         kind: "pdf",
       },
     ],
@@ -84,6 +97,9 @@ const linkStyles: Record<CertificationLink["kind"], { icon: typeof Award; classN
 }
 
 export function Certifications() {
+  const { t } = useLanguage()
+  const certifications = getCertifications(t)
+
   return (
     <section id="certificaciones" className="scroll-mt-20 py-20">
       <div className="container-wide">
@@ -95,7 +111,7 @@ export function Certifications() {
           className="flex items-center gap-3 mb-8"
         >
           <Award className="w-5 h-5 text-primary" />
-          <h2 className="text-2xl md:text-3xl font-bold">Certificaciones</h2>
+          <h2 className="text-2xl md:text-3xl font-bold">{t("Certificaciones", "Certifications")}</h2>
         </motion.div>
 
         <div className="grid gap-6 md:grid-cols-2">

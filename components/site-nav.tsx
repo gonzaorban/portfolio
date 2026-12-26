@@ -4,20 +4,24 @@ import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { LanguageToggle } from "@/components/language-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { useLanguage, type Translate } from "@/components/language-provider"
 
-const sections = [
-  { id: "experiencia", label: "Experiencia" },
-  { id: "competencias", label: "Competencias" },
-  { id: "eventos", label: "Eventos" },
-  { id: "investigacion", label: "Investigación" },
-  { id: "ciberseguridad", label: "Ciberseguridad" },
-  { id: "certificaciones", label: "Certificaciones" },
+const getSections = (t: Translate) => [
+  { id: "experiencia", label: t("Experiencia", "Experience") },
+  { id: "competencias", label: t("Competencias", "Competitions") },
+  { id: "eventos", label: t("Eventos", "Events") },
+  { id: "investigacion", label: t("Investigación", "Research") },
+  { id: "ciberseguridad", label: t("Ciberseguridad", "Cybersecurity") },
+  { id: "certificaciones", label: t("Certificaciones", "Certifications") },
   { id: "stack", label: "Stack" },
-  { id: "contacto", label: "Contacto" },
+  { id: "contacto", label: t("Contacto", "Contact") },
 ]
 
 export function SiteNav() {
+  const { t } = useLanguage()
+  const sections = getSections(t)
   const [active, setActive] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -94,7 +98,7 @@ export function SiteNav() {
 
   return (
     <motion.nav
-      aria-label="Secciones del sitio"
+      aria-label={t("Secciones del sitio", "Site sections")}
       initial={{ y: -64, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
@@ -119,7 +123,7 @@ export function SiteNav() {
         <a
           href="#top"
           onClick={goTop}
-          aria-label="Volver al inicio"
+          aria-label={t("Volver al inicio", "Back to top")}
           className="group flex items-center gap-1.5 font-mono text-sm"
         >
           <span className="text-muted-foreground transition-colors group-hover:text-primary">
@@ -143,7 +147,7 @@ export function SiteNav() {
                     onClick={(event) => handleClick(event, section.id)}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
-                      "relative flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] transition-colors duration-200",
+                      "relative flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] min-[1360px]:px-2.5 transition-colors duration-200",
                       isActive
                         ? "text-primary"
                         : "text-muted-foreground hover:text-foreground",
@@ -174,6 +178,7 @@ export function SiteNav() {
             })}
           </ul>
 
+          <LanguageToggle section={scrolled ? active : null} />
           <ThemeToggle />
 
           {/* Celular y tablet: boton que despliega el menu */}
@@ -182,7 +187,7 @@ export function SiteNav() {
             onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="menu-secciones"
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={menuOpen ? t("Cerrar menú", "Close menu") : t("Abrir menú", "Open menu")}
             className="flex h-10 w-10 items-center justify-center rounded-md border border-border/50 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary xl:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

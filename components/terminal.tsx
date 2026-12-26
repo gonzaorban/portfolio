@@ -2,15 +2,18 @@
 
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
+import { useLanguage, type Translate } from "@/components/language-provider"
 
-const commands = [
+const getCommands = (t: Translate) => [
   { prompt: "$ whoami", output: ["gonzaorban"] },
-  { prompt: "$ cat rol.txt", output: ["Desarrollador Backend", "Investigador en Ciberseguridad", "Arquitecto de Software"] },
+  { prompt: t("$ cat rol.txt", "$ cat role.txt"), output: [t("Desarrollador Backend", "Backend Developer"), t("Investigador en Ciberseguridad", "Cybersecurity Researcher"), t("Arquitecto de Software", "Software Architect")] },
   { prompt: "$ pwd", output: ["/home/gonza/resistencia-chaco-argentina"] },
-  { prompt: "$ cat estado.txt", output: ["4to Año - Ingeniería en Sistemas de Información @ UTN", "Becario de Investigación CInApTIC"] },
+  { prompt: t("$ cat estado.txt", "$ cat status.txt"), output: [t("4to Año - Ingeniería en Sistemas de Información @ UTN", "4th Year - Information Systems Engineering @ UTN"), t("Becario de Investigación CInApTIC", "Research Scholarship Holder at CInApTIC")] },
 ]
 
 export function Terminal() {
+  const { t } = useLanguage()
+  const commands = getCommands(t)
   const [displayedCommands, setDisplayedCommands] = useState<number>(0)
   const [typingIndex, setTypingIndex] = useState(0)
   const [currentText, setCurrentText] = useState("")
