@@ -21,6 +21,7 @@ import {
   SiOwasp,
   SiPostgresql,
   SiPython,
+  SiQiskit,
   SiReact,
   SiTailwindcss,
   SiTypeorm,
@@ -38,6 +39,9 @@ const logos: Record<string, { icon: IconType; color?: string }> = {
   // Lenguajes
   Python: { icon: SiPython, color: "#3776AB" },
   TypeScript: { icon: SiTypescript, color: "#3178C6" },
+  // Computacion cuantica
+  // El violeta oficial de Qiskit (#6929C4) casi no se ve sobre fondo oscuro; se usa uno mas claro
+  Qiskit: { icon: SiQiskit, color: "#8A3FFC" },
   // Backend
   NestJS: { icon: SiNestjs, color: "#E0234E" },
   // El verde oficial de Django (#092E20) no se ve sobre fondo oscuro; se usa el verde claro de su sitio

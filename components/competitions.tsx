@@ -17,6 +17,8 @@ import {
   Flag,
   Target,
   Users,
+  Atom,
+  GraduationCap,
 } from "lucide-react"
 import {
   FeatureBand,
@@ -26,11 +28,13 @@ import {
   BandHighlights,
   BandAsideBlock,
   BandTech,
+  BandGallery,
   accentStyles,
   type BandAccent,
   type BandHighlight,
   type BandImage,
   type BandLink,
+  type BandPhoto,
 } from "@/components/feature-band"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
@@ -70,41 +74,83 @@ interface Competition {
   accent: BandAccent
   // Portada de la franja; sin imagen se genera un fondo con el acento y el icono
   cover?: BandImage
+  // Resto de las fotos: se acomodan abajo segun su tamaño real (width/height en pixeles)
+  photos?: BandPhoto[]
   links: CompetitionLink[]
 }
 
+// Ordenadas por relevancia, no por fecha: primero los mejores resultados y las mas conocidas
 const getCompetitions = (t: Translate): Competition[] => [
   {
-    slug: "icpc-tap",
-    title: "ICPC - TAP",
-    role: "Competitive Programmer",
-    context: "2025 · 2026",
-    description: t("Soluciones y entrenamiento para competencias de programación ICPC y TAP.", "Solutions and training for the ICPC and TAP programming contests."),
-    results: [
-      {
-        edition: "2026",
-        regional: { position: 5, total: 21 },
-        national: { position: 72, total: 186 },
-        linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_icpc-tap-2026-por-segundo-a%C3%B1o-consecutivo-activity-7500567116048252929-UU3n",
-      },
-      {
-        edition: "2025",
-        regional: { position: 6, total: 13 },
-        national: { position: 95, total: 184 },
-        linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_icpc-argentina-2025-icpc-international-activity-7365448215111884801-3Vx6",
-      },
+    slug: "quantum-jam-2026",
+    title: "Quantum Jam 2026",
+    context: t("21/11/2026 · Palermo, CABA", "Nov 21, 2026 · Palermo, Buenos Aires"),
+    placement: t("1.er puesto", "1st place"),
+    description: [
+      t(
+        "Hackathon de computación cuántica organizada por ITBA Computer Society, como parte de la jornada global impulsada por IBM. Competí junto a Augusto Bautista Dor, Alejo Rojas y Jerónimo Zapata.",
+        "Quantum computing hackathon organized by ITBA Computer Society as part of the global event promoted by IBM. I competed with Augusto Bautista Dor, Alejo Rojas and Jerónimo Zapata.",
+      ),
+      t(
+        "En 8 horas usamos Qiskit y una computadora cuántica simulada para calcular la energía de una molécula a medida que se separan sus átomos, buscando más precisión que los métodos tradicionales justo en la zona donde fallan.",
+        "In 8 hours we used Qiskit and a simulated quantum computer to calculate the energy of a molecule as its atoms move apart, aiming for more accuracy than traditional methods precisely in the region where they fail.",
+      ),
     ],
     highlights: [
-      { icon: FileCode, text: t("Algoritmos y estructuras de datos avanzadas", "Advanced algorithms and data structures") },
-      { icon: CheckCircle2, text: t("Problemas de competencias oficiales", "Problems from official contests") },
+      { icon: Trophy, text: t("Primer puesto entre más de 20 equipos", "First place among more than 20 teams") },
+      {
+        icon: GraduationCap,
+        text: t(
+          "Preparación en el Qiskit Fall Fest: construcción y ejecución de circuitos cuánticos",
+          "Training at the Qiskit Fall Fest: building and running quantum circuits",
+        ),
+      },
     ],
-    tech: ["Python"],
-    icon: Trophy,
+    tech: ["Qiskit"],
+    icon: Atom,
     accent: "highlight",
-    links: [
-      { url: "https://github.com/gonzaorban/TAP", label: t("Ver Repositorio", "View Repository"), kind: "repo" },
-      { url: "https://icpc.global/ICPCID/X4SWHQVP5DRB", label: t("Perfil", "Profile"), kind: "icpc" },
+    // Recorte horizontal de la foto original, que es vertical
+    cover: {
+      src: "/competitions/quantum-jam-2026-ganadores.jpg",
+      alt: t(
+        "Premiación de la Quantum Jam 2026: el equipo recibe sus premios frente a una pantalla que dice \"Los ganadores\"",
+        "Quantum Jam 2026 awards ceremony: the team receives its prizes in front of a screen that reads \"Los ganadores\" (The winners)",
+      ),
+      width: 1200,
+      height: 800,
+      // Deja la pantalla y las caras por encima del titulo
+      position: "center 15%",
+    },
+    photos: [
+      {
+        src: "/competitions/quantum-jam-2026-participantes.jpg",
+        alt: t(
+          "Foto grupal de participantes y organizadores de la Quantum Jam 2026 con banderas de IEEE Computer Society",
+          "Group photo of Quantum Jam 2026 participants and organizers holding IEEE Computer Society flags",
+        ),
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: "/competitions/quantum-jam-2026-equipo.jpg",
+        alt: t(
+          "Los cuatro integrantes del equipo junto al banner de la Quantum Jam 2026",
+          "The four team members next to the Quantum Jam 2026 banner",
+        ),
+        width: 960,
+        height: 1280,
+      },
+      {
+        src: "/competitions/quantum-jam-2026-trabajo.jpg",
+        alt: t(
+          "Selfie del equipo en la mesa de trabajo durante la hackathon",
+          "Team selfie at their work table during the hackathon",
+        ),
+        width: 1280,
+        height: 960,
+      },
     ],
+    links: [{ url: "https://lnkd.in/p/dNPvJWke", label: "LinkedIn", kind: "linkedin" }],
   },
   {
     slug: "hacklab",
@@ -140,63 +186,36 @@ const getCompetitions = (t: Translate): Competition[] => [
     links: [],
   },
   {
-    slug: "htb-university-ctf",
-    title: "Hack The Box University CTF",
-    role: "CTF Player",
-    context: "2025",
-    description: [
-      t(
-        "Competencia internacional entre universidades de todo el mundo, con más de 5.300 jugadores en más de 1.000 equipos. A lo largo de 21 escenarios realistas resolvimos desafíos de Web, Crypto, Pwn, Reversing, Forensics, Coding y OSINT.",
-        "International competition between universities from around the world, with more than 5,300 players in over 1,000 teams. Across 21 realistic scenarios we solved Web, Crypto, Pwn, Reversing, Forensics, Coding and OSINT challenges.",
-      ),
-      t(
-        "Cada facultad competía con un único equipo: representamos a la UTN FRRe junto a Gaston Lovera.",
-        "Each school competed with a single team: I represented UTN FRRe together with Gaston Lovera.",
-      ),
-    ],
-    highlights: [
-      { icon: Trophy, text: t("Puesto 171.º entre más de 1.000 equipos", "Ranked 171st out of more than 1,000 teams") },
-      { icon: CheckCircle2, text: t("30 de 34 desafíos resueltos", "30 of 34 challenges solved") },
-      { icon: Users, text: t("Trabajo colaborativo bajo presión en 7 categorías", "Teamwork under pressure across 7 categories") },
-    ],
-    icon: Flag,
-    accent: "accent",
-    links: [
+    slug: "icpc-tap",
+    title: "ICPC - TAP",
+    role: "Competitive Programmer",
+    context: "2025 · 2026",
+    description: t("Soluciones y entrenamiento para competencias de programación ICPC y TAP.", "Solutions and training for the ICPC and TAP programming contests."),
+    results: [
       {
-        url: "https://ctf.hackthebox.com/event/details/university-ctf-2025-tinsel-trouble-2993",
-        label: t("Competencia", "Competition"),
-        kind: "event",
+        edition: "2026",
+        regional: { position: 5, total: 21 },
+        national: { position: 72, total: 186 },
+        linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_icpc-tap-2026-por-segundo-a%C3%B1o-consecutivo-activity-7500567116048252929-UU3n",
       },
       {
-        url: "https://www.linkedin.com/posts/gonzaorban_participaci%C3%B3n-en-el-university-ctf-2025-share-7409708584382472192--8PJ",
-        label: "LinkedIn",
-        kind: "linkedin",
+        edition: "2025",
+        regional: { position: 6, total: 13 },
+        national: { position: 95, total: 184 },
+        linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_icpc-argentina-2025-icpc-international-activity-7365448215111884801-3Vx6",
       },
     ],
-  },
-  {
-    slug: "picoctf",
-    title: "picoCTF",
-    role: "CTF Player",
-    context: "2026",
-    description: [
-      t(
-        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jeronimo Zapata.",
-        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jeronimo Zapata.",
-      ),
-      t(
-        "Durante varios días resolvimos desafíos de Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain y General Skills, automatizando ataques con scripts propios.",
-        "Over several days we solved Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain and General Skills challenges, automating attacks with our own scripts.",
-      ),
-    ],
     highlights: [
-      { icon: Trophy, text: t("Puesto 356.º mundial entre ~4.000 equipos que puntuaron", "Ranked 356th worldwide among ~4,000 scoring teams") },
-      { icon: CheckCircle2, text: t("67 de 70 desafíos resueltos · 13.100 / 14.500 puntos", "67 of 70 challenges solved · 13,100 / 14,500 points") },
+      { icon: FileCode, text: t("Algoritmos y estructuras de datos avanzadas", "Advanced algorithms and data structures") },
+      { icon: CheckCircle2, text: t("Problemas de competencias oficiales", "Problems from official contests") },
     ],
-    tech: ["Kali Linux", "Ghidra", "Wireshark", "ExifTool", "Remix IDE", "Python", "Netcat", "objdump"],
-    icon: Target,
+    tech: ["Python"],
+    icon: Trophy,
     accent: "highlight",
-    links: [{ url: "https://play.picoctf.org/events/79", label: t("Competencia", "Competition"), kind: "event" }],
+    links: [
+      { url: "https://github.com/gonzaorban/TAP", label: t("Ver Repositorio", "View Repository"), kind: "repo" },
+      { url: "https://icpc.global/ICPCID/X4SWHQVP5DRB", label: t("Perfil", "Profile"), kind: "icpc" },
+    ],
   },
   {
     slug: "rally-innovacion",
@@ -230,6 +249,65 @@ const getCompetitions = (t: Translate): Competition[] => [
       { url: "https://youtu.be/nzMUxgbWwb0", label: "Video", kind: "video" },
       { url: "https://caminito.vercel.app/", label: t("Prototipo", "Prototype"), kind: "prototype" },
       { url: "https://lnkd.in/p/dUqE2YZ3", label: "LinkedIn", kind: "linkedin" },
+    ],
+  },
+  {
+    slug: "picoctf",
+    title: "picoCTF",
+    role: "CTF Player",
+    context: "2026",
+    description: [
+      t(
+        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jeronimo Zapata.",
+        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jeronimo Zapata.",
+      ),
+      t(
+        "Durante varios días resolvimos desafíos de Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain y General Skills, automatizando ataques con scripts propios.",
+        "Over several days we solved Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain and General Skills challenges, automating attacks with our own scripts.",
+      ),
+    ],
+    highlights: [
+      { icon: Trophy, text: t("Puesto 356.º mundial entre ~4.000 equipos que puntuaron", "Ranked 356th worldwide among ~4,000 scoring teams") },
+      { icon: CheckCircle2, text: t("67 de 70 desafíos resueltos · 13.100 / 14.500 puntos", "67 of 70 challenges solved · 13,100 / 14,500 points") },
+    ],
+    tech: ["Kali Linux", "Ghidra", "Wireshark", "ExifTool", "Remix IDE", "Python", "Netcat", "objdump"],
+    icon: Target,
+    accent: "highlight",
+    links: [{ url: "https://play.picoctf.org/events/79", label: t("Competencia", "Competition"), kind: "event" }],
+  },
+  {
+    slug: "htb-university-ctf",
+    title: "Hack The Box University CTF",
+    role: "CTF Player",
+    context: "2025",
+    description: [
+      t(
+        "Competencia internacional entre universidades de todo el mundo, con más de 5.300 jugadores en más de 1.000 equipos. A lo largo de 21 escenarios realistas resolvimos desafíos de Web, Crypto, Pwn, Reversing, Forensics, Coding y OSINT.",
+        "International competition between universities from around the world, with more than 5,300 players in over 1,000 teams. Across 21 realistic scenarios we solved Web, Crypto, Pwn, Reversing, Forensics, Coding and OSINT challenges.",
+      ),
+      t(
+        "Cada facultad competía con un único equipo: representamos a la UTN FRRe junto a Gaston Lovera.",
+        "Each school competed with a single team: I represented UTN FRRe together with Gaston Lovera.",
+      ),
+    ],
+    highlights: [
+      { icon: Trophy, text: t("Puesto 171.º entre más de 1.000 equipos", "Ranked 171st out of more than 1,000 teams") },
+      { icon: CheckCircle2, text: t("30 de 34 desafíos resueltos", "30 of 34 challenges solved") },
+      { icon: Users, text: t("Trabajo colaborativo bajo presión en 7 categorías", "Teamwork under pressure across 7 categories") },
+    ],
+    icon: Flag,
+    accent: "accent",
+    links: [
+      {
+        url: "https://ctf.hackthebox.com/event/details/university-ctf-2025-tinsel-trouble-2993",
+        label: t("Competencia", "Competition"),
+        kind: "event",
+      },
+      {
+        url: "https://www.linkedin.com/posts/gonzaorban_participaci%C3%B3n-en-el-university-ctf-2025-share-7409708584382472192--8PJ",
+        label: "LinkedIn",
+        kind: "linkedin",
+      },
     ],
   },
 ]
@@ -376,6 +454,7 @@ export function Competitions() {
             {competition.highlights && (
               <BandHighlights items={competition.highlights} accent={competition.accent} />
             )}
+            {competition.photos && <BandGallery photos={competition.photos} />}
           </FeatureBand>
         )
       })}
