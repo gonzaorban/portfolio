@@ -245,8 +245,8 @@ const getCompetitions = (t: Translate): Competition[] => [
         "In-person hackathon with 8 hours to build a working product and 90 seconds to pitch it.",
       ),
       t(
-        "En equipo de cuatro hicimos un software para que una persona con ELA avanzada pueda conversar usando solo los ojos. El sistema escucha la pregunta y una IA, con el contexto de la persona, le sugiere dos respuestas; la elegida se reproduce en voz alta. Solo necesita una notebook con cámara, micrófono y parlantes.",
-        "As a team of four, we built software that lets a person with advanced ALS hold a conversation using only their eyes. The system listens to the question and an AI, with context about the person, suggests two answers; the chosen one is read aloud. All it needs is a laptop with a camera, microphone and speakers.",
+        "Junto a Tobias Orban, Juan Ignacio Rodríguez Leiva y Gaston Lovera hicimos un software para que una persona con ELA avanzada pueda conversar usando solo los ojos. El sistema escucha la pregunta y una IA, con el contexto de la persona, le sugiere dos respuestas; la elegida se reproduce en voz alta. Solo necesita una notebook con cámara, micrófono y parlantes.",
+        "Together with Tobias Orban, Juan Ignacio Rodríguez Leiva and Gaston Lovera, we built software that lets a person with advanced ALS hold a conversation using only their eyes. The system listens to the question and an AI, with context about the person, suggests two answers; the chosen one is read aloud. All it needs is a laptop with a camera, microphone and speakers.",
       ),
     ],
     highlights: [
@@ -314,7 +314,10 @@ const getCompetitions = (t: Translate): Competition[] => [
         height: 898,
       },
     ],
-    links: [{ url: "https://www.shipba.dev", label: t("Competencia", "Competition"), kind: "event" }],
+    links: [
+      { url: "https://www.shipba.dev", label: t("Competencia", "Competition"), kind: "event" },
+      { url: "https://lnkd.in/p/dcJnkE-B", label: "LinkedIn", kind: "linkedin" },
+    ],
   },
   {
     slug: "hacklab",
