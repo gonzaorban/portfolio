@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 
 // Los bytes son texto real: cerca del mouse se ven decodificados. Incluye una
 // pista para el desafio escondido en la terminal.
-const message = "Gonzalo Orban / Backend / Ciberseguridad / UTN FRRe / pista: ls -a en la terminal / "
+const message = "Gonzalo Orban / Backend / Ciberseguridad / UTN FRRe / pista: ls -a en la terminal del inicio / "
 const bytes = [...new TextEncoder().encode(message)]
 
 const CELL_W = 36

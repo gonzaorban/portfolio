@@ -16,6 +16,17 @@ interface Entry {
 // encontrarla (ls -a) y decodificarla, no protege nada.
 const ENCODED_FLAG = "Z29uemF7ZWxfZ2F0b190YW1iaWVuX3VzYV9jYXR9"
 
+// Acepta base64 comun y rechaza lo que no da texto legible
+function decodeBase64(text: string): string | null {
+  try {
+    const bytes = Uint8Array.from(atob(text), (char) => char.charCodeAt(0))
+    const decoded = new TextDecoder("utf-8", { fatal: true }).decode(bytes)
+    return decoded && !/[\x00-\x08\x0e-\x1f]/.test(decoded) ? decoded : null
+  } catch {
+    return null
+  }
+}
+
 const getFiles = (t: Translate): Record<string, string[]> => ({
   [t("rol.txt", "role.txt")]: [
     t("Desarrollador Backend", "Backend Developer"),
@@ -28,11 +39,15 @@ const getFiles = (t: Translate): Record<string, string[]> => ({
   ],
   [t("contacto.txt", "contact.txt")]: ["gonzaorban@gmail.com", "github.com/gonzaorban", "linkedin.com/in/gonzaorban"],
   "michi.txt": [t("Michi. Naranja atigrado. Especialista en siestas.", "Michi. Orange tabby. Nap specialist.")],
+  [t("desafio.txt", "challenge.txt")]: [
+    t("Escondí una flag en esta terminal.", "I hid a flag in this terminal."),
+    t("Pista: ls -a muestra los archivos ocultos.", "Hint: ls -a shows hidden files."),
+  ],
   [t(".secreto", ".secret")]: [ENCODED_FLAG],
 })
 
 // Se escriben solos la primera vez que la terminal entra en pantalla
-const getIntro = (t: Translate) => ["whoami", t("cat rol.txt", "cat role.txt"), "pwd", t("cat estado.txt", "cat status.txt")]
+const getIntro = (t: Translate) => ["whoami", t("cat rol.txt", "cat role.txt"), t("cat desafio.txt", "cat challenge.txt")]
 
 /* Terminal interactiva con la mascota sentada arriba. Los comandos son un juego:
    se resuelven en el navegador y no ejecutan nada real. */
@@ -58,7 +73,19 @@ export function Terminal() {
   const [past, setPast] = useState<string[]>([])
   const pastIndex = useRef(0)
 
+  // Recibe el texto o el nombre de un archivo, que en el celular es mas facil que copiar
+  const decode = (raw: string): string[] => {
+    const input = raw.replace(/^(["'])(.*)\1$/, "$2")
+    if (!input) return [t("Uso: decodificar <texto o archivo>", "Usage: decode <text or file>")]
+    const source = Object.hasOwn(files, input) ? files[input].join("") : input
+    return [decodeBase64(source) ?? t("Eso no es base64 válido.", "That is not valid base64.")]
+  }
+
   const run = (raw: string): string[] | "clear" => {
+    // La forma de Linux: echo <texto> | base64 -d
+    const piped = raw.trim().match(/^(?:echo|cat)\s+(.+?)\s*\|\s*base64\s+(?:-d|-D|--decode)$/)
+    if (piped) return decode(piped[1])
+
     const [command = "", ...args] = raw.trim().split(/\s+/)
     const argument = args.join(" ")
 
@@ -66,11 +93,12 @@ export function Terminal() {
       case "help":
       case "ayuda":
         return [
-          t("ls            ver los archivos", "ls            list the files"),
-          t("cat <archivo> leer un archivo", "cat <file>    read a file"),
-          t("abrir <item>  abrir un proyecto o competencia", "open <item>   open a project or competition"),
-          t("flag <flag>   validar la flag escondida", "flag <flag>   check the hidden flag"),
-          t("clear         limpiar la pantalla", "clear         clear the screen"),
+          t("ls           ver los archivos", "ls           list the files"),
+          t("cat          leer un archivo", "cat          read a file"),
+          t("decodificar  leer base64", "decode       read base64"),
+          t("abrir        ir a un proyecto", "open         go to a project"),
+          t("flag         validar la flag", "flag         check the flag"),
+          t("clear        limpiar la pantalla", "clear        clear the screen"),
         ]
       case "whoami":
         return ["Gonzalo Tomás Orban"]
@@ -91,6 +119,9 @@ export function Terminal() {
           return [t("Miau. (Para leer un archivo: cat rol.txt)", "Meow. (To read a file: cat role.txt)")]
         }
         if (argument === "michi.txt") cheer("happy")
+        if (argument === t(".secreto", ".secret")) {
+          return [...files[argument], t(`Está en base64. Probá: decodificar ${argument}`, `It is base64. Try: decode ${argument}`)]
+        }
         return Object.hasOwn(files, argument)
           ? files[argument]
           : [t(`cat: ${argument}: no existe ese archivo`, `cat: ${argument}: no such file`)]
@@ -104,6 +135,11 @@ export function Terminal() {
         }
         return [t("Elegí uno: abrir <item>", "Pick one: open <item>"), slugs.join("  ")]
       }
+      case "decodificar":
+      case "decode":
+        return decode(argument)
+      case "base64":
+        return decode(argument.replace(/^(-d|-D|--decode)\s*/, ""))
       case "flag": {
         if (!argument) return [t("Uso: flag gonza{...}", "Usage: flag gonza{...}")]
         if (argument === atob(ENCODED_FLAG)) {
@@ -190,11 +226,11 @@ export function Terminal() {
     setValue(past[pastIndex.current] ?? "")
   }
 
-  const shortcuts = ["help", "ls", t("abrir hacklab", "open hacklab")]
+  const shortcuts = ["help", "ls -a", t("abrir hacklab", "open hacklab")]
   const playing = introStep < intro.length
 
   return (
-    <div ref={rootRef} id="terminal" className="dark scroll-mt-24 pt-24 md:pt-32">
+    <div ref={rootRef} id="terminal" className="dark scroll-mt-24 pt-24 md:pt-28">
       <div className="relative">
         <button
           type="button"
@@ -203,9 +239,9 @@ export function Terminal() {
             setEntries((prev) => [...prev, { id: nextId.current++, output: [t("Miau.", "Meow.")] }])
           }}
           aria-label={t("Acariciar a Michi", "Pet Michi")}
-          className="absolute bottom-full right-6 z-10 cursor-pointer md:right-12"
+          className="absolute bottom-full right-6 z-10 cursor-pointer"
         >
-          <Cat mood={mood} className="block h-20 w-auto md:h-28" />
+          <Cat mood={mood} className="block h-20 w-auto md:h-24" />
         </button>
 
         <div className="overflow-hidden rounded-lg border border-border bg-[#0d0818] text-foreground">
@@ -221,7 +257,7 @@ export function Terminal() {
               // Click en cualquier parte enfoca, salvo que este seleccionando texto
               if (!window.getSelection()?.toString()) inputRef.current?.focus({ preventScroll: true })
             }}
-            className="h-[340px] space-y-3 overflow-y-auto px-4 pt-4 font-mono text-sm leading-6"
+            className="h-[260px] space-y-3 xl:h-[220px] overflow-y-auto px-4 pt-4 font-mono text-sm leading-6"
           >
             {entries.map((entry) => (
               <div key={entry.id}>
@@ -256,7 +292,7 @@ export function Terminal() {
               onChange={(event) => setValue(event.target.value)}
               onKeyDown={onKeyDown}
               aria-label={t("Escribí un comando", "Type a command")}
-              placeholder={t("escribí un comando, por ejemplo help", "type a command, for example help")}
+              placeholder={t("escribí help para empezar", "type help to start")}
               autoCapitalize="none"
               autoComplete="off"
               autoCorrect="off"
