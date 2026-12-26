@@ -162,7 +162,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "picanthon-2026",
     title: "Picanthon 2026",
-    context: t("Diciembre 2026 · fardo House, CABA", "December 2026 · fardo House, Buenos Aires"),
+    context: t("12/12/2026 · fardo House, CABA", "Dec 12, 2026 · fardo House, Buenos Aires"),
     placement: t("2.º puesto", "2nd place"),
     description: [
       t(
@@ -241,7 +241,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "ship-ba-2026",
     title: "Ship BA 2026",
-    context: t("Diciembre 2026 · Buenos Aires", "December 2026 · Buenos Aires"),
+    context: t("13/12/2026 · Buenos Aires", "Dec 13, 2026 · Buenos Aires"),
     description: [
       t(
         "Hackathon presencial con 8 horas para construir un producto que funcionara y 90 segundos para presentarlo en un pitch.",
