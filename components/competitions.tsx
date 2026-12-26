@@ -17,6 +17,8 @@ import {
   Flag,
   Target,
   Users,
+  Atom,
+  GraduationCap,
 } from "lucide-react"
 import {
   FeatureBand,
@@ -26,11 +28,13 @@ import {
   BandHighlights,
   BandAsideBlock,
   BandTech,
+  BandGallery,
   accentStyles,
   type BandAccent,
   type BandHighlight,
   type BandImage,
   type BandLink,
+  type BandPhoto,
 } from "@/components/feature-band"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
@@ -70,10 +74,82 @@ interface Competition {
   accent: BandAccent
   // Portada de la franja; sin imagen se genera un fondo con el acento y el icono
   cover?: BandImage
+  // Resto de las fotos: se acomodan abajo segun su tamaño real (width/height en pixeles)
+  photos?: BandPhoto[]
   links: CompetitionLink[]
 }
 
 const getCompetitions = (t: Translate): Competition[] => [
+  {
+    slug: "quantum-jam-2026",
+    title: "Quantum Jam 2026",
+    context: t("21/11/2026 · Palermo, CABA", "Nov 21, 2026 · Palermo, Buenos Aires"),
+    placement: t("1.er puesto", "1st place"),
+    description: [
+      t(
+        "Hackathon de computación cuántica organizada por ITBA Computer Society, como parte de la jornada global impulsada por IBM. Competí junto a Augusto Bautista Dor, Alejo Rojas y Jerónimo Zapata.",
+        "Quantum computing hackathon organized by ITBA Computer Society as part of the global event promoted by IBM. I competed with Augusto Bautista Dor, Alejo Rojas and Jerónimo Zapata.",
+      ),
+      t(
+        "En 8 horas usamos una computadora cuántica simulada para calcular la energía de una molécula a medida que se separan sus átomos, buscando más precisión que los métodos tradicionales justo en la zona donde fallan.",
+        "In 8 hours we used a simulated quantum computer to calculate the energy of a molecule as its atoms move apart, aiming for more accuracy than traditional methods precisely in the region where they fail.",
+      ),
+    ],
+    highlights: [
+      { icon: Trophy, text: t("Primer puesto entre más de 20 equipos", "First place among more than 20 teams") },
+      {
+        icon: GraduationCap,
+        text: t(
+          "Preparación en el Qiskit Fall Fest: construcción y ejecución de circuitos cuánticos",
+          "Training at the Qiskit Fall Fest: building and running quantum circuits",
+        ),
+      },
+    ],
+    icon: Atom,
+    accent: "highlight",
+    // Recorte horizontal de la foto original, que es vertical
+    cover: {
+      src: "/competitions/quantum-jam-2026-ganadores.jpg",
+      alt: t(
+        "Premiación de la Quantum Jam 2026: el equipo recibe sus premios frente a una pantalla que dice \"Los ganadores\"",
+        "Quantum Jam 2026 awards ceremony: the team receives its prizes in front of a screen that reads \"Los ganadores\" (The winners)",
+      ),
+      width: 1200,
+      height: 800,
+      // Deja la pantalla y las caras por encima del titulo
+      position: "center 15%",
+    },
+    photos: [
+      {
+        src: "/competitions/quantum-jam-2026-participantes.jpg",
+        alt: t(
+          "Foto grupal de participantes y organizadores de la Quantum Jam 2026 con banderas de IEEE Computer Society",
+          "Group photo of Quantum Jam 2026 participants and organizers holding IEEE Computer Society flags",
+        ),
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: "/competitions/quantum-jam-2026-equipo.jpg",
+        alt: t(
+          "Los cuatro integrantes del equipo junto al banner de la Quantum Jam 2026",
+          "The four team members next to the Quantum Jam 2026 banner",
+        ),
+        width: 960,
+        height: 1280,
+      },
+      {
+        src: "/competitions/quantum-jam-2026-trabajo.jpg",
+        alt: t(
+          "Selfie del equipo en la mesa de trabajo durante la hackathon",
+          "Team selfie at their work table during the hackathon",
+        ),
+        width: 1280,
+        height: 960,
+      },
+    ],
+    links: [{ url: "https://lnkd.in/p/dNPvJWke", label: "LinkedIn", kind: "linkedin" }],
+  },
   {
     slug: "icpc-tap",
     title: "ICPC - TAP",
@@ -376,6 +452,7 @@ export function Competitions() {
             {competition.highlights && (
               <BandHighlights items={competition.highlights} accent={competition.accent} />
             )}
+            {competition.photos && <BandGallery photos={competition.photos} />}
           </FeatureBand>
         )
       })}
