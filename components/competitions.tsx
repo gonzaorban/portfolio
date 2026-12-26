@@ -172,6 +172,12 @@ const getCompetitions = (t: Translate): Competition[] => [
         label: t("Nota en TN", "TN article (Spanish)"),
         kind: "press",
       },
+      // Lista con las entrevistas al equipo
+      {
+        url: "https://www.youtube.com/playlist?list=PLd2K6o_isbRA",
+        label: t("Entrevistas", "Interviews (Spanish)"),
+        kind: "video",
+      },
       { url: "https://lnkd.in/p/dNPvJWke", label: "LinkedIn", kind: "linkedin" },
     ],
   },
