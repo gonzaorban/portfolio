@@ -365,17 +365,8 @@ const getCompetitions = (t: Translate): Competition[] => [
           "El equipo Big Brain con el cheque del segundo puesto en la categoría Impacto Social",
           "Team Big Brain with the second place check in the Social Impact category",
         ),
-        width: 1200,
-        height: 1600,
-      },
-      {
-        src: "/competitions/rally-innovacion-ganadores.jpg",
-        alt: t(
-          "Placa de ganadores de la categoría Impacto Social: primer puesto Ecovia, segundo Big Brain y tercero Mosaico",
-          "Winners of the Social Impact category: Ecovia first, Big Brain second and Mosaico third",
-        ),
-        width: 900,
-        height: 1600,
+        width: 1500,
+        height: 1000,
       },
       {
         src: "/competitions/rally-innovacion-caminito.jpg",
