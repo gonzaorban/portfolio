@@ -1,5 +1,6 @@
 "use client"
 
+import { Fragment } from "react"
 import {
   Trophy,
   Lightbulb,
@@ -59,6 +60,8 @@ interface EditionResult {
   regional: Rank
   national: Rank
   linkedinUrl?: string
+  // Solo si el equipo cambio entre ediciones; si fue el mismo, va en la descripcion
+  teammates?: string
 }
 
 interface Competition {
@@ -340,12 +343,14 @@ const getCompetitions = (t: Translate): Competition[] => [
         regional: { position: 2, total: 22 },
         national: { position: 5, total: 115 },
         linkedinUrl: "https://lnkd.in/p/dmHdpS5Q",
+        teammates: t("Jerónimo Zapata y Gaston Lovera", "Jerónimo Zapata and Gaston Lovera"),
       },
       {
         edition: "2025",
         regional: { position: 9, total: 13 },
         national: { position: 28, total: 74 },
         linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_hacklab-2025-competencia-nacional-de-activity-7382128483705200640-kd0p",
+        teammates: t("Josefina Gorrochategui y Celina Sotelo", "Josefina Gorrochategui and Celina Sotelo"),
       },
     ],
     icon: Shield,
@@ -388,7 +393,10 @@ const getCompetitions = (t: Translate): Competition[] => [
     title: "ICPC - TAP",
     role: "Competitive Programmer",
     context: "2025 · 2026",
-    description: t("Soluciones y entrenamiento para competencias de programación ICPC y TAP.", "Solutions and training for the ICPC and TAP programming contests."),
+    description: t(
+      "Soluciones y entrenamiento para competencias de programación ICPC y TAP. Competí los dos años junto a Jerónimo Zapata y Gaston Lovera.",
+      "Solutions and training for the ICPC and TAP programming contests. I competed both years with Jerónimo Zapata and Gaston Lovera.",
+    ),
     results: [
       {
         edition: "2026",
@@ -577,8 +585,8 @@ const getCompetitions = (t: Translate): Competition[] => [
     context: "2026",
     description: [
       t(
-        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jeronimo Zapata.",
-        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jeronimo Zapata.",
+        "Uno de los CTF más reconocidos a nivel global. Competimos como equipo \"Big Brain\" junto a Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval y Jerónimo Zapata.",
+        "One of the most recognized CTFs worldwide. I competed in team \"Big Brain\" with Gaston Lovera, Juan Ignacio Rodríguez Leiva, Lautaro Emanuel Sandoval and Jerónimo Zapata.",
       ),
       t(
         "Durante varios días resolvimos desafíos de Web Exploitation, Cryptography, Reverse Engineering, Forensics, Binary Exploitation, Blockchain y General Skills, automatizando ataques con scripts propios.",
@@ -735,34 +743,46 @@ export function Competitions() {
                     </thead>
                     <tbody>
                       {competition.results.map((result) => (
-                        <tr key={result.edition} className="border-t border-border/30">
-                          <th scope="row" className="px-3 py-2.5 text-left font-mono font-medium text-foreground sm:px-4">
-                            {result.edition}
-                          </th>
-                          <td className="px-3 py-2.5 sm:px-4">
-                            <RankCell rank={result.regional} />
-                          </td>
-                          <td className="px-3 py-2.5 sm:px-4">
-                            <RankCell rank={result.national} />
-                          </td>
-                          <td className="px-3 py-2.5 text-right sm:px-4">
-                            {result.linkedinUrl && (
-                              <a
-                                href={result.linkedinUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={t(
-                                  `Publicación en LinkedIn sobre ${competition.title} ${result.edition}`,
-                                  `LinkedIn post about ${competition.title} ${result.edition}`,
-                                )}
-                                title={t("Ver publicación en LinkedIn", "View LinkedIn post")}
-                                className="link-anim link-linkedin"
-                              >
-                                <Linkedin className="w-4 h-4" />
-                              </a>
-                            )}
-                          </td>
-                        </tr>
+                        <Fragment key={result.edition}>
+                          <tr className="border-t border-border/30">
+                            <th scope="row" className="px-3 py-2.5 text-left font-mono font-medium text-foreground sm:px-4">
+                              {result.edition}
+                            </th>
+                            <td className="px-3 py-2.5 sm:px-4">
+                              <RankCell rank={result.regional} />
+                            </td>
+                            <td className="px-3 py-2.5 sm:px-4">
+                              <RankCell rank={result.national} />
+                            </td>
+                            <td className="px-3 py-2.5 text-right sm:px-4">
+                              {result.linkedinUrl && (
+                                <a
+                                  href={result.linkedinUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={t(
+                                    `Publicación en LinkedIn sobre ${competition.title} ${result.edition}`,
+                                    `LinkedIn post about ${competition.title} ${result.edition}`,
+                                  )}
+                                  title={t("Ver publicación en LinkedIn", "View LinkedIn post")}
+                                  className="link-anim link-linkedin"
+                                >
+                                  <Linkedin className="w-4 h-4" />
+                                </a>
+                              )}
+                            </td>
+                          </tr>
+                          {result.teammates && (
+                            <tr>
+                              <td colSpan={4} className="px-3 pb-3 text-muted-foreground sm:px-4">
+                                <span className="inline-flex items-start gap-2">
+                                  <Users aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                                  <span>{t(`Junto a ${result.teammates}`, `With ${result.teammates}`)}</span>
+                                </span>
+                              </td>
+                            </tr>
+                          )}
+                        </Fragment>
                       ))}
                     </tbody>
                   </table>
