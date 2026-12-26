@@ -40,7 +40,7 @@ const metadataTexts: Record<Lang, { description: string; shortDescription: strin
     shortDescription: 'Portfolio de Gonzalo Orban - Desarrollador Backend y Especialista en Ciberseguridad.',
     keywords: ['Desarrollador Backend', 'Ciberseguridad', 'Arquitectura de Software', 'NestJS', 'Django', 'Investigación en Seguridad', 'UTN', 'Portfolio'],
     ogLocale: 'es_AR',
-    ogImage: '/og-gonzalo-orban-es.jpg',
+    ogImage: '/og-gonzalo-orban-escenario-es.jpg',
     ogImageAlt: 'Gonzalo Orban hablando con un micrófono, junto a su nombre y el texto "Backend & Ciberseguridad"',
   },
   en: {
@@ -48,7 +48,7 @@ const metadataTexts: Record<Lang, { description: string; shortDescription: strin
     shortDescription: 'Portfolio of Gonzalo Orban - Backend Developer and Cybersecurity Specialist.',
     keywords: ['Backend Developer', 'Cybersecurity', 'Software Architecture', 'NestJS', 'Django', 'Security Research', 'UTN', 'Portfolio'],
     ogLocale: 'en_US',
-    ogImage: '/og-gonzalo-orban-en.jpg',
+    ogImage: '/og-gonzalo-orban-escenario-en.jpg',
     ogImageAlt: 'Gonzalo Orban speaking into a microphone, next to his name and the text "Backend & Cybersecurity"',
   },
 }

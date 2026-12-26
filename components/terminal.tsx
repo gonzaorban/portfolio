@@ -27,6 +27,7 @@ const getFiles = (t: Translate): Record<string, string[]> => ({
     t("Becario de Investigación CInApTIC", "Research Scholarship Holder at CInApTIC"),
   ],
   [t("contacto.txt", "contact.txt")]: ["gonzaorban@gmail.com", "github.com/gonzaorban", "linkedin.com/in/gonzaorban"],
+  "michi.txt": [t("Michi. Naranja atigrado. Especialista en siestas.", "Michi. Orange tabby. Nap specialist.")],
   [t(".secreto", ".secret")]: [ENCODED_FLAG],
 })
 
@@ -81,10 +82,15 @@ export function Terminal() {
         return [(all ? names : names.filter((name) => !name.startsWith("."))).join("  ")]
       }
       case "cat": {
+        if (argument.toLowerCase() === "michi") {
+          cheer("happy")
+          return [t("Miau.", "Meow.")]
+        }
         if (!argument) {
           cheer("happy")
           return [t("Miau. (Para leer un archivo: cat rol.txt)", "Meow. (To read a file: cat role.txt)")]
         }
+        if (argument === "michi.txt") cheer("happy")
         return Object.hasOwn(files, argument)
           ? files[argument]
           : [t(`cat: ${argument}: no existe ese archivo`, `cat: ${argument}: no such file`)]
@@ -103,20 +109,21 @@ export function Terminal() {
         if (argument === atob(ENCODED_FLAG)) {
           cheer("happy")
           return [
-            t("¡Flag correcta! El gato está orgulloso.", "Correct flag! The cat is proud of you."),
+            t("¡Flag correcta! Michi está orgulloso.", "Correct flag! Michi is proud of you."),
             t("Contame cómo la encontraste: gonzaorban@gmail.com", "Tell me how you found it: gonzaorban@gmail.com"),
           ]
         }
         return [t("Esa no es. Seguí buscando.", "Not that one. Keep looking.")]
       }
+      case "michi":
       case "miau":
       case "meow":
         cheer("happy")
         return [t("Miau.", "Meow.")]
       case "sudo":
-        return [t("No tenés permisos. El gato tampoco.", "Permission denied. The cat doesn't have it either.")]
+        return [t("No tenés permisos. Michi tampoco.", "Permission denied. Michi doesn't have it either.")]
       case "rm":
-        return [t("El gato se sentó sobre el teclado. Operación cancelada.", "The cat sat on the keyboard. Operation cancelled.")]
+        return [t("Michi se sentó sobre el teclado. Operación cancelada.", "Michi sat on the keyboard. Operation cancelled.")]
       case "clear":
         return "clear"
       default:
@@ -195,7 +202,7 @@ export function Terminal() {
             cheer("happy")
             setEntries((prev) => [...prev, { id: nextId.current++, output: [t("Miau.", "Meow.")] }])
           }}
-          aria-label={t("Acariciar al gato", "Pet the cat")}
+          aria-label={t("Acariciar a Michi", "Pet Michi")}
           className="absolute bottom-full right-6 z-10 cursor-pointer md:right-12"
         >
           <Cat mood={mood} className="block h-20 w-auto md:h-28" />

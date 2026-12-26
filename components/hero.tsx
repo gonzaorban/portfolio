@@ -100,7 +100,7 @@ export function Hero() {
         onClick={goToTerminal}
         onPointerEnter={() => cheer("happy")}
         onFocus={() => cheer("happy")}
-        aria-label={t("Seguir al gato hasta la terminal", "Follow the cat to the terminal")}
+        aria-label={t("Seguir a Michi, el gato, hasta la terminal", "Follow Michi the cat to the terminal")}
         className="group absolute bottom-0 right-4 z-10 flex cursor-pointer items-end gap-3 md:right-12"
       >
         <span className="mb-10 hidden bg-foreground px-3 py-1.5 text-sm font-medium text-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
