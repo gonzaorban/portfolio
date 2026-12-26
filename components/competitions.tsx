@@ -243,15 +243,16 @@ const getCompetitions = (t: Translate): Competition[] => [
     tech: ["Python"],
     icon: Trophy,
     accent: "highlight",
-    // Recorte horizontal de la foto original: arriba era techo y abajo, escritorios
     cover: {
-      src: "/competitions/icpc-tap-laboratorio.jpg",
+      src: "/competitions/icpc-tap-santa-fe-participantes.jpg",
       alt: t(
-        "Foto grupal de los participantes saludando en el laboratorio de computación",
-        "Group photo of the participants waving in the computer lab",
+        "Foto grupal de participantes de la competencia en el auditorio de la UTN Santa Fe",
+        "Group photo of contest participants in the UTN Santa Fe auditorium",
       ),
-      width: 2000,
-      height: 900,
+      width: 1170,
+      height: 581,
+      // Deja a la vista el cartel de la sede, que esta arriba de todo
+      position: "center top",
     },
     photos: [
       {
@@ -275,31 +276,13 @@ const getCompetitions = (t: Translate): Competition[] => [
         caption: "TAP 2025",
       },
       {
-        src: "/competitions/icpc-tap-santa-fe-participantes.jpg",
+        src: "/competitions/icpc-tap-laboratorio.jpg",
         alt: t(
-          "Foto grupal de participantes de la competencia en el auditorio de la UTN Santa Fe",
-          "Group photo of contest participants in the UTN Santa Fe auditorium",
+          "Foto grupal de los participantes saludando en el laboratorio de computación",
+          "Group photo of the participants waving in the computer lab",
         ),
-        width: 1170,
-        height: 581,
-      },
-      {
-        src: "/competitions/icpc-tap-utn.jpg",
-        alt: t(
-          "Foto grupal frente al logo de la UTN",
-          "Group photo in front of the UTN logo",
-        ),
-        width: 1200,
-        height: 1600,
-      },
-      {
-        src: "/competitions/icpc-tap-regional-banners.jpg",
-        alt: t(
-          "Banners de la UTN Santa Fe y de la Regional Latinoamericana de ICPC",
-          "UTN Santa Fe and ICPC Latin American Regional banners",
-        ),
-        width: 1200,
-        height: 1600,
+        width: 1600,
+        height: 800,
       },
       {
         src: "/competitions/icpc-tap-santa-fe-aula.jpg",
@@ -309,6 +292,25 @@ const getCompetitions = (t: Translate): Competition[] => [
         ),
         width: 1080,
         height: 1350,
+        newRow: true,
+      },
+      {
+        src: "/competitions/icpc-tap-regional-banners.jpg",
+        alt: t(
+          "Banners de la UTN Santa Fe y de la Regional Latinoamericana de ICPC",
+          "UTN Santa Fe and ICPC Latin American Regional banners",
+        ),
+        width: 1500,
+        height: 1500,
+      },
+      {
+        src: "/competitions/icpc-tap-utn.jpg",
+        alt: t(
+          "Foto grupal frente al logo de la UTN",
+          "Group photo in front of the UTN logo",
+        ),
+        width: 1500,
+        height: 1050,
       },
     ],
     links: [
@@ -488,6 +490,7 @@ export function Competitions() {
                 </span>
               )
             }
+            gallery={competition.photos && <BandGallery photos={competition.photos} />}
             aside={
               competition.tech && (
                 <BandAsideBlock title={t("Herramientas", "Tools")}>
@@ -553,7 +556,6 @@ export function Competitions() {
             {competition.highlights && (
               <BandHighlights items={competition.highlights} accent={competition.accent} />
             )}
-            {competition.photos && <BandGallery photos={competition.photos} />}
           </FeatureBand>
         )
       })}

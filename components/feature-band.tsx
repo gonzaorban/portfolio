@@ -55,6 +55,8 @@ export type BandPhoto = BandImage & {
   height: number
   // Etiqueta corta sobre la foto (p. ej. la edicion)
   caption?: string
+  // Corta la fila antes de esta foto, para equilibrar galerias largas
+  newRow?: boolean
 }
 
 export interface BandLink {
@@ -86,6 +88,8 @@ interface FeatureBandProps {
   children: ReactNode
   // Ficha lateral (stack, herramientas...)
   aside?: ReactNode
+  // Fotos a todo el ancho, debajo de la columna principal y la ficha
+  gallery?: ReactNode
 }
 
 const pad = (n: number) => String(n).padStart(2, "0")
@@ -104,6 +108,7 @@ export function FeatureBand({
   links = [],
   children,
   aside,
+  gallery,
 }: FeatureBandProps) {
   const styles = accentStyles[accent]
   // Los titulos largos (p. ej. el del paper) bajan un escalon para no ocupar media pantalla
@@ -208,12 +213,13 @@ export function FeatureBand({
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.6, delay: 0.1, ease: [0.4, 0, 0.2, 1] }}
         className={cn(
-          "container-wide grid gap-10 pt-8 pb-20 md:pb-28 xl:gap-16",
+          "container-wide grid gap-10 pt-8 pb-20 md:pb-28 xl:gap-x-16",
           aside && "lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)]",
         )}
       >
         <div className="min-w-0 space-y-8">{children}</div>
-        {aside && <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">{aside}</aside>}
+        {aside && <aside className="space-y-6">{aside}</aside>}
+        {gallery && <div className="min-w-0 lg:col-span-full">{gallery}</div>}
       </motion.div>
     </article>
   )
@@ -307,35 +313,44 @@ export function BandStats({ items, accent }: { items: BandStat[]; accent: BandAc
    --row-h es la altura de partida: define cuantas fotos entran por fila. */
 export function BandGallery({ photos }: { photos: BandPhoto[] }) {
   if (photos.length === 0) return null
+  const rows: BandPhoto[][] = []
+  for (const photo of photos) {
+    if (photo.newRow || rows.length === 0) rows.push([])
+    rows[rows.length - 1].push(photo)
+  }
   return (
-    <div className="flex flex-wrap gap-3 [--row-h:120px] md:[--row-h:220px]">
-      {photos.map((photo) => {
-        const ratio = photo.width / photo.height
-        return (
-          <a
-            key={photo.src}
-            href={photo.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/photo relative block overflow-hidden rounded-lg"
-            style={{ flexGrow: ratio, flexBasis: `calc(var(--row-h) * ${ratio})` }}
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-              className="block h-auto w-full transition-transform duration-500 group-hover/photo:scale-105"
-            />
-            {photo.caption && (
-              <span className="absolute bottom-2 left-2 rounded-md bg-black/70 px-2 py-1 font-mono text-[11px] text-white backdrop-blur-sm">
-                {photo.caption}
-              </span>
-            )}
-          </a>
-        )
-      })}
+    <div className="space-y-3 [--row-h:120px] md:[--row-h:220px]">
+      {rows.map((row) => (
+        <div key={row[0].src} className="flex flex-wrap gap-3">
+          {row.map((photo) => {
+            const ratio = photo.width / photo.height
+            return (
+              <a
+                key={photo.src}
+                href={photo.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/photo relative block overflow-hidden rounded-lg"
+                style={{ flexGrow: ratio, flexBasis: `calc(var(--row-h) * ${ratio})` }}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  className="block h-auto w-full transition-transform duration-500 group-hover/photo:scale-105"
+                />
+                {photo.caption && (
+                  <span className="absolute bottom-2 left-2 rounded-md bg-black/70 px-2 py-1 font-mono text-[11px] text-white backdrop-blur-sm">
+                    {photo.caption}
+                  </span>
+                )}
+              </a>
+            )
+          })}
+        </div>
+      ))}
     </div>
   )
 }

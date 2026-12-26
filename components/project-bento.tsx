@@ -182,6 +182,7 @@ export function ProjectBento() {
                 )}
               </>
             }
+            gallery={project.photos && <BandGallery photos={project.photos} />}
             aside={
               <>
                 <BandAsideBlock title="Stack">
@@ -192,7 +193,6 @@ export function ProjectBento() {
           >
             <BandProse text={project.description} />
             <BandHighlights items={project.highlights} accent={project.accent} />
-            {project.photos && <BandGallery photos={project.photos} />}
           </FeatureBand>
         )
       })}
