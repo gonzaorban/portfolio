@@ -23,11 +23,13 @@ import {
   BandHighlights,
   BandAsideBlock,
   BandTech,
+  BandGallery,
   accentStyles,
   type BandAccent,
   type BandHighlight,
   type BandImage,
   type BandLink,
+  type BandPhoto,
 } from "@/components/feature-band"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
@@ -45,6 +47,8 @@ interface Project {
   accent: BandAccent
   // Portada de la franja; sin imagen se genera un fondo con el acento y el icono
   cover?: BandImage
+  // Resto de las imagenes: se acomodan abajo segun su tamaño real (width/height en pixeles)
+  photos?: BandPhoto[]
   liveUrl?: string
   repoUrl?: string
   linkedinUrl?: string
@@ -66,6 +70,25 @@ const getProjects = (t: Translate): Project[] => [
     tech: ["Django", "Next.js", "PostgreSQL", "JWT", "RBAC"],
     icon: Users,
     accent: "primary",
+    cover: {
+      src: "/projects/sixty-club-equipo.jpg",
+      alt: t("Selfie de los tres integrantes del equipo de Sixty Club al aire libre", "Outdoor selfie of the three Sixty Club team members"),
+      width: 1600,
+      height: 1200,
+      // Sube las caras para que el titulo no las tape
+      position: "center 78%",
+    },
+    photos: [
+      {
+        src: "/projects/sixty-club-panel.jpg",
+        alt: t(
+          "Panel de gestión de Sixty Club con el último partido, el próximo y el acceso para registrar un entrenamiento",
+          "Sixty Club management dashboard with the last match, the next one and a button to log a training session",
+        ),
+        width: 1170,
+        height: 540,
+      },
+    ],
     liveUrl: "https://www.sixtyclub.win/",
     linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_orgulloso-de-lo-que-logramos-por-mas-proyectos-ugcPost-7458195361224880128-NUhm/",
   },
@@ -139,6 +162,7 @@ export function ProjectBento() {
           >
             <BandProse text={project.description} />
             <BandHighlights items={project.highlights} accent={project.accent} />
+            {project.photos && <BandGallery photos={project.photos} />}
           </FeatureBand>
         )
       })}
