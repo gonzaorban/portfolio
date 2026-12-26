@@ -346,6 +346,66 @@ const getCompetitions = (t: Translate): Competition[] => [
     ],
     icon: Lightbulb,
     accent: "accent",
+    // Recorte horizontal de la foto original, que es cuadrada
+    cover: {
+      src: "/competitions/rally-innovacion-premiacion.jpg",
+      alt: t(
+        "Premiación del Rally en la UTN FRRe: el equipo recibe el cheque del segundo puesto junto a autoridades",
+        "Rally awards ceremony at UTN FRRe: the team receives the second place check alongside officials",
+      ),
+      width: 1280,
+      height: 650,
+      // Deja las caras por encima del titulo, que en celular ocupa tres lineas
+      position: "center top",
+    },
+    photos: [
+      {
+        src: "/competitions/rally-innovacion-equipo.jpg",
+        alt: t(
+          "El equipo Big Brain con el cheque del segundo puesto en la categoría Impacto Social",
+          "Team Big Brain with the second place check in the Social Impact category",
+        ),
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: "/competitions/rally-innovacion-ganadores.jpg",
+        alt: t(
+          "Placa de ganadores de la categoría Impacto Social: primer puesto Ecovia, segundo Big Brain y tercero Mosaico",
+          "Winners of the Social Impact category: Ecovia first, Big Brain second and Mosaico third",
+        ),
+        width: 900,
+        height: 1600,
+      },
+      {
+        src: "/competitions/rally-innovacion-caminito.jpg",
+        alt: t(
+          "Logo de Caminito: una persona con bastón dentro de la C, una vereda con baldosas podotáctiles y un marcador de mapa",
+          "Caminito logo: a person with a cane inside the C, a sidewalk with tactile paving and a map pin",
+        ),
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/competitions/rally-innovacion-trabajo.jpg",
+        alt: t(
+          "Selfie del equipo trabajando, con el prototipo en la pantalla del fondo",
+          "Team selfie while working, with the prototype on the screen in the background",
+        ),
+        width: 1280,
+        height: 960,
+        newRow: true,
+      },
+      {
+        src: "/competitions/rally-innovacion-reunion.jpg",
+        alt: t(
+          "El equipo reunido alrededor de una mesa de trabajo",
+          "The team gathered around a work table",
+        ),
+        width: 1600,
+        height: 840,
+      },
+    ],
     links: [
       { url: "https://youtu.be/nzMUxgbWwb0", label: "Video", kind: "video" },
       { url: "https://caminito.vercel.app/", label: t("Prototipo", "Prototype"), kind: "prototype" },
