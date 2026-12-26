@@ -21,6 +21,7 @@ import {
   GraduationCap,
   ShieldCheck,
   Swords,
+  Globe,
 } from "lucide-react"
 import {
   FeatureBand,
@@ -43,7 +44,7 @@ import { useLanguage, type Translate } from "@/components/language-provider"
 interface CompetitionLink {
   url: string
   label: string
-  kind: "repo" | "linkedin" | "video" | "prototype" | "icpc" | "event"
+  kind: "repo" | "deploy" | "linkedin" | "video" | "prototype" | "icpc" | "event"
 }
 
 interface Rank {
@@ -260,7 +261,7 @@ const getCompetitions = (t: Translate): Competition[] => [
         "The three members of team Big Brain, two of them wearing the Picanthon T-shirt",
       ),
       width: 1717,
-      height: 1069,
+      height: 1313,
       // Deja las caras por encima del titulo
       position: "center top",
     },
@@ -291,7 +292,12 @@ const getCompetitions = (t: Translate): Competition[] => [
         height: 1333,
       },
     ],
-    links: [{ url: "https://lnkd.in/p/d_Dm3Gf2", label: "LinkedIn", kind: "linkedin" }],
+    links: [
+      { url: "https://picanthon-cyber.vercel.app/", label: t("Competencia", "Competition"), kind: "event" },
+      { url: "https://bigbrain-picanthon.up.railway.app/", label: "Deploy", kind: "deploy" },
+      { url: "https://github.com/Big-Brain-Oficial/Picanthon", label: t("Repositorio", "Repository"), kind: "repo" },
+      { url: "https://lnkd.in/p/d_Dm3Gf2", label: "LinkedIn", kind: "linkedin" },
+    ],
   },
   {
     slug: "icpc-tap",
@@ -544,6 +550,7 @@ const getCompetitions = (t: Translate): Competition[] => [
 // Icono de cada tipo de link (se muestran como botones en la portada)
 const linkIcons: Record<CompetitionLink["kind"], typeof Trophy | undefined> = {
   repo: Github,
+  deploy: Globe,
   linkedin: Linkedin,
   video: PlayCircle,
   prototype: MonitorSmartphone,
