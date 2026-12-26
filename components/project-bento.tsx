@@ -215,7 +215,7 @@ export function ProjectBento() {
             gallery={project.photos && <BandGallery photos={project.photos} />}
             aside={
               <>
-                <BandAsideBlock title="Stack">
+                <BandAsideBlock title={t("Tecnologías", "Technologies")}>
                   <BandTech items={project.tech} />
                 </BandAsideBlock>
               </>

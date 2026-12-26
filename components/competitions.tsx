@@ -81,6 +81,8 @@ interface Competition {
   highlights?: BandHighlight[]
   // Solo tecnologias; las competencias sin stack propio no lo llevan
   tech?: string[]
+  // Titulo de esa lista; por defecto "Tecnologías"
+  techLabel?: string
   icon: typeof Trophy
   accent: BandAccent
   // Portada de la franja; sin imagen se genera un fondo con el acento y el icono
@@ -201,24 +203,24 @@ const getCompetitions = (t: Translate): Competition[] => [
     tech: ["Django", "PostgreSQL", "Redis", "Docker"],
     icon: ShieldCheck,
     accent: "accent",
-    // Recorte horizontal de la foto original, que es vertical
     cover: {
-      src: "/competitions/picanthon-2026-equipo.jpg",
-      alt: t(
-        "Los tres integrantes del equipo Big Brain, dos de ellos con la remera de Picanthon",
-        "The three members of team Big Brain, two of them wearing the Picanthon T-shirt",
-      ),
-      width: 1717,
-      height: 1313,
+      src: "/competitions/picanthon-2026-premiacion.jpg",
+      alt: t("El equipo Big Brain recibe el premio al segundo puesto", "Team Big Brain receiving the second place prize"),
+      width: 1190,
+      height: 708,
       // Deja las caras por encima del titulo
       position: "center top",
+      rowPosition: "center 16%",
     },
     photos: [
       {
-        src: "/competitions/picanthon-2026-premiacion.jpg",
-        alt: t("El equipo Big Brain recibe el premio al segundo puesto", "Team Big Brain receiving the second place prize"),
-        width: 1190,
-        height: 708,
+        src: "/competitions/picanthon-2026-equipo.jpg",
+        alt: t(
+          "Los tres integrantes del equipo Big Brain, dos de ellos con la remera de Picanthon",
+          "The three members of team Big Brain, two of them wearing the Picanthon T-shirt",
+        ),
+        width: 1717,
+        height: 1313,
       },
       {
         src: "/competitions/picanthon-2026-pitch.jpg",
@@ -614,6 +616,8 @@ const getCompetitions = (t: Translate): Competition[] => [
       { icon: Trophy, text: t("Puesto 356.º mundial entre ~4.000 equipos que puntuaron", "Ranked 356th worldwide among ~4,000 scoring teams") },
       { icon: CheckCircle2, text: t("67 de 70 desafíos resueltos · 13.100 / 14.500 puntos", "67 of 70 challenges solved · 13,100 / 14,500 points") },
     ],
+    // Aca si son herramientas (de seguridad), no tecnologias de desarrollo
+    techLabel: t("Herramientas", "Tools"),
     tech: ["Kali Linux", "Ghidra", "Wireshark", "ExifTool", "Remix IDE", "Python", "Netcat", "objdump"],
     icon: Target,
     accent: "highlight",
@@ -699,7 +703,6 @@ export function Competitions() {
     <section id="competencias" className="scroll-mt-14 pt-24 md:pt-32">
       <SectionOpener
         title={t("Competencias", "Competitions")}
-        subtitle={t("Tocá una para ver la historia completa.", "Tap one to see the full story.")}
         image={{ src: "/competitions/quantum-jam-2026-participantes.jpg" }}
       />
 
@@ -741,7 +744,7 @@ export function Competitions() {
             gallery={competition.photos && <BandGallery photos={competition.photos} />}
             aside={
               competition.tech && (
-                <BandAsideBlock title={t("Herramientas", "Tools")}>
+                <BandAsideBlock title={competition.techLabel ?? t("Tecnologías", "Technologies")}>
                   <BandTech items={competition.tech} />
                 </BandAsideBlock>
               )
