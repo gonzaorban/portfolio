@@ -98,8 +98,8 @@ const getResearch = (t: Translate): ResearchItem[] => [
   },
   {
     slug: "simposio-2026",
-    shortTitle: t("Póster M-GAP", "M-GAP Poster"),
-    glance: { text: t("Simposio 2026", "2026 Symposium"), date: t("Exposición de Póster", "Poster Presentation") },
+    shortTitle: t("Simposio 2026", "2026 Symposium"),
+    glance: { text: t("Exposición de Póster", "Poster Presentation"), date: t("jun 2026", "Jun 2026") },
     kind: t("Exposición de Póster", "Poster Presentation"),
     title: "Desarrollo de un Esquema de Ciberseguridad para Entornos Empresariales",
     context: t(
