@@ -14,6 +14,10 @@ import {
   Trees,
   ChartScatter,
   MonitorCheck,
+  Presentation,
+  Gauge,
+  ListChecks,
+  FileCheck,
 } from "lucide-react"
 import {
   FeatureBand,
@@ -21,10 +25,12 @@ import {
   BandProse,
   BandHighlights,
   BandTopics,
+  BandGallery,
   type BandAccent,
   type BandHighlight,
   type BandImage,
   type BandLink,
+  type BandPhoto,
   type BandTopic,
 } from "@/components/feature-band"
 import { useLanguage, type Translate } from "@/components/language-provider"
@@ -48,6 +54,8 @@ interface ResearchItem {
   accent: BandAccent
   // Portada de la franja; sin imagen se genera un fondo con el acento y el icono
   cover?: BandImage
+  // Resto de las fotos: se acomodan abajo segun su tamaño real (width/height en pixeles)
+  photos?: BandPhoto[]
   links: BandLink[]
 }
 
@@ -74,12 +82,87 @@ const getResearch = (t: Translate): ResearchItem[] => [
     accent: "primary",
     links: [
       { url: "https://cinaptic-ciberseguridad.app", label: "Deploy", icon: Globe },
+    ],
+  },
+  {
+    slug: "simposio-2026",
+    kind: t("Exposición de Póster", "Poster Presentation"),
+    title: "Desarrollo de un Esquema de Ciberseguridad para Entornos Empresariales",
+    context: t(
+      "4th Latin American Symposium on Education, Technology and Science · UTN FRRe · 6 de junio de 2026",
+      "4th Latin American Symposium on Education, Technology and Science · UTN FRRe · June 6, 2026",
+    ),
+    description: [
+      t(
+        "Póster sobre M-GAP, un modelo para evaluar la madurez en ciberseguridad de las pymes: cerca del 80% no logra implementar un marco de gobernanza completo por falta de herramientas.",
+        "Poster on M-GAP, a model to assess the cybersecurity maturity of small and medium-sized businesses: around 80% of them fail to implement a complete governance framework due to a lack of tools.",
+      ),
+      t(
+        "La propuesta es una arquitectura híbrida, modular y auditable, desarrollada junto a Diego Bolatti, Tomas Duarte, Camila Zeniquel y Santiago Scacciaferro.",
+        "The proposal is a hybrid, modular and auditable architecture, developed together with Diego Bolatti, Tomas Duarte, Camila Zeniquel and Santiago Scacciaferro.",
+      ),
+    ],
+    highlights: [
       {
-        url: "https://www.linkedin.com/posts/gonzaorban_este-s%C3%A1bado-tuvimos-el-orgullo-de-exponer-activity-7469116587887845376-t5LU",
-        label: t("Exposición en el Simposio", "Symposium Presentation"),
-        icon: Linkedin,
+        icon: Gauge,
+        label: "Scoring",
+        text: t("Puntaje determinístico y trazable: el resultado se puede auditar.", "Deterministic and traceable: the result can be audited."),
+      },
+      {
+        icon: BrainCircuit,
+        label: t("IA acotada", "Bounded AI"),
+        text: t("Solo interpreta y redacta los hallazgos, no define el puntaje.", "It only interprets and writes up the findings; it does not set the score."),
       },
     ],
+    topics: [
+      { icon: ShieldCheck, label: "NIST CSF 2.0" },
+      { icon: ListChecks, label: "CIS Controls" },
+      { icon: FileCheck, label: "ISO/IEC 27001" },
+    ],
+    status: t("Proyecto en desarrollo.", "Project in development."),
+    icon: Presentation,
+    accent: "highlight",
+    cover: {
+      src: "/research/simposio-2026-poster.jpg",
+      alt: t(
+        "Gonzalo Orban y tres integrantes del equipo junto al póster del proyecto en el simposio",
+        "Gonzalo Orban and three team members next to the project poster at the symposium",
+      ),
+      width: 1512,
+      height: 1008,
+      // En celular encuadra a quienes estan a la izquierda; arriba quedan las caras
+      position: "left top",
+    },
+    photos: [
+      {
+        src: "/research/simposio-2026-exposicion.jpg",
+        alt: t(
+          "Gonzalo Orban explica una diapositiva sobre el contexto local ante el público",
+          "Gonzalo Orban explaining a slide about the local context to the audience",
+        ),
+        width: 1200,
+        height: 800,
+      },
+      {
+        src: "/research/simposio-2026-presentacion.jpg",
+        alt: t(
+          "Tres integrantes del equipo al comenzar la exposición, con el título del proyecto en la pantalla",
+          "Three team members at the start of the presentation, with the project title on the screen",
+        ),
+        width: 1200,
+        height: 900,
+      },
+      {
+        src: "/research/simposio-2026-participantes.jpg",
+        alt: t(
+          "Foto grupal de participantes del simposio en la UTN FRRe",
+          "Group photo of symposium participants at UTN FRRe",
+        ),
+        width: 1600,
+        height: 1080,
+      },
+    ],
+    links: [{ url: "https://lnkd.in/p/dX7rxQz6", label: "LinkedIn", icon: Linkedin }],
   },
   {
     slug: "paper-conaiisi-2025",
@@ -157,6 +240,7 @@ export function ResearchSpotlight() {
           accent={item.accent}
           cover={item.cover}
           links={item.links}
+          gallery={item.photos && <BandGallery photos={item.photos} />}
           meta={<span>{item.context}</span>}
         >
           <BandProse text={item.description} />
