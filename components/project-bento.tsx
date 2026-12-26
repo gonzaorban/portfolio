@@ -80,6 +80,15 @@ const getProjects = (t: Translate): Project[] => [
     },
     photos: [
       {
+        src: "/projects/sixty-club-inicio.jpg",
+        alt: t(
+          "Página de inicio del sitio de Sixty Rugby Club, con el escudo sobre una foto del plantel y la hinchada",
+          "Sixty Rugby Club website home page, with the crest over a photo of the team and its supporters",
+        ),
+        width: 1600,
+        height: 900,
+      },
+      {
         src: "/projects/sixty-club-panel.jpg",
         alt: t(
           "Panel de gestión de Sixty Club con el último partido, el próximo y el acceso para registrar un entrenamiento",
