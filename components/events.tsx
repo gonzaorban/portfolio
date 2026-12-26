@@ -61,7 +61,7 @@ const getEvents = (t: Translate): CommunityEvent[] => [
     slug: "ctf-conaiisi-2026",
     title: "CTF CoNaIISI 2026",
     role: t("Co-organizador", "Co-organizer"),
-    date: t("13/11/2026", "Nov 13, 2026"),
+    date: t("13 de noviembre de 2026", "November 13, 2026"),
     location: "UTN FRRe · Resistencia, Chaco",
     locationUrl:
       "https://www.google.com/maps/search/?api=1&query=UTN+Facultad+Regional+Resistencia%2C+French+414%2C+Resistencia%2C+Chaco",
@@ -140,7 +140,7 @@ const getEvents = (t: Translate): CommunityEvent[] => [
     slug: "v0-meetup-resistencia",
     title: "v0 Meetup Resistencia",
     role: t("Co-organizador", "Co-organizer"),
-    date: t("28/03/2026", "Mar 28, 2026"),
+    date: t("28 de marzo de 2026", "March 28, 2026"),
     location: "Casa de las Culturas · Resistencia, Chaco",
     locationUrl: "https://maps.app.goo.gl/wne3rjieS7XVL6kr9",
     description: [
@@ -168,16 +168,35 @@ const getEvents = (t: Translate): CommunityEvent[] => [
     },
     photos: [
       {
-        src: "/events/v0-meetup-resistencia-charla.jpg",
-        alt: t("Charla sobre gobierno de la ciberseguridad en la era de la IA vista desde el público", "Talk on cybersecurity governance in the AI era, seen from the audience"),
-        width: 1280,
-        height: 853,
+        src: "/events/v0-meetup-resistencia-grupo.jpg",
+        alt: t("Foto grupal en el hall de la Casa de las Culturas al cierre de la v0 Meetup", "Group photo in the Casa de las Culturas hall at the end of the v0 Meetup"),
+        width: 1600,
+        height: 1066,
       },
       {
         src: "/events/v0-meetup-resistencia-publico.jpg",
         alt: t("Sala de la Casa de las Culturas llena de asistentes durante la v0 Meetup", "Casa de las Culturas hall full of attendees during the v0 Meetup"),
         width: 1280,
         height: 720,
+      },
+      {
+        src: "/events/v0-meetup-resistencia-charla.jpg",
+        alt: t("Charla sobre gobierno de la ciberseguridad en la era de la IA vista desde el público", "Talk on cybersecurity governance in the AI era, seen from the audience"),
+        width: 1280,
+        height: 853,
+        newRow: true,
+      },
+      {
+        src: "/events/v0-meetup-resistencia-sala.jpg",
+        alt: t("Escenario de la Casa de las Culturas visto desde la platea alta durante una charla", "Casa de las Culturas stage seen from the balcony during a talk"),
+        width: 1546,
+        height: 1159,
+      },
+      {
+        src: "/events/v0-meetup-resistencia-cierre.jpg",
+        alt: t("Gonzalo Orban junto a otro participante en el networking de la v0 Meetup", "Gonzalo Orban with another participant during the v0 Meetup networking session"),
+        width: 1600,
+        height: 1200,
       },
     ],
     highlights: [
@@ -223,6 +242,7 @@ export function Events() {
             icon={event.icon}
             accent={event.accent}
             cover={event.cover}
+            gallery={event.photos && <BandGallery photos={event.photos} />}
             links={links}
             meta={
               <>
@@ -257,7 +277,6 @@ export function Events() {
             {event.stats && <BandStats items={event.stats} accent={event.accent} />}
             <BandProse text={event.description} />
             {event.highlights && <BandHighlights items={event.highlights} accent={event.accent} />}
-            {event.photos && <BandGallery photos={event.photos} />}
           </FeatureBand>
         )
       })}

@@ -20,6 +20,7 @@ import {
   SiNginx,
   SiOwasp,
   SiPostgresql,
+  SiRedis,
   SiPython,
   SiQiskit,
   SiReact,
@@ -55,6 +56,7 @@ const logos: Record<string, { icon: IconType; color?: string }> = {
   "Tailwind CSS": { icon: SiTailwindcss, color: "#06B6D4" },
   // Bases de datos
   PostgreSQL: { icon: SiPostgresql, color: "#4169E1" },
+  Redis: { icon: SiRedis, color: "#FF4438" },
   MySQL: { icon: SiMysql, color: "#4479A1" },
   // Testing
   Jest: { icon: SiJest, color: "#C21325" },

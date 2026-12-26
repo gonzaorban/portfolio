@@ -23,11 +23,13 @@ import {
   BandHighlights,
   BandAsideBlock,
   BandTech,
+  BandGallery,
   accentStyles,
   type BandAccent,
   type BandHighlight,
   type BandImage,
   type BandLink,
+  type BandPhoto,
 } from "@/components/feature-band"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
@@ -45,6 +47,8 @@ interface Project {
   accent: BandAccent
   // Portada de la franja; sin imagen se genera un fondo con el acento y el icono
   cover?: BandImage
+  // Resto de las imagenes: se acomodan abajo segun su tamaño real (width/height en pixeles)
+  photos?: BandPhoto[]
   liveUrl?: string
   repoUrl?: string
   linkedinUrl?: string
@@ -66,6 +70,34 @@ const getProjects = (t: Translate): Project[] => [
     tech: ["Django", "Next.js", "PostgreSQL", "JWT", "RBAC"],
     icon: Users,
     accent: "primary",
+    cover: {
+      src: "/projects/sixty-club-equipo.jpg",
+      alt: t("Selfie de los tres integrantes del equipo de Sixty Club al aire libre", "Outdoor selfie of the three Sixty Club team members"),
+      width: 1600,
+      height: 1200,
+      // Sube las caras para que el titulo no las tape
+      position: "center 78%",
+    },
+    photos: [
+      {
+        src: "/projects/sixty-club-inicio.jpg",
+        alt: t(
+          "Página de inicio del sitio de Sixty Rugby Club, con el escudo sobre una foto del plantel y la hinchada",
+          "Sixty Rugby Club website home page, with the crest over a photo of the team and its supporters",
+        ),
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/projects/sixty-club-panel.jpg",
+        alt: t(
+          "Panel de gestión de Sixty Club con el último partido, el próximo y el acceso para registrar un entrenamiento",
+          "Sixty Club management dashboard with the last match, the next one and a button to log a training session",
+        ),
+        width: 1170,
+        height: 540,
+      },
+    ],
     liveUrl: "https://www.sixtyclub.win/",
     linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_orgulloso-de-lo-que-logramos-por-mas-proyectos-ugcPost-7458195361224880128-NUhm/",
   },
@@ -87,6 +119,27 @@ const getProjects = (t: Translate): Project[] => [
     tech: ["NestJS", "TypeORM", "Next.js", "MySQL", "Keycloak", "NGINX"],
     icon: Server,
     accent: "accent",
+    // Recorte horizontal de la foto original: la mitad de arriba era techo
+    cover: {
+      src: "/projects/modulo-logistica-equipo.jpg",
+      alt: t(
+        "Foto grupal del equipo del proyecto en el escenario, con la aplicación proyectada detrás",
+        "Group photo of the project team on stage, with the application projected behind them",
+      ),
+      width: 2000,
+      height: 860,
+    },
+    photos: [
+      {
+        src: "/projects/modulo-logistica-arquitectura.jpg",
+        alt: t(
+          "Arquitectura desplegada en Railway: API gateway y los backends de Logística y Stock, cada uno con su base de datos",
+          "Architecture deployed on Railway: API gateway plus the Logistics and Stock backends, each with its own database",
+        ),
+        width: 1149,
+        height: 501,
+      },
+    ],
     repoUrl: "https://github.com/FRRe-DS/2025-03-TPI",
     linkedinUrl: "https://www.linkedin.com/posts/gonzaorban_de-la-teor%C3%ADa-a-la-pr%C3%A1ctica-microservicios-activity-7402749299010428928-mS7Y",
   },
@@ -129,6 +182,7 @@ export function ProjectBento() {
                 )}
               </>
             }
+            gallery={project.photos && <BandGallery photos={project.photos} />}
             aside={
               <>
                 <BandAsideBlock title="Stack">

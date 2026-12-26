@@ -455,6 +455,23 @@
     linear-gradient(to bottom, color-mix(in oklch, var(--page-bg) 55%, transparent) 0%, transparent 22%);
 }
 
+/* En celular el titulo ocupa todo el ancho de la foto: con el tema claro el
+   texto oscuro se pierde sobre ropa o fondos negros, asi que el velo va mas
+   cargado en la mitad de abajo. */
+@media (max-width: 767px) {
+  html:not(.dark) .band-scrim-cover {
+    background:
+      linear-gradient(
+        to top,
+        transparent 0%,
+        color-mix(in oklch, var(--page-bg) 85%, transparent) 16%,
+        color-mix(in oklch, var(--page-bg) 80%, transparent) 52%,
+        transparent 74%
+      ),
+      linear-gradient(to bottom, color-mix(in oklch, var(--page-bg) 55%, transparent) 0%, transparent 22%);
+  }
+}
+
 /* Botones de links en la portada de cada franja: todos translucidos, con
    desenfoque para leerse sobre la foto, y el borde toma el acento al hover. */
 .band-button {
