@@ -1,8 +1,9 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Award, BadgeCheck, CalendarDays, Clock, FileText, Shield, Network } from "lucide-react"
+import { Award, BadgeCheck, Bug, CalendarDays, Clock, FileText, Shield, Network } from "lucide-react"
 import { SectionTitle } from "@/components/section-opener"
+import { cn } from "@/lib/utils"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 interface CertificationLink {
@@ -19,7 +20,8 @@ interface Certification {
   duration?: string
   description: string
   // Vista previa en public/certificates, generada a partir de la primera pagina del PDF
-  preview: { src: string; alt: string }
+  // dark: el certificado es oscuro, para que el margen no quede blanco
+  preview: { src: string; alt: string; dark?: boolean }
   icon: typeof Award
   accent: "highlight" | "accent" | "primary"
   links: CertificationLink[]
@@ -27,6 +29,38 @@ interface Certification {
 
 // Ordenadas de la mas reciente a la mas antigua
 const getCertifications = (t: Translate): Certification[] => [
+  {
+    title: t("Pentesting Web Nivel 1", "Web Pentesting Level 1"),
+    issuer: "SoftwareSeguro",
+    date: t("30 de noviembre de 2026", "November 30, 2026"),
+    description: t(
+      "Entrenamiento de pentesting web completado en la plataforma SoftwareSeguro.",
+      "Web pentesting training completed on the SoftwareSeguro platform.",
+    ),
+    preview: {
+      src: "/certificates/software-seguro-pentesting-web-nivel-1.jpg",
+      alt: t(
+        "Certificado de SoftwareSeguro por completar el training Pentesting Web Nivel 1",
+        "SoftwareSeguro certificate for completing the Pentesting Web Nivel 1 training",
+      ),
+      dark: true,
+    },
+    icon: Bug,
+    accent: "highlight",
+    links: [
+      {
+        url: "/certificates/software-seguro-pentesting-web-nivel-1.pdf",
+        label: t("Ver certificado", "View certificate"),
+        kind: "pdf",
+      },
+      {
+        // Es la direccion del QR del certificado
+        url: "https://courses.softwareseguro.com.ar/verify-certificate/101184ef-e7eb-4d18-b979-9ec1ad82c8ee",
+        label: t("Verificar", "Verify"),
+        kind: "credential",
+      },
+    ],
+  },
   {
     title: "API Security Fundamentals '25",
     issuer: "APIsec University",
@@ -106,7 +140,7 @@ export function Certifications() {
       <div className="container-wide">
         <SectionTitle>{t("Certificaciones", "Certifications")}</SectionTitle>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert, index) => {
             const accent = accentStyles[cert.accent]
             const pdf = cert.links.find((link) => link.kind === "pdf")
@@ -149,7 +183,7 @@ export function Certifications() {
                   href={pdf?.url ?? cert.preview.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block overflow-hidden rounded-lg border border-border/40 bg-white mb-5"
+                  className={cn("block overflow-hidden rounded-lg border border-border/40 mb-5", cert.preview.dark ? "bg-[#070a12]" : "bg-white")}
                 >
                   <img
                     src={cert.preview.src}
