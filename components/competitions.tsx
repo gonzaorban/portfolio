@@ -612,7 +612,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "picoctf",
-    glance: { text: t("356.º de 4000", "356th of 4000"), date: "2026" },
+    glance: { text: t("356.º de 4000", "356th of 4000"), date: t("mar 2026", "Mar 2026") },
     title: "picoCTF",
     role: "CTF Player",
     context: "2026",
@@ -640,7 +640,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "htb-university-ctf",
     shortTitle: "Hack The Box",
-    glance: { text: t("171.º de 1000", "171st of 1000"), date: "2025" },
+    glance: { text: t("171.º de 1000", "171st of 1000"), date: t("dic 2025", "Dec 2025") },
     title: "Hack The Box University CTF",
     role: "CTF Player",
     context: "2025",
