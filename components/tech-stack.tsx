@@ -29,7 +29,7 @@ const getCategories = (t: Translate) => [
   },
   {
     title: "DevOps & Deploy",
-    items: ["Docker", "GitHub Actions", "GHCR", "Vercel", "Cloudflare", "Linux"],
+    items: ["Docker", "GitHub Actions", "GHCR", "Vercel", "Railway", "Cloudflare", "Linux"],
   },
   {
     title: t("Seguridad", "Security"),
