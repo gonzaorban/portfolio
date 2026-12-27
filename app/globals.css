@@ -488,7 +488,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 104px;
+  min-height: 168px;
   overflow: hidden;
   color: var(--foreground);
 }
@@ -651,7 +651,7 @@
     mask-image: linear-gradient(to top, transparent, black 60%);
   }
   .band-head {
-    min-height: 92px;
+    min-height: 120px;
   }
   .band[data-size="large"] .band-head {
     min-height: 170px;

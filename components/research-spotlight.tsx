@@ -236,7 +236,7 @@ const getResearch = (t: Translate): ResearchItem[] => [
       width: 1500,
       height: 1000,
       position: "left top",
-      rowPosition: "center 12%",
+      rowPosition: "center 8%",
     },
     photos: [
       {

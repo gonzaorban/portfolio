@@ -94,6 +94,7 @@ const getEvents = (t: Translate): CommunityEvent[] => [
       height: 1200,
       // Se muestra la mitad de abajo de la foto: las personas suben y el techo queda fuera
       position: "center 92%",
+      rowPosition: "center 68%",
     },
     photos: [
       {
@@ -174,6 +175,7 @@ const getEvents = (t: Translate): CommunityEvent[] => [
       height: 720,
       // Encuadre un poco hacia arriba para que entre el logo de v0 proyectado
       position: "center 25%",
+      rowPosition: "center 48%",
     },
     photos: [
       {

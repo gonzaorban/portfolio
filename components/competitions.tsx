@@ -526,9 +526,9 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "rally-innovacion",
     shortTitle: t("Rally de Innovación", "Innovation Rally"),
-    glance: { text: t("2.º en Impacto Social", "2nd in Social Impact"), date: "2026", award: true },
+    glance: { text: t("2.º en Impacto Social", "2nd in Social Impact"), date: t("oct 2026", "Oct 2026"), award: true },
     title: t("Rally Latinoamericano de Innovación", "Latin American Innovation Rally"),
-    context: "2026",
+    context: t("16 y 17 de octubre de 2026", "October 16 and 17, 2026"),
     placement: t("2.º puesto · Impacto Social · Sede UTN FRRe", "2nd place · Social Impact · UTN FRRe Site"),
     description:
       t(
