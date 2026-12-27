@@ -139,12 +139,7 @@ const getProjects = (t: Translate): Project[] => [
       ),
       width: 2000,
       height: 860,
-      // En la lista va la aplicacion: la foto del equipo ya abre la seccion
-      row: {
-        src: "/projects/modulo-logistica-inicio.jpg",
-        alt: t("Página de inicio de EnviGo, la aplicación de logística", "Home page of EnviGo, the logistics app"),
-      },
-      rowPosition: "center 22%",
+      rowPosition: "center 55%",
     },
     photos: [
       {
