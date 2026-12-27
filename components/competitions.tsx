@@ -12,6 +12,7 @@ import {
   Github,
   Linkedin,
   PlayCircle,
+  Newspaper,
   MonitorSmartphone,
   Shield,
   UserRound,
@@ -47,7 +48,7 @@ import { useLanguage, type Translate } from "@/components/language-provider"
 interface CompetitionLink {
   url: string
   label: string
-  kind: "repo" | "linkedin" | "video" | "prototype" | "icpc" | "event"
+  kind: "repo" | "linkedin" | "video" | "press" | "prototype" | "icpc" | "event"
 }
 
 interface Rank {
@@ -165,7 +166,20 @@ const getCompetitions = (t: Translate): Competition[] => [
         height: 960,
       },
     ],
-    links: [{ url: "https://lnkd.in/p/dNPvJWke", label: "LinkedIn", kind: "linkedin" }],
+    links: [
+      {
+        url: "https://tn.com.ar/tecno/novedades/2026/11/29/cuatro-estudiantes-de-chaco-ganaron-una-competencia-de-computacion-cuantica/",
+        label: t("Nota en TN", "TN article (Spanish)"),
+        kind: "press",
+      },
+      // Lista con las entrevistas al equipo
+      {
+        url: "https://www.youtube.com/playlist?list=PLd2K6o_isbRA",
+        label: t("Entrevistas", "Interviews (Spanish)"),
+        kind: "video",
+      },
+      { url: "https://lnkd.in/p/dNPvJWke", label: "LinkedIn", kind: "linkedin" },
+    ],
   },
   {
     slug: "picanthon-2026",
@@ -667,6 +681,7 @@ const linkIcons: Record<CompetitionLink["kind"], typeof Trophy | undefined> = {
   repo: Github,
   linkedin: Linkedin,
   video: PlayCircle,
+  press: Newspaper,
   prototype: MonitorSmartphone,
   icpc: UserRound,
   // Link a la competencia: sin icono, la flecha ya indica que es externo
