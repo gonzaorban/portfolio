@@ -526,9 +526,9 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "rally-innovacion",
     shortTitle: t("Rally de Innovación", "Innovation Rally"),
-    glance: { text: t("2.º en Impacto Social", "2nd in Social Impact"), date: "2026", award: true },
+    glance: { text: t("2.º en Impacto Social", "2nd in Social Impact"), date: t("oct 2026", "Oct 2026"), award: true },
     title: t("Rally Latinoamericano de Innovación", "Latin American Innovation Rally"),
-    context: "2026",
+    context: t("16 y 17 de octubre de 2026", "October 16 and 17, 2026"),
     placement: t("2.º puesto · Impacto Social · Sede UTN FRRe", "2nd place · Social Impact · UTN FRRe Site"),
     description:
       t(
@@ -562,7 +562,7 @@ const getCompetitions = (t: Translate): Competition[] => [
       ),
       width: 1280,
       height: 650,
-      // Deja las caras por encima del titulo, que en celular ocupa tres lineas
+      // Deja las caras por encima del titulo
       position: "center top",
     },
     photos: [
@@ -612,7 +612,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "picoctf",
-    glance: { text: t("356.º de ~4.000", "356th of ~4,000"), date: "2026" },
+    glance: { text: t("356.º de 4000", "356th of 4000"), date: t("mar 2026", "Mar 2026") },
     title: "picoCTF",
     role: "CTF Player",
     context: "2026",
@@ -627,7 +627,7 @@ const getCompetitions = (t: Translate): Competition[] => [
       ),
     ],
     highlights: [
-      { icon: Trophy, text: t("Puesto 356.º mundial entre ~4.000 equipos que puntuaron", "Ranked 356th worldwide among ~4,000 scoring teams") },
+      { icon: Trophy, text: t("Puesto 356.º mundial entre unos 4000 equipos que puntuaron", "Ranked 356th worldwide among about 4000 scoring teams") },
       { icon: CheckCircle2, text: t("67 de 70 desafíos resueltos · 13.100 / 14.500 puntos", "67 of 70 challenges solved · 13,100 / 14,500 points") },
     ],
     // Aca si son herramientas (de seguridad), no tecnologias de desarrollo
@@ -640,7 +640,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "htb-university-ctf",
     shortTitle: "Hack The Box",
-    glance: { text: t("171.º de 1.000+", "171st of 1,000+"), date: "2025" },
+    glance: { text: t("171.º de 1000", "171st of 1000"), date: t("dic 2025", "Dec 2025") },
     title: "Hack The Box University CTF",
     role: "CTF Player",
     context: "2025",
@@ -718,7 +718,7 @@ export function Competitions() {
     <section id="competencias" className="scroll-mt-14 pt-24 md:pt-32">
       <SectionOpener
         title={t("Competencias", "Competitions")}
-        image={{ src: "/competitions/quantum-jam-2026-participantes.jpg" }}
+        image={{ src: "/competitions/quantum-jam-2026-participantes.jpg", position: "center 64%" }}
       />
 
       {competitions.map((competition) => {

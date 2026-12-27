@@ -81,11 +81,7 @@ const getProjects = (t: Translate): Project[] => [
       height: 1200,
       // Sube las caras para que el titulo no las tape
       position: "center 78%",
-      row: {
-        src: "/projects/sixty-club-inicio.jpg",
-        alt: t("Página de inicio del sitio de Sixty Rugby Club", "Sixty Rugby Club website home page"),
-      },
-      rowPosition: "center",
+      rowPosition: "center 64%",
     },
     photos: [
       {
@@ -127,7 +123,7 @@ const getProjects = (t: Translate): Project[] => [
       { icon: Lock, text: t("Seguridad con Keycloak (SSO) y NGINX", "Security with Keycloak (SSO) and NGINX") },
       { icon: Container, text: t("Despliegue con Docker", "Deployment with Docker") },
     ],
-    tech: ["NestJS", "TypeORM", "Next.js", "MySQL", "Keycloak", "NGINX"],
+    tech: ["NestJS", "TypeORM", "Next.js", "MySQL", "Keycloak", "NGINX", "Railway"],
     icon: Server,
     accent: "accent",
     // Recorte horizontal de la foto original: la mitad de arriba era techo
@@ -139,12 +135,7 @@ const getProjects = (t: Translate): Project[] => [
       ),
       width: 2000,
       height: 860,
-      // En la lista va la aplicacion: la foto del equipo ya abre la seccion
-      row: {
-        src: "/projects/modulo-logistica-inicio.jpg",
-        alt: t("Página de inicio de EnviGo, la aplicación de logística", "Home page of EnviGo, the logistics app"),
-      },
-      rowPosition: "center 22%",
+      rowPosition: "center 55%",
     },
     photos: [
       {
@@ -179,7 +170,7 @@ export function ProjectBento() {
     <section id="experiencia" className="scroll-mt-14 pt-24 md:pt-32">
       <SectionOpener
         title={t("Experiencia y Proyectos", "Experience and Projects")}
-        image={{ src: "/projects/modulo-logistica-equipo.jpg", position: "center 40%" }}
+        image={{ src: "/competitions/ship-ba-2026-ideas.jpg", position: "center 27%" }}
       />
 
       {projects.map((project) => {

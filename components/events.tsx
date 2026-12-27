@@ -94,6 +94,7 @@ const getEvents = (t: Translate): CommunityEvent[] => [
       height: 1200,
       // Se muestra la mitad de abajo de la foto: las personas suben y el techo queda fuera
       position: "center 92%",
+      rowPosition: "center 68%",
     },
     photos: [
       {
@@ -172,8 +173,9 @@ const getEvents = (t: Translate): CommunityEvent[] => [
       alt: t("Apertura de la v0 Meetup en el escenario, con el logo de v0 proyectado", "Opening of the v0 Meetup on stage, with the v0 logo on screen"),
       width: 1280,
       height: 720,
-      // Encuadre un poco hacia arriba para que entre el logo de v0 proyectado
-      position: "center 25%",
+      // Sube a las tres personas del escenario para que el titulo no las tape
+      position: "center 62%",
+      rowPosition: "center 48%",
     },
     photos: [
       {

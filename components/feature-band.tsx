@@ -48,8 +48,6 @@ export interface BandImage {
   position?: string
   // Encuadre en la fila cerrada, que es mucho mas baja; sin esto usa position
   rowPosition?: string
-  // Otra imagen para la fila cerrada (p. ej. una captura que abierta chocaria con el titulo)
-  row?: { src: string; alt: string }
 }
 
 // Lo que se lee en la fila cerrada, sin abrirla
@@ -110,6 +108,19 @@ interface FeatureBandProps {
   gallery?: ReactNode
 }
 
+// Los titulos van en mayusculas, pero CoNaIISI conserva siempre su escritura
+function withBrandCase(text: string): ReactNode {
+  return text.split(/(CoNaIISI)/).map((part, i) =>
+    part === "CoNaIISI" ? (
+      <span key={i} className="normal-case">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
+}
+
 export function FeatureBand({
   id,
   title,
@@ -159,8 +170,8 @@ export function FeatureBand({
         <div className="band-media">
           {cover ? (
             <img
-              src={(!isOpen && cover.row?.src) || cover.src}
-              alt={(!isOpen && cover.row?.alt) || cover.alt}
+              src={cover.src}
+              alt={cover.alt}
               loading="lazy"
               style={{ objectPosition: isOpen ? cover.position : (cover.rowPosition ?? cover.position) }}
               className="h-full w-full object-cover"
@@ -184,7 +195,7 @@ export function FeatureBand({
                 onClick={isOpen ? close : () => openBand(id)}
                 className="band-toggle"
               >
-                {isOpen ? title : shortTitle}
+                {withBrandCase(isOpen ? title : shortTitle)}
               </button>
             </h3>
 
