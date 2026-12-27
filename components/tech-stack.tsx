@@ -21,7 +21,7 @@ const getCategories = (t: Translate) => [
   },
   {
     title: t("Bases de Datos", "Databases"),
-    items: ["PostgreSQL", "MySQL"],
+    items: ["PostgreSQL", "MySQL", "Supabase"],
   },
   {
     title: "Testing",
