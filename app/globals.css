@@ -531,7 +531,7 @@
 }
 
 .band[data-size="large"] .band-title {
-  font-size: clamp(2.8rem, 6.4vw, 6.5rem);
+  font-size: clamp(2.4rem, 6.4vw, 6.5rem);
 }
 
 .band-glance {

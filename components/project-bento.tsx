@@ -81,11 +81,7 @@ const getProjects = (t: Translate): Project[] => [
       height: 1200,
       // Sube las caras para que el titulo no las tape
       position: "center 78%",
-      row: {
-        src: "/projects/sixty-club-inicio.jpg",
-        alt: t("Página de inicio del sitio de Sixty Rugby Club", "Sixty Rugby Club website home page"),
-      },
-      rowPosition: "center",
+      rowPosition: "center 64%",
     },
     photos: [
       {

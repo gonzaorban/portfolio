@@ -48,8 +48,6 @@ export interface BandImage {
   position?: string
   // Encuadre en la fila cerrada, que es mucho mas baja; sin esto usa position
   rowPosition?: string
-  // Otra imagen para la fila cerrada (p. ej. una captura que abierta chocaria con el titulo)
-  row?: { src: string; alt: string }
 }
 
 // Lo que se lee en la fila cerrada, sin abrirla
@@ -172,8 +170,8 @@ export function FeatureBand({
         <div className="band-media">
           {cover ? (
             <img
-              src={(!isOpen && cover.row?.src) || cover.src}
-              alt={(!isOpen && cover.row?.alt) || cover.alt}
+              src={cover.src}
+              alt={cover.alt}
               loading="lazy"
               style={{ objectPosition: isOpen ? cover.position : (cover.rowPosition ?? cover.position) }}
               className="h-full w-full object-cover"
