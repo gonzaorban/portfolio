@@ -612,7 +612,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   },
   {
     slug: "picoctf",
-    glance: { text: t("356.º de ~4.000", "356th of ~4,000"), date: "2026" },
+    glance: { text: t("356.º de 4000", "356th of 4000"), date: "2026" },
     title: "picoCTF",
     role: "CTF Player",
     context: "2026",
@@ -627,7 +627,7 @@ const getCompetitions = (t: Translate): Competition[] => [
       ),
     ],
     highlights: [
-      { icon: Trophy, text: t("Puesto 356.º mundial entre ~4.000 equipos que puntuaron", "Ranked 356th worldwide among ~4,000 scoring teams") },
+      { icon: Trophy, text: t("Puesto 356.º mundial entre unos 4000 equipos que puntuaron", "Ranked 356th worldwide among about 4000 scoring teams") },
       { icon: CheckCircle2, text: t("67 de 70 desafíos resueltos · 13.100 / 14.500 puntos", "67 of 70 challenges solved · 13,100 / 14,500 points") },
     ],
     // Aca si son herramientas (de seguridad), no tecnologias de desarrollo
@@ -640,7 +640,7 @@ const getCompetitions = (t: Translate): Competition[] => [
   {
     slug: "htb-university-ctf",
     shortTitle: "Hack The Box",
-    glance: { text: t("171.º de 1.000+", "171st of 1,000+"), date: "2025" },
+    glance: { text: t("171.º de 1000", "171st of 1000"), date: "2025" },
     title: "Hack The Box University CTF",
     role: "CTF Player",
     context: "2025",

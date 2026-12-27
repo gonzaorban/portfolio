@@ -3,6 +3,7 @@
 import {
   Award,
   Linkedin,
+  MapPin,
   Microscope,
   CheckCircle2,
   Globe,
@@ -24,6 +25,7 @@ import {
   BandHighlights,
   BandTopics,
   BandGallery,
+  MetaDot,
   type BandAccent,
   type BandGlance,
   type BandHighlight,
@@ -47,6 +49,8 @@ interface ResearchItem {
   glance: BandGlance
   // Institucion o congreso, bajo el titulo
   context: string
+  // Sede con enlace a Google Maps, al lado del contexto
+  location?: { label: string; url: string }
   // Un string es un parrafo; una lista se muestra como varios parrafos
   description: string | string[]
   highlights?: BandHighlight[]
@@ -182,11 +186,12 @@ const getResearch = (t: Translate): ResearchItem[] => [
     slug: "paper-conaiisi-2025",
     // Con edicion y sede, para distinguirlo de los proximos CoNaIISI
     shortTitle: "CoNaIISI 2025",
-    glance: { text: t("13° edición, Córdoba", "13th edition, Córdoba"), date: t("Presentación Paper", "Paper Presentation") },
+    glance: { text: t("13° edición, Córdoba", "13th edition, Córdoba"), date: t("Presentación Paper · nov 2025", "Paper Presentation · Nov 2025") },
     kind: t("Presentación Paper", "Paper Presentation"),
     title:
       "Arquitectura híbrida para la detección de incidentes de seguridad en logs utilizando embeddings y aprendizaje automático clásico",
-    context: t("13° CoNaIISI (RIISIC / UTN-FRC) · Córdoba, 2025", "13th CoNaIISI (RIISIC / UTN-FRC) · Córdoba, 2025"),
+    context: t("13° CoNaIISI (RIISIC) · 6 y 7 de noviembre de 2025", "13th CoNaIISI (RIISIC) · November 6 and 7, 2025"),
+    location: { label: "UTN Córdoba", url: "https://maps.app.goo.gl/AkL65zjsvzaNa8e98" },
     description:
       t(
         "Investigación y propuesta de una arquitectura híbrida diseñada para optimizar la detección de amenazas en entornos de SOC reales, desarrollada junto a Tomas Duarte.",
@@ -292,7 +297,26 @@ export function ResearchSpotlight() {
           cover={item.cover}
           links={item.links}
           gallery={item.photos && <BandGallery photos={item.photos} />}
-          meta={<span>{item.context}</span>}
+          meta={
+            <>
+              <span>{item.context}</span>
+              {item.location && (
+                <>
+                  <MetaDot />
+                  <a
+                    href={item.location.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={t("Ver ubicación en Google Maps", "View location on Google Maps")}
+                    className="inline-flex items-center gap-1.5 underline-offset-2 transition-colors hover:text-primary hover:underline"
+                  >
+                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    {item.location.label}
+                  </a>
+                </>
+              )}
+            </>
+          }
         >
           <BandProse text={item.description} />
           <BandTopics items={item.topics} accent={item.accent} />
