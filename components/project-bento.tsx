@@ -127,7 +127,7 @@ const getProjects = (t: Translate): Project[] => [
       { icon: Lock, text: t("Seguridad con Keycloak (SSO) y NGINX", "Security with Keycloak (SSO) and NGINX") },
       { icon: Container, text: t("Despliegue con Docker", "Deployment with Docker") },
     ],
-    tech: ["NestJS", "TypeORM", "Next.js", "MySQL", "Keycloak", "NGINX"],
+    tech: ["NestJS", "TypeORM", "Next.js", "MySQL", "Keycloak", "NGINX", "Railway"],
     icon: Server,
     accent: "accent",
     // Recorte horizontal de la foto original: la mitad de arriba era techo
@@ -174,7 +174,7 @@ export function ProjectBento() {
     <section id="experiencia" className="scroll-mt-14 pt-24 md:pt-32">
       <SectionOpener
         title={t("Experiencia y Proyectos", "Experience and Projects")}
-        image={{ src: "/projects/modulo-logistica-equipo.jpg", position: "center 40%" }}
+        image={{ src: "/competitions/ship-ba-2026-ideas.jpg", position: "center 27%" }}
       />
 
       {projects.map((project) => {

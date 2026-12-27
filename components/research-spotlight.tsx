@@ -93,7 +93,8 @@ const getResearch = (t: Translate): ResearchItem[] => [
       alt: t("Foto grupal de integrantes de CInApTIC", "Group photo of CInApTIC members"),
       width: 1600,
       height: 1200,
-      position: "center 35%",
+      // Sube las caras de la primera fila para que el titulo no las tape
+      position: "center 46%",
       rowPosition: "center 30%",
     },
     links: [
@@ -281,7 +282,7 @@ export function ResearchSpotlight() {
     <section id="investigacion" className="scroll-mt-14 pt-24 md:pt-32">
       <SectionOpener
         title={t("Investigación", "Research")}
-        image={{ src: "/research/simposio-2026-exposicion.jpg", position: "center 30%" }}
+        image={{ src: "/research/simposio-2026-exposicion.jpg", position: "15% 60%" }}
       />
 
       {research.map((item) => (

@@ -475,8 +475,9 @@
   font-size: min(13.8vw, 13.5rem);
 }
 
+/* Experiencia y Proyectos: una sola linea en escritorio, dos en celular */
 .section-title-long {
-  font-size: min(12.5vw, 10.5rem);
+  font-size: min(8.4vw, 8.5rem);
   text-wrap: balance;
 }
 
@@ -595,7 +596,7 @@
    golpe, asi bands-provider puede calcular donde quedo la que se abre. */
 .band[data-open="true"] .band-head {
   align-items: flex-end;
-  min-height: clamp(440px, 70svh, 700px);
+  min-height: clamp(460px, 76svh, 760px);
   padding-top: 6rem;
   padding-bottom: 1.75rem;
   background: var(--page-bg);
@@ -621,14 +622,14 @@
   display: block;
 }
 
+/* En una sola linea siempre que entre: el texto queda abajo y no tapa las caras */
 .band[data-open="true"] .band-title {
-  max-width: 14ch;
-  font-size: clamp(3.2rem, 9vw, 8.75rem);
+  font-size: clamp(2.8rem, 5.2vw, 5.75rem);
+  text-wrap: balance;
 }
 
 .band[data-open="true"] .band-title-long {
-  max-width: 34ch;
-  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-size: clamp(1.75rem, 3vw, 3.1rem);
   line-height: 0.95;
 }
 
@@ -650,6 +651,9 @@
     width: 100%;
     mask-image: linear-gradient(to top, transparent, black 60%);
   }
+  .section-title-long {
+    font-size: 12.5vw;
+  }
   .band-head {
     min-height: 120px;
   }
@@ -662,7 +666,22 @@
     gap: 0.2rem;
     padding-right: 34%;
   }
+  /* Abierta en celular: la foto va arriba y el texto debajo, apenas montado
+     sobre el borde oscuro, sin importar cuantas lineas ocupe */
+  .band[data-open="true"] .band-head {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+    padding-top: 0;
+  }
+  .band[data-open="true"] .band-media {
+    position: relative;
+    flex: none;
+    height: clamp(260px, 42svh, 380px);
+  }
   .band[data-open="true"] .band-text {
+    margin-top: -2.5rem;
     padding-right: clamp(1rem, 4vw, 4rem);
   }
   .band-glance {

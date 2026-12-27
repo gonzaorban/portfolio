@@ -562,7 +562,7 @@ const getCompetitions = (t: Translate): Competition[] => [
       ),
       width: 1280,
       height: 650,
-      // Deja las caras por encima del titulo, que en celular ocupa tres lineas
+      // Deja las caras por encima del titulo
       position: "center top",
     },
     photos: [
@@ -718,7 +718,7 @@ export function Competitions() {
     <section id="competencias" className="scroll-mt-14 pt-24 md:pt-32">
       <SectionOpener
         title={t("Competencias", "Competitions")}
-        image={{ src: "/competitions/quantum-jam-2026-participantes.jpg" }}
+        image={{ src: "/competitions/quantum-jam-2026-participantes.jpg", position: "center 64%" }}
       />
 
       {competitions.map((competition) => {
