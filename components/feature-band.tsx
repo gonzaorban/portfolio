@@ -110,6 +110,19 @@ interface FeatureBandProps {
   gallery?: ReactNode
 }
 
+// Los titulos van en mayusculas, pero CoNaIISI conserva siempre su escritura
+function withBrandCase(text: string): ReactNode {
+  return text.split(/(CoNaIISI)/).map((part, i) =>
+    part === "CoNaIISI" ? (
+      <span key={i} className="normal-case">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
+}
+
 export function FeatureBand({
   id,
   title,
@@ -184,7 +197,7 @@ export function FeatureBand({
                 onClick={isOpen ? close : () => openBand(id)}
                 className="band-toggle"
               >
-                {isOpen ? title : shortTitle}
+                {withBrandCase(isOpen ? title : shortTitle)}
               </button>
             </h3>
 
