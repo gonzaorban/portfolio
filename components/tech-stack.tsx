@@ -21,7 +21,7 @@ const getCategories = (t: Translate) => [
   },
   {
     title: t("Bases de Datos", "Databases"),
-    items: ["PostgreSQL", "MySQL"],
+    items: ["PostgreSQL", "MySQL", "Supabase"],
   },
   {
     title: "Testing",
@@ -29,7 +29,7 @@ const getCategories = (t: Translate) => [
   },
   {
     title: "DevOps & Deploy",
-    items: ["Docker", "GitHub Actions", "GHCR", "Vercel", "Cloudflare", "Linux"],
+    items: ["Docker", "GitHub Actions", "GHCR", "Vercel", "Railway", "Cloudflare", "Linux"],
   },
   {
     title: t("Seguridad", "Security"),

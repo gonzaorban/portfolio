@@ -22,6 +22,7 @@ import {
   SiPostgresql,
   SiRailway,
   SiRedis,
+  SiSupabase,
   SiPython,
   SiQiskit,
   SiReact,
@@ -59,6 +60,7 @@ const logos: Record<string, { icon: IconType; color?: string }> = {
   PostgreSQL: { icon: SiPostgresql, color: "#4169E1" },
   Redis: { icon: SiRedis, color: "#FF4438" },
   MySQL: { icon: SiMysql, color: "#4479A1" },
+  Supabase: { icon: SiSupabase, color: "#3FCF8E" },
   // Testing
   Jest: { icon: SiJest, color: "#C21325" },
   Cypress: { icon: SiCypress, color: "#69D3A7" },
