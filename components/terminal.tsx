@@ -34,7 +34,7 @@ const getFiles = (t: Translate): Record<string, string[]> => ({
     t("Arquitecto de Software", "Software Architect"),
   ],
   [t("estado.txt", "status.txt")]: [
-    t("4to Año - Ingeniería en Sistemas de Información @ UTN", "4th Year - Information Systems Engineering @ UTN"),
+    t("5to Año - Ingeniería en Sistemas de Información @ UTN", "5th Year - Information Systems Engineering @ UTN"),
     t("Becario de Investigación CInApTIC", "Research Scholarship Holder at CInApTIC"),
   ],
   [t("contacto.txt", "contact.txt")]: ["gonzaorban@gmail.com", "github.com/gonzaorban", "linkedin.com/in/gonzaorban"],
