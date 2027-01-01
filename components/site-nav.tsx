@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { useLanguage, type Translate } from "@/components/language-provider"
 
 const getSections = (t: Translate) => [
+  { id: "sobre-mi", label: t("Sobre mí", "About") },
   { id: "experiencia", label: t("Experiencia", "Experience") },
   { id: "competencias", label: t("Competencias", "Competitions") },
   { id: "eventos", label: t("Eventos", "Events") },

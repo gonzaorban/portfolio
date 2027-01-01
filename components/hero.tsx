@@ -60,10 +60,10 @@ export function Hero() {
             Orban
           </motion.h1>
 
-          <p className="mt-6 max-w-xl text-base text-foreground/90 md:mt-8 md:text-lg">
+          <p className="mt-6 max-w-xl text-lg text-foreground/90 md:mt-8 md:text-xl">
             {t(
-              "Estudiante de 5to año de Ingeniería en Sistemas de Información en la UTN, enfocado en la intersección entre arquitectura backend y seguridad. Cuando enfrento un desafío desconocido, lo investigo hasta entenderlo y encontrar una solución por mi cuenta, porque veo el aprendizaje continuo como la clave para crecer. Me apasiona competir y motivar a otros a competir y participar en eventos tecnológicos.",
-              "Fifth-year Information Systems Engineering student at UTN, working at the intersection of backend architecture and security. When I face an unfamiliar challenge, I research it until I understand it and find a solution on my own, because I see continuous learning as the key to growth. I am passionate about competing and about encouraging others to compete and attend tech events.",
+              "Estudiante de 5to año de Ingeniería en Sistemas de Información en la UTN, enfocado en la intersección entre arquitectura backend y seguridad.",
+              "Fifth-year Information Systems Engineering student at UTN, working at the intersection of backend architecture and security.",
             )}
           </p>
           <p className="mt-3 max-w-xl text-base text-muted-foreground">
