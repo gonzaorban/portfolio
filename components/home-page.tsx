@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero"
+import { About } from "@/components/about"
 import { ResearchSpotlight } from "@/components/research-spotlight"
 import { CybersecurityHub } from "@/components/cybersecurity-hub"
 import { Certifications } from "@/components/certifications"
@@ -13,6 +14,7 @@ export function HomePage() {
   return (
     <main className="min-h-screen bg-transparent">
       <Hero />
+      <About />
       <ProjectBento />
       <Competitions />
       <Events />

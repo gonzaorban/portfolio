@@ -62,14 +62,14 @@ export function Hero() {
 
           <p className="mt-6 max-w-xl text-lg text-foreground/90 md:mt-8 md:text-xl">
             {t(
-              "Desarrollando Sistemas Seguros y Escalables. Apasionado por la arquitectura de software y la ciberseguridad.",
-              "Building Secure and Scalable Systems. Passionate about software architecture and cybersecurity.",
+              "Estudiante de 5to año de Ingeniería en Sistemas de Información en la UTN, enfocado en la intersección entre arquitectura backend y seguridad.",
+              "Fifth-year Information Systems Engineering student at UTN, working at the intersection of backend architecture and security.",
             )}
           </p>
           <p className="mt-3 max-w-xl text-base text-muted-foreground">
             {t(
-              "4to año de Ingeniería en Sistemas de Información en la UTN y becario de investigación en CInApTIC. Resistencia, Chaco, Argentina.",
-              "4th-year Information Systems Engineering student at UTN and research scholarship holder at CInApTIC. Resistencia, Chaco, Argentina.",
+              "Becario de investigación en CInApTIC. Resistencia, Chaco, Argentina.",
+              "Research scholarship holder at CInApTIC. Resistencia, Chaco, Argentina.",
             )}
           </p>
 
